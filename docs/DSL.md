@@ -61,7 +61,20 @@ Edgemont already ships two high-performance, stateless ISO C++23 math engines (`
 | **Metadata & Safety** | `FnSpec` registry (drives UI docs/autocomplete) + `exhausted()` work budget | Stateful C++ `te_parser` | No work budget / no named args in NCalc |
 | **Edgemont Fit** | **Ideal blueprint** ported cleanly to zero-dependency C# + existing C++23 engines | Useful only as secondary syntax sanity check | Adds NuGet dependency for ~200 lines of code |
 
-> **Zero-Dependency Policy:** Production `.NET` code currently depends only on `Npgsql` (`Directory.Packages.props`). Layer 1 MUST be implemented as a clean, zero-dependency hand-rolled Lexer + Pratt Parser + Evaluator in C# inspired by `refs/rust/formula/src/` and `refs/rust/functions/src/lib.rs` (no Rust toolchain, no NCalc, no Pidgin, no Dapper).
+> **Zero-Dependency Policy:** Production `.NET` code currently depends only on `Npgsql` (`Directory.Packages.props`). Layer 1 MUST be implemented as a clean, zero-dependency hand-rolled Lexer + Pratt Parser + Evaluator in C# inspired by `refs/rust/` (no Rust toolchain, no NCalc, no Pidgin, no Dapper).
+
+### Local Blueprint Reference Map (`refs/rust/` — Apache-2.0 / MIT, gitignored)
+
+Point directly to these local reference files during implementation to avoid re-deriving edge cases:
+
+| Reference Path | What to Reuse / Reference |
+| :--- | :--- |
+| `refs/rust/function-parity.md` | Full 514-function Excel parity inventory, category counts, and documented edge-case notes (`MOD`, `PERCENTRANK`, `F`/`T`/`GAMMA`/`WEIBULL`/`BETA` distributions, `FORECAST.ETS`). |
+| `refs/rust/core/src/value.rs` & `arith.rs` | Core `Value` / `Array` / error semantics, numeric coercion, and checked arithmetic edge cases. |
+| `refs/rust/formula/src/{lexer.rs, parser.rs, ast.rs}` | Clean recursive-descent/Pratt lexer, operator precedence, AST shape, and pretty-printer. |
+| `refs/rust/calc/src/eval.rs` | Special forms (`IF`, `IFS`, `LET`, `LAMBDA`, `MAP`, `REDUCE`, `SCAN`) and evaluation work-budget guard (`exhausted()`). |
+| `refs/rust/functions/src/{lib.rs, lift.rs}` | `FnSpec` registry metadata design and automatic scalar-to-vector array lifting (`lift.rs`). |
+| `refs/rust/functions/src/{math.rs, stat.rs, special.rs, ets.rs, financial.rs, dynamic.rs}` | Exact mathematical formulas, distribution/special-function references, Holt-Winters ETS, financial solvers, and dynamic array combinators. |
 
 ---
 
