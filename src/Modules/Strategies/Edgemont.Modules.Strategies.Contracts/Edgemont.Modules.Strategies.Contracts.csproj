@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Strategies.Contracts</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Strategies.Contracts</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Ledger\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
+  </ItemGroup>
+</Project>

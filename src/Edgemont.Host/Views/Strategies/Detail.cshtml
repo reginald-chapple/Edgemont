@@ -1,0 +1,141 @@
+@*
+  View DOM Contract:
+  - Strategy Command Center (`/strategies/{strategyId}`) uniting Goal Pace header and five workspace tabs:
+    Goal Plan, Scoped Events, Active Trades, Ledger (live htmx load from `/strategies/{id}/ledger`), and Settings.
+  - User-authored strings are HTML-encoded by Razor and marked `hx-ignore`.
+*@
+@model Edgemont.Host.Models.StrategyCommandCenterViewModel
+@using Edgemont.Modules.Strategies.Contracts
+@using Edgemont.SharedKernel
+@{
+  ViewData["Title"] = Model.Strategy.Name;
+  var s = Model.Strategy;
+  string tab = Model.ActiveTab;
+}
+
+<section class="container-fluid px-0">
+  <header class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <h1 class="h3 fw-semibold mb-0" hx-ignore>@s.Name</h1>
+        <span class="badge text-bg-light">@s.Status.ToDisplayLabel()</span>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mb-2">
+        @foreach (var cat in s.Categories)
+        {
+          <span class="badge text-bg-secondary">@cat.ToDisplayLabel()</span>
+        }
+        <span class="badge text-bg-light">@s.RiskPosture.ToDisplayLabel()</span>
+        <span class="badge text-bg-light">Target: @s.TargetDate.ToString("yyyy-MM-dd")</span>
+      </div>
+      @if (!string.IsNullOrEmpty(s.DomainNotes))
+      {
+        <p class="text-muted mb-0" hx-ignore>@s.DomainNotes</p>
+      }
+    </div>
+    <a class="btn btn-outline-secondary btn-sm" href="/strategies">All Strategies</a>
+  </header>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Available Cash</div>
+          <div class="h4 fw-bold mb-0">@s.Balances.AvailableCash.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Protected Reserve</div>
+          <div class="h4 fw-bold text-success mb-0">@s.Balances.ProtectedReserve.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Remaining to Goal</div>
+          <div class="h4 fw-bold mb-0">@s.GoalProgress.RemainingToGoal.FormatPlain()</div>
+          <div class="small text-muted">Goal: @s.FinancialGoal.FormatPlain() (@s.GoalProgress.ProgressPercent%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Max Per Event</div>
+          <div class="h4 fw-bold mb-0">@s.MaxPerEvent.FormatPlain()</div>
+          <div class="small text-muted">Starting Capital: @s.StartingBudget.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="nav nav-tabs mb-4" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link @(tab == "plan" ? "active" : "")" href="/strategies/@s.StrategyId?tab=plan">Goal Plan</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link @(tab == "events" ? "active" : "")" href="/strategies/@s.StrategyId?tab=events">Scoped Events</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link @(tab == "trades" ? "active" : "")" href="/strategies/@s.StrategyId?tab=trades">Active Trades</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link @(tab == "ledger" ? "active" : "")" href="/strategies/@s.StrategyId?tab=ledger">Ledger</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link @(tab == "settings" ? "active" : "")" href="/strategies/@s.StrategyId?tab=settings">Settings</a>
+    </li>
+  </ul>
+
+  @if (tab == "plan")
+  {
+    <div class="card edgemont-card">
+      <div class="card-body">
+        <h2 class="h5 fw-semibold mb-2">Goal Plan</h2>
+        <p class="text-muted mb-3">Your strategy is funded with @s.Balances.AvailableCash.FormatPlain() in Available Cash and @s.Balances.ProtectedReserve.FormatPlain() in Protected Reserve. Sync market events next to build your shortlist and budget plan.</p>
+        <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/ledger">Open Full Trading Ledger</a>
+      </div>
+    </div>
+  }
+  else if (tab == "events")
+  {
+    <div class="card edgemont-card">
+      <div class="card-body">
+        <h2 class="h5 fw-semibold mb-2">Scoped Events</h2>
+        <p class="text-muted mb-0">Market events matching your selected categories before @s.TargetDate.ToString("yyyy-MM-dd") will appear here once venue sync is enabled.</p>
+      </div>
+    </div>
+  }
+  else if (tab == "trades")
+  {
+    <div class="card edgemont-card">
+      <div class="card-body">
+        <h2 class="h5 fw-semibold mb-2">Active Trades</h2>
+        <p class="text-muted mb-3">Locked in Trades: <strong>@s.Balances.LockedInTrades.FormatPlain()</strong>. Track open positions, early sales, and settlements in your Trading Ledger.</p>
+        <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/ledger">View Tracked Positions in Ledger</a>
+      </div>
+    </div>
+  }
+  else if (tab == "ledger")
+  {
+    <div id="strategy-ledger-container"
+         hx-get="/strategies/@s.StrategyId/ledger"
+         hx-trigger="load"
+         hx-swap="innerMorph">
+      <div class="card edgemont-card">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <span class="text-muted">Loading Trading Ledger...</span>
+          <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/ledger">Open Full Ledger Page</a>
+        </div>
+      </div>
+    </div>
+  }
+  else
+  {
+    @await Html.PartialAsync("_SettingsPanel", Model)
+  }
+</section>

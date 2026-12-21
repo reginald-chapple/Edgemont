@@ -1,0 +1,92 @@
+@*
+  View DOM Contract:
+  - Full-page Strategy Hub index grid (`/strategies`).
+  - Displays each Strategy's categories, live balances, goal progress bar, and link to its Command Center.
+  - Zero technical, solver, or Debit/Credit accounting jargon; user-authored strings are marked `hx-ignore`.
+*@
+@model Edgemont.Host.Models.StrategyIndexViewModel
+@using Edgemont.Modules.Strategies.Contracts
+@using Edgemont.SharedKernel
+@{
+  ViewData["Title"] = "Strategies";
+}
+
+<section class="container-fluid px-0">
+  <header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 fw-semibold mb-1">Strategies</h1>
+      <p class="text-muted mb-0">Each strategy tracks your chosen categories, protected reserve, and progress toward a clear financial goal.</p>
+    </div>
+    <a class="btn btn-primary" href="/strategies/new">New Strategy</a>
+  </header>
+
+  @if (Model.Strategies.Count == 0)
+  {
+    <div class="card edgemont-card">
+      <div class="card-body py-5 text-center">
+        <h2 class="h5 fw-semibold mb-2">Start your first Strategy</h2>
+        <p class="text-muted mb-3">Choose the categories you follow, set your starting capital and protected reserve, and Edgemont will automatically open its dedicated trading ledger.</p>
+        <a class="btn btn-primary" href="/strategies/new">Create Strategy</a>
+      </div>
+    </div>
+  }
+  else
+  {
+    <div class="row g-3">
+      @foreach (var strategy in Model.Strategies)
+      {
+        <div class="col-md-6 col-xl-4">
+          <div class="card edgemont-card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h2 class="h5 fw-semibold mb-0" hx-ignore>@strategy.Name</h2>
+                <span class="badge text-bg-light">@strategy.Status.ToDisplayLabel()</span>
+              </div>
+
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                @foreach (var cat in strategy.Categories)
+                {
+                  <span class="badge text-bg-secondary">@cat.ToDisplayLabel()</span>
+                }
+              </div>
+
+              <div class="row g-2 small mb-3">
+                <div class="col-6">
+                  <div class="text-muted">Available Cash</div>
+                  <div class="fw-semibold">@strategy.Balances.AvailableCash.FormatPlain()</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-muted">Protected Reserve</div>
+                  <div class="fw-semibold text-success">@strategy.Balances.ProtectedReserve.FormatPlain()</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-muted">Current Balance</div>
+                  <div class="fw-semibold">@strategy.Balances.TotalEquity.FormatPlain()</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-muted">Financial Goal</div>
+                  <div class="fw-semibold">@strategy.FinancialGoal.FormatPlain()</div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small text-muted mb-1">
+                  <span>Goal Progress</span>
+                  <span>@strategy.GoalProgress.ProgressPercent%</span>
+                </div>
+                <div class="progress" role="progressbar" aria-label="Goal progress" aria-valuenow="@strategy.GoalProgress.ProgressPercent" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar" style="width: @strategy.GoalProgress.ProgressPercent%"></div>
+                </div>
+              </div>
+
+              <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small text-muted">Target: @strategy.TargetDate.ToString("yyyy-MM-dd")</span>
+                <a class="btn btn-sm btn-outline-primary" href="/strategies/@strategy.StrategyId">Open Command Center</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

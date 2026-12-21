@@ -10,5 +10,7 @@
     <ProjectReference Include="..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
     <ProjectReference Include="..\Modules\Ledger\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
     <ProjectReference Include="..\Modules\Ledger\Edgemont.Modules.Ledger\Edgemont.Modules.Ledger.csproj" />
+    <ProjectReference Include="..\Modules\Strategies\Edgemont.Modules.Strategies.Contracts\Edgemont.Modules.Strategies.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Strategies\Edgemont.Modules.Strategies\Edgemont.Modules.Strategies.csproj" />
   </ItemGroup>
 </Project>

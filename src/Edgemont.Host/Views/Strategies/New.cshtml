@@ -1,0 +1,107 @@
+@*
+  View DOM Contract:
+  - Full-page multi-category Strategy creation form (`/strategies/new`).
+  - Uses `@Html.AntiForgeryToken()` and strictly typed `CreateStrategyFormInput` fields.
+  - Returns HTTP 422 with inline error message on validation failure, or redirects to `/strategies/{id}` on success.
+*@
+@model Edgemont.Host.Models.CreateStrategyPageViewModel
+@using Edgemont.Modules.Strategies.Contracts
+@using Edgemont.SharedKernel
+@{
+  ViewData["Title"] = "New Strategy";
+}
+
+<section class="container-fluid px-0">
+  <header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 fw-semibold mb-1">Create a Strategy</h1>
+      <p class="text-muted mb-0">Choose your categories, protect a cash reserve, and set a clear target date.</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="/strategies">Back to Strategies</a>
+  </header>
+
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+  }
+
+  <div class="card edgemont-card">
+    <div class="card-body">
+      <form method="post" action="/strategies/new">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label fw-semibold" for="strategy-name">Strategy Name</label>
+            <input id="strategy-name" name="Name" type="text" maxlength="100" required class="form-control" value="@Model.Form.Name" placeholder="e.g. Winter Macro & Sports" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold" for="strategy-target-date">Target Date</label>
+            <input id="strategy-target-date" name="TargetDate" type="date" required class="form-control" value="@Model.Form.TargetDate.ToString("yyyy-MM-dd")" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Categories (choose 1 to 6)</label>
+            <div class="row g-2">
+              @foreach (var cat in DomainCategoryExtensions.All)
+              {
+                string slug = cat.ToSlug();
+                bool isChecked = Model.Form.Categories.Contains(slug, StringComparer.OrdinalIgnoreCase);
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="Categories" value="@slug" id="cat-@slug" @(isChecked ? "checked" : null) />
+                    <label class="form-check-label" for="cat-@slug">@cat.ToDisplayLabel()</label>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label fw-semibold" for="strategy-starting-budget">Starting Capital (cents)</label>
+            <input id="strategy-starting-budget" name="StartingBudgetCents" type="number" min="1" required class="form-control" value="@Model.Form.StartingBudgetCents" />
+            <div class="form-text">Total money funding this strategy (e.g. 10000 = $100.00).</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label fw-semibold" for="strategy-reserve">Protected Reserve (cents)</label>
+            <input id="strategy-reserve" name="TargetReserveCents" type="number" min="0" required class="form-control" value="@Model.Form.TargetReserveCents" />
+            <div class="form-text">Cash kept safe and untouched by new trades.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label fw-semibold" for="strategy-goal">Financial Goal (cents)</label>
+            <input id="strategy-goal" name="FinancialGoalCents" type="number" min="2" required class="form-control" value="@Model.Form.FinancialGoalCents" />
+            <div class="form-text">Must be higher than your starting capital.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label fw-semibold" for="strategy-max-event">Max Per Event (cents)</label>
+            <input id="strategy-max-event" name="MaxPerEventCents" type="number" min="100" required class="form-control" value="@Model.Form.MaxPerEventCents" />
+            <div class="form-text">At least 100 ($1.00) per market event.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold" for="strategy-posture">Risk Posture</label>
+            <select id="strategy-posture" name="RiskPosture" class="form-select">
+              @foreach (var posture in Enum.GetValues<RiskPosture>())
+              {
+                <option value="@((int)posture)" selected="@(Model.Form.RiskPosture == posture ? "selected" : null)">@posture.ToDisplayLabel()</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold" for="strategy-notes">Notes (optional)</label>
+            <textarea id="strategy-notes" name="DomainNotes" rows="3" maxlength="1200" class="form-control" placeholder="What thesis or rules guide this strategy?">@Model.Form.DomainNotes</textarea>
+          </div>
+
+          <div class="col-12 pt-2">
+            <button type="submit" class="btn btn-primary">Create Strategy &amp; Open Ledger</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

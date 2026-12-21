@@ -6,11 +6,14 @@
     <Project Path="src/Edgemont.Host/Edgemont.Host.csproj" />
     <Project Path="src/Modules/Ledger/Edgemont.Modules.Ledger.Contracts/Edgemont.Modules.Ledger.Contracts.csproj" />
     <Project Path="src/Modules/Ledger/Edgemont.Modules.Ledger/Edgemont.Modules.Ledger.csproj" />
+    <Project Path="src/Modules/Strategies/Edgemont.Modules.Strategies.Contracts/Edgemont.Modules.Strategies.Contracts.csproj" />
+    <Project Path="src/Modules/Strategies/Edgemont.Modules.Strategies/Edgemont.Modules.Strategies.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Edgemont.SharedKernel.Tests/Edgemont.SharedKernel.Tests.csproj" />
     <Project Path="tests/Edgemont.Planning.Native.Tests/Edgemont.Planning.Native.Tests.csproj" />
     <Project Path="tests/Edgemont.Architecture.Tests/Edgemont.Architecture.Tests.csproj" />
     <Project Path="tests/Edgemont.Modules.Ledger.Tests/Edgemont.Modules.Ledger.Tests.csproj" />
+    <Project Path="tests/Edgemont.Modules.Strategies.Tests/Edgemont.Modules.Strategies.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,132 @@
+@*
+  Partial DOM Contract:
+  - Root element `#strategy-settings-panel` is the htmx 4 `outerMorph` swap target for `/strategies/{strategyId}/settings`
+    and `/strategies/{strategyId}/status`.
+  - Returns HTTP 200 on success and HTTP 422 on guardrail/reserve validation errors.
+  - Excludes immutable fields (`StartingBudget`, `Currency`, `Status`) from the settings form to prevent mass assignment.
+*@
+@model Edgemont.Host.Models.StrategyCommandCenterViewModel
+@using Edgemont.Modules.Strategies.Contracts
+@using Edgemont.SharedKernel
+@{
+  var s = Model.Strategy;
+}
+
+<div id="strategy-settings-panel">
+  @if (!string.IsNullOrEmpty(Model.NoticeMessage))
+  {
+    <div class="alert alert-success" role="status">@Model.NoticeMessage</div>
+  }
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+  }
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-header fw-semibold">Strategy Settings</div>
+    <div class="card-body">
+      <form hx-post="/strategies/@s.StrategyId/settings"
+            hx-target="#strategy-settings-panel"
+            hx-swap="outerMorph"
+            hx-sync="this:replace">
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label small fw-semibold" for="edit-name">Strategy Name</label>
+            <input id="edit-name" name="Name" type="text" maxlength="100" required class="form-control form-control-sm" value="@s.Name" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold" for="edit-target-date">Target Date</label>
+            <input id="edit-target-date" name="TargetDate" type="date" required class="form-control form-control-sm" value="@s.TargetDate.ToString("yyyy-MM-dd")" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Categories (1 to 6)</label>
+            <div class="row g-2">
+              @foreach (var cat in DomainCategoryExtensions.All)
+              {
+                string slug = cat.ToSlug();
+                bool isChecked = s.Categories.Contains(cat);
+                <div class="col-sm-6 col-md-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="Categories" value="@slug" id="edit-cat-@slug" @(isChecked ? "checked" : null) />
+                    <label class="form-check-label small" for="edit-cat-@slug">@cat.ToDisplayLabel()</label>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold" for="edit-reserve">Protected Reserve (cents)</label>
+            <input id="edit-reserve" name="TargetReserveCents" type="number" min="0" required class="form-control form-control-sm" value="@s.TargetReserve.AmountMinor" />
+            <div class="form-text">Changing this automatically records a transfer between Available Cash and Protected Reserve.</div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold" for="edit-goal">Financial Goal (cents)</label>
+            <input id="edit-goal" name="FinancialGoalCents" type="number" min="2" required class="form-control form-control-sm" value="@s.FinancialGoal.AmountMinor" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold" for="edit-max-event">Max Per Event (cents)</label>
+            <input id="edit-max-event" name="MaxPerEventCents" type="number" min="100" required class="form-control form-control-sm" value="@s.MaxPerEvent.AmountMinor" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold" for="edit-posture">Risk Posture</label>
+            <select id="edit-posture" name="RiskPosture" class="form-select form-select-sm">
+              @foreach (var posture in Enum.GetValues<RiskPosture>())
+              {
+                <option value="@((int)posture)" selected="@(s.RiskPosture == posture ? "selected" : null)">@posture.ToDisplayLabel()</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-semibold" for="edit-notes">Notes</label>
+            <textarea id="edit-notes" name="DomainNotes" rows="3" maxlength="1200" class="form-control form-control-sm">@s.DomainNotes</textarea>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-sm" hx-disable="this">Save Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card edgemont-card">
+    <div class="card-header fw-semibold">Strategy Status</div>
+    <div class="card-body d-flex flex-wrap gap-2 align-items-center">
+      <span class="small text-muted me-2">Current status: <strong>@s.Status.ToDisplayLabel()</strong></span>
+      @if (s.Status == StrategyStatus.Active)
+      {
+        <form hx-post="/strategies/@s.StrategyId/status" hx-target="#strategy-settings-panel" hx-swap="outerMorph" class="m-0">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="newStatus" value="@((int)StrategyStatus.Paused)" />
+          <button type="submit" class="btn btn-outline-warning btn-sm" hx-disable="this">Pause Strategy</button>
+        </form>
+      }
+      else if (s.Status == StrategyStatus.Paused)
+      {
+        <form hx-post="/strategies/@s.StrategyId/status" hx-target="#strategy-settings-panel" hx-swap="outerMorph" class="m-0">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="newStatus" value="@((int)StrategyStatus.Active)" />
+          <button type="submit" class="btn btn-outline-success btn-sm" hx-disable="this">Resume Strategy</button>
+        </form>
+      }
+
+      @if (s.Status != StrategyStatus.Archived)
+      {
+        <form hx-post="/strategies/@s.StrategyId/status" hx-target="#strategy-settings-panel" hx-swap="outerMorph" class="m-0">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="newStatus" value="@((int)StrategyStatus.Archived)" />
+          <button type="submit" class="btn btn-outline-danger btn-sm" hx-disable="this">Archive Strategy</button>
+        </form>
+      }
+    </div>
+  </div>
+</div>
