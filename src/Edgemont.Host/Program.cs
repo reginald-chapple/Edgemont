@@ -1,4 +1,5 @@
 using Edgemont.Host.Middleware;
+using Edgemont.Modules.Ledger;
 using Edgemont.Persistence;
 using Edgemont.Planning.Native;
 using Edgemont.SharedKernel;
@@ -10,6 +11,7 @@ builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddSingleton<IPlanningMathEngine, NativePlanningMathEngine>();
 builder.Services.AddSingleton<IWheelMathEngine, NativeWheelMathEngine>();
 builder.Services.AddSingleton<IArtifactObjectStore, InMemoryArtifactObjectStore>();
+builder.Services.AddLedgerModule();
 
 WebApplication app = builder.Build();
 

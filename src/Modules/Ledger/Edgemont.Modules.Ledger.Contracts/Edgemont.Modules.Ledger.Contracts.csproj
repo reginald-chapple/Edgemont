@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Ledger.Contracts</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Ledger.Contracts</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

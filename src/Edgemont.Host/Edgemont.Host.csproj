@@ -8,5 +8,7 @@
     <ProjectReference Include="..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
     <ProjectReference Include="..\Edgemont.Planning.Native\Edgemont.Planning.Native.csproj" />
     <ProjectReference Include="..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+    <ProjectReference Include="..\Modules\Ledger\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Ledger\Edgemont.Modules.Ledger\Edgemont.Modules.Ledger.csproj" />
   </ItemGroup>
 </Project>

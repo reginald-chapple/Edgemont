@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Ledger</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Ledger</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+@*
+  View DOM Contract:
+  - Full-page Strategy Trading Ledger shell rendering `_LedgerPanel` inside `#workspace-main`.
+  - Zero technical, solver, or Debit/Credit accounting jargon.
+*@
+@model Edgemont.Host.Models.LedgerPageViewModel
+@{
+  ViewData["Title"] = "Trading Ledger";
+}
+
+<section class="container-fluid px-0">
+  <header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 fw-semibold mb-1">Trading Ledger</h1>
+      <p class="text-muted mb-0">Every dollar moving in, locked in active trades, or kept in your Protected Reserve.</p>
+    </div>
+  </header>
+
+  @await Html.PartialAsync("_LedgerPanel", Model)
+</section>

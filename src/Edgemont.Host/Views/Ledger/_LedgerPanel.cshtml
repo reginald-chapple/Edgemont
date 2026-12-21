@@ -1,0 +1,139 @@
+@*
+  Partial DOM Contract:
+  - Root element `#ledger-panel` is the htmx 4 `outerMorph` swap target for `/strategies/{strategyId}/ledger/*`.
+  - Returns HTTP 200 on success and HTTP 422 on validation/guardrail errors (htmx 4 swaps 4xx by default).
+  - Plain-English register columns only: Date, Description, Account, Money In, Money Out, Status.
+*@
+@model Edgemont.Host.Models.LedgerPageViewModel
+
+<div id="ledger-panel">
+  @if (!string.IsNullOrEmpty(Model.NoticeMessage))
+  {
+    <div class="alert alert-success" role="status">@Model.NoticeMessage</div>
+  }
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+  }
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Available Cash</div>
+          <div class="h4 fw-bold mb-0">@Model.Balances.AvailableCash.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Protected Reserve</div>
+          <div class="h4 fw-bold text-success mb-0">@Model.Balances.ProtectedReserve.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Locked in Trades</div>
+          <div class="h4 fw-bold mb-0">@Model.Balances.LockedInTrades.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Net Realized Results</div>
+          <div class="h4 fw-bold mb-0">@Model.Balances.NetRealizedPnL.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card edgemont-card mb-4">
+        <div class="card-header fw-semibold">Accounts</div>
+        <ul class="list-group list-group-flush">
+          @foreach (var acct in Model.Accounts)
+          {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>
+                @if (acct.ParentId.HasValue)
+                {
+                  <span class="text-muted me-1">&lfloor;</span>
+                }
+                <span class="text-muted small me-2">@acct.Code</span>@acct.Name
+              </span>
+              <span class="fw-semibold">@acct.RolledUpBalance.FormatPlain()</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="card edgemont-card">
+        <div class="card-header fw-semibold">Move Money</div>
+        <div class="card-body">
+          <form hx-post="/strategies/@Model.StrategyId/ledger/transfers"
+                hx-target="#ledger-panel"
+                hx-swap="outerMorph"
+                hx-sync="this:replace">
+            @Html.AntiForgeryToken()
+            <div class="mb-2">
+              <label class="form-label small" for="transfer-kind">Action</label>
+              <select id="transfer-kind" name="Kind" class="form-select form-select-sm">
+                <option value="0">Deposit to Available Cash</option>
+                <option value="1">Withdraw from Available Cash</option>
+                <option value="2">Move Cash to Protected Reserve</option>
+                <option value="3">Release Protected Reserve to Cash</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small" for="transfer-cents">Amount (cents)</label>
+              <input id="transfer-cents" name="AmountCents" type="number" min="1" required class="form-control form-control-sm" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small" for="transfer-desc">Description</label>
+              <input id="transfer-desc" name="Description" type="text" maxlength="240" required class="form-control form-control-sm" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm w-100" hx-disable="this">Record Transfer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card edgemont-card">
+        <div class="card-header fw-semibold">Activity Register</div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Account</th>
+                <th class="text-end">Money In</th>
+                <th class="text-end">Money Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var row in Model.RegisterRows)
+              {
+                <tr>
+                  <td class="small text-muted">@row.PostedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                  <td>@row.Description</td>
+                  <td>@row.AccountName</td>
+                  <td class="text-end text-success">@(row.MoneyIn?.FormatPlain() ?? "")</td>
+                  <td class="text-end text-danger">@(row.MoneyOut?.FormatPlain() ?? "")</td>
+                  <td><span class="badge text-bg-light">@row.Status</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

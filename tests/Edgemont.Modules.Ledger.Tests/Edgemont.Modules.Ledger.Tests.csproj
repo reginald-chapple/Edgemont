@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Ledger.Tests</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Ledger.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <ProjectReference Include="..\..\src\Edgemont.Host\Edgemont.Host.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Ledger\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Ledger\Edgemont.Modules.Ledger\Edgemont.Modules.Ledger.csproj" />
+  </ItemGroup>
+</Project>
