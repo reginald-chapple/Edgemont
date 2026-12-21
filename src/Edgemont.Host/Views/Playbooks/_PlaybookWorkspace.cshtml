@@ -129,4 +129,13 @@
       </div>
     </div>
   </div>
+
+  <div id="playbook-research-panel"
+       hx-get="/strategies/@s.StrategyId/picks/@pick.PickId/research"
+       hx-trigger="load"
+       hx-swap="outerHTML">
+    <div class="card edgemont-card mt-4">
+      <div class="card-body small text-muted">Loading research assistant...</div>
+    </div>
+  </div>
 </div>

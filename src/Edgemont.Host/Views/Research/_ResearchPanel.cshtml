@@ -1,0 +1,146 @@
+@*
+  Partial DOM Contract:
+  - Root element: `#playbook-research-panel` (swapped via htmx 4 `outerMorph`).
+  - Provides three grounded Playbook step assistants:
+    1. Look Up Current Data (local web search with graceful offline fallback)
+    2. Auto-Fill Latest Numbers (structured public-data baseline)
+    3. Import Notes or File (multipart upload / pasted notes archived under UUID keys)
+  - Security: all external snippets, titles, and sanitized filenames are Razor-escaped inside `hx-ignore`
+    containers; citation links are strictly validated `http://`/`https://` with `rel="noopener noreferrer"`.
+*@
+@model Edgemont.Host.Models.ResearchAssistantViewModel
+
+<div id="playbook-research-panel" class="card edgemont-card mt-4">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h3 class="h6 fw-semibold mb-0">Grounded Research &amp; Imports</h3>
+        <div class="small text-muted">Look up public facts, auto-fill baseline numbers, or archive notes and CSVs for this event.</div>
+      </div>
+
+      <form method="post"
+            action="/strategies/@Model.StrategyId/picks/@Model.PickId/research/autofill"
+            hx-post="/strategies/@Model.StrategyId/picks/@Model.PickId/research/autofill"
+            hx-target="#playbook-research-panel"
+            hx-swap="outerMorph"
+            hx-sync="this:replace">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-outline-primary btn-sm" hx-disable="this">
+          Auto-Fill Latest Numbers
+        </button>
+      </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Notice))
+    {
+      <div class="alert alert-info py-2 px-3 small mb-3" role="status">@Model.Notice</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+      <div class="alert alert-danger py-2 px-3 small mb-3" role="alert">@Model.Error</div>
+    }
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <form method="post"
+              action="/strategies/@Model.StrategyId/picks/@Model.PickId/research/lookup"
+              hx-post="/strategies/@Model.StrategyId/picks/@Model.PickId/research/lookup"
+              hx-target="#playbook-research-panel"
+              hx-swap="outerMorph"
+              hx-sync="this:replace"
+              class="border rounded p-3 h-100">
+          @Html.AntiForgeryToken()
+          <label class="form-label small fw-semibold" for="research-query-input">Look Up Current Data</label>
+          <div class="input-group input-group-sm mb-2">
+            <input id="research-query-input"
+                   name="Query"
+                   type="text"
+                   class="form-control"
+                   placeholder="Leave blank to search this event..."
+                   maxlength="240" />
+            <button type="submit" class="btn btn-primary" hx-disable="this">Search</button>
+          </div>
+          <div class="form-text">Returns sanitized public citations and falls back cleanly when offline.</div>
+        </form>
+      </div>
+
+      <div class="col-md-6">
+        <form method="post"
+              action="/strategies/@Model.StrategyId/picks/@Model.PickId/research/import"
+              enctype="multipart/form-data"
+              hx-post="/strategies/@Model.StrategyId/picks/@Model.PickId/research/import"
+              hx-encoding="multipart/form-data"
+              hx-target="#playbook-research-panel"
+              hx-swap="outerMorph"
+              hx-sync="this:replace"
+              class="border rounded p-3 h-100">
+          @Html.AntiForgeryToken()
+          <label class="form-label small fw-semibold" for="research-notes-input">Import Notes or File</label>
+          <textarea id="research-notes-input"
+                    name="pastedNotes"
+                    rows="2"
+                    class="form-control form-control-sm mb-2"
+                    placeholder="Paste notes or key: value lines (e.g. confidence_level: 75)"></textarea>
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <input type="file"
+                   name="file"
+                   class="form-control form-control-sm flex-grow-1"
+                   accept=".txt,.csv,.md,.json,text/plain,text/csv,text/markdown,application/json" />
+            <button type="submit" class="btn btn-outline-secondary btn-sm" hx-disable="this">Import</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    @if (Model.Briefs.Count > 0)
+    {
+      <div class="mt-3 pt-3 border-top">
+        <h4 class="h6 fw-semibold mb-2">Saved Research Briefs</h4>
+        @foreach (var brief in Model.Briefs)
+        {
+          <div class="border rounded p-2 mb-2 bg-light" hx-ignore>
+            <div class="small fw-semibold">@brief.QueryText</div>
+            <div class="small text-muted mb-1">@brief.SummaryText</div>
+            @if (brief.Sources.Count > 0)
+            {
+              <ul class="list-unstyled small mb-0">
+                @foreach (var src in brief.Sources)
+                {
+                  <li class="mb-1">
+                    <a href="@src.Url" target="_blank" rel="noopener noreferrer">@src.Title</a>
+                    <span class="text-muted">(@src.SourceName)</span>
+                    @if (!string.IsNullOrEmpty(src.Snippet))
+                    {
+                      <div class="text-muted">@src.Snippet</div>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (Model.Attachments.Count > 0)
+    {
+      <div class="mt-3 pt-3 border-top">
+        <h4 class="h6 fw-semibold mb-2">Archived Notes &amp; Files</h4>
+        <ul class="list-unstyled small mb-0">
+          @foreach (var att in Model.Attachments)
+          {
+            <li class="d-flex justify-content-between align-items-center py-1 border-bottom" hx-ignore>
+              <span>
+                <strong>@att.OriginalFilename</strong>
+                <span class="text-muted">(@att.SizeBytes bytes)</span>
+              </span>
+              <span class="text-muted">
+                @(att.ParsedValues.Count > 0 ? $"{att.ParsedValues.Count} value(s) extracted" : "Archived")
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</div>

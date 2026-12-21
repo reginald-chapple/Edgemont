@@ -14,6 +14,10 @@
     <Project Path="src/Modules/Planning/Edgemont.Modules.Planning/Edgemont.Modules.Planning.csproj" />
     <Project Path="src/Modules/Playbooks/Edgemont.Modules.Playbooks.Contracts/Edgemont.Modules.Playbooks.Contracts.csproj" />
     <Project Path="src/Modules/Playbooks/Edgemont.Modules.Playbooks/Edgemont.Modules.Playbooks.csproj" />
+    <Project Path="src/Modules/Research/Edgemont.Modules.Research.Contracts/Edgemont.Modules.Research.Contracts.csproj" />
+    <Project Path="src/Modules/Research/Edgemont.Modules.Research/Edgemont.Modules.Research.csproj" />
+    <Project Path="src/Modules/Settlements/Edgemont.Modules.Settlements.Contracts/Edgemont.Modules.Settlements.Contracts.csproj" />
+    <Project Path="src/Modules/Settlements/Edgemont.Modules.Settlements/Edgemont.Modules.Settlements.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Edgemont.SharedKernel.Tests/Edgemont.SharedKernel.Tests.csproj" />
@@ -24,5 +28,7 @@
     <Project Path="tests/Edgemont.Modules.MarketEvents.Tests/Edgemont.Modules.MarketEvents.Tests.csproj" />
     <Project Path="tests/Edgemont.Modules.Planning.Tests/Edgemont.Modules.Planning.Tests.csproj" />
     <Project Path="tests/Edgemont.Modules.Playbooks.Tests/Edgemont.Modules.Playbooks.Tests.csproj" />
+    <Project Path="tests/Edgemont.Modules.Research.Tests/Edgemont.Modules.Research.Tests.csproj" />
+    <Project Path="tests/Edgemont.Modules.Settlements.Tests/Edgemont.Modules.Settlements.Tests.csproj" />
   </Folder>
 </Solution>

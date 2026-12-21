@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Research</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Research</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\Edgemont.Modules.Research.Contracts\Edgemont.Modules.Research.Contracts.csproj" />
+    <ProjectReference Include="..\..\MarketEvents\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
+    <ProjectReference Include="..\..\Playbooks\Edgemont.Modules.Playbooks.Contracts\Edgemont.Modules.Playbooks.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Edgemont.Modules.Research.Tests" />
+  </ItemGroup>
+</Project>

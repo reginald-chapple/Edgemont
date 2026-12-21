@@ -1,0 +1,91 @@
+@*
+  Full-page Forecast Track Record view (/strategies/{strategyId}/track-record).
+  Displays calibrated 0..100 forecast accuracy scores vs. entry market prices using plain-English verdicts.
+*@
+@model Edgemont.Host.Models.TrackRecordPageViewModel
+@{
+  ViewData["Title"] = $"Track Record — {Model.Strategy.Name}";
+  var tr = Model.TrackRecord;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h4 fw-semibold mb-0">Forecast Track Record</h1>
+    <div class="small text-muted" hx-ignore>@Model.Strategy.Name</div>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="/strategies/@Model.Strategy.StrategyId?tab=trades">Back to Active Trades</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card edgemont-card h-100">
+      <div class="card-body">
+        <div class="small text-muted mb-1">Average Forecast Accuracy</div>
+        <div class="h3 fw-bold mb-0">@tr.AverageAccuracyScore.ToString("0.1") / 100</div>
+        <div class="small text-muted">@tr.TotalScoredForecasts settled forecast(s)</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card edgemont-card h-100">
+      <div class="card-body">
+        <div class="small text-muted mb-1">Market Baseline Accuracy</div>
+        <div class="h3 fw-bold mb-0">
+          @(tr.AverageMarketAccuracyScore.HasValue ? $"{tr.AverageMarketAccuracyScore.Value:0.1} / 100" : "—")
+        </div>
+        <div class="small text-muted">Entry market prices at trade open</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card edgemont-card h-100">
+      <div class="card-body">
+        <div class="small text-muted mb-1">Beat the Market</div>
+        <div class="h3 fw-bold text-success mb-0">@tr.BeatMarketCount / @tr.TotalScoredForecasts</div>
+        <div class="small text-muted">Settled calls outperforming market prices</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card edgemont-card">
+  <div class="card-body">
+    <h2 class="h6 fw-semibold mb-3">Settled Forecast History</h2>
+    @if (tr.Scores.Count == 0)
+    {
+      <p class="small text-muted mb-0">No settled Playbook forecasts scored yet. Confirm a deadline settlement on an active trade to record your accuracy score.</p>
+    }
+    else
+    {
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Verdict</th>
+              <th class="text-end">Your Score</th>
+              <th class="text-end">Market Score</th>
+              <th>Summary</th>
+              <th class="text-end">Scored On</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var score in tr.Scores)
+            {
+              <tr>
+                <td>
+                  <span class="badge @(score.VerdictLabel is "Spot on" or "Beat the market" ? "text-bg-success" : score.VerdictLabel == "Close call" ? "text-bg-warning" : "text-bg-secondary")">
+                    @score.VerdictLabel
+                  </span>
+                </td>
+                <td class="text-end fw-semibold">@score.AccuracyScore.ToString("0.1")</td>
+                <td class="text-end">@(score.MarketAccuracyScore.HasValue ? score.MarketAccuracyScore.Value.ToString("0.1") : "—")</td>
+                <td class="small">@score.SettledSummary</td>
+                <td class="text-end small text-muted">@score.ScoredAt.ToString("yyyy-MM-dd")</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

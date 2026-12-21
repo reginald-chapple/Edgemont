@@ -3,6 +3,8 @@ using Edgemont.Modules.Ledger;
 using Edgemont.Modules.MarketEvents;
 using Edgemont.Modules.Planning;
 using Edgemont.Modules.Playbooks;
+using Edgemont.Modules.Research;
+using Edgemont.Modules.Settlements;
 using Edgemont.Modules.Strategies;
 using Edgemont.Persistence;
 using Edgemont.Planning.Native;
@@ -21,8 +23,11 @@ bool enableLiveVenues = builder.Configuration.GetValue<bool>("MarketEvents:Enabl
 builder.Services.AddLedgerModule(postgresConnectionString);
 builder.Services.AddStrategiesModule(postgresConnectionString);
 builder.Services.AddMarketEventsModule(postgresConnectionString, enableLiveVenues);
+string? searxngBaseUrl = builder.Configuration["Research:LocalSearchBaseUrl"];
 builder.Services.AddPlanningModule(postgresConnectionString);
 builder.Services.AddPlaybooksModule(postgresConnectionString);
+builder.Services.AddResearchModule(postgresConnectionString, searxngBaseUrl);
+builder.Services.AddSettlementsModule(postgresConnectionString);
 
 WebApplication app = builder.Build();
 

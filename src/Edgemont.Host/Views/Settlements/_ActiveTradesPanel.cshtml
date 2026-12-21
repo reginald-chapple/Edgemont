@@ -1,0 +1,202 @@
+@*
+  Partial DOM Contract:
+  - Root element: `#active-trades-panel` (swapped via htmx 4 `outerMorph`).
+  - Displays open positions, staged deadline settlement confirmation banners, partial/full early sale forms,
+    and closed trade history.
+  - All mutating forms include antiforgery tokens, `hx-disable="this"`, and `hx-sync="this:replace"`.
+  - External tickers are Razor-escaped inside `hx-ignore` elements; zero accounting or solver jargon.
+*@
+@model Edgemont.Host.Models.ActiveTradesPageViewModel
+@using Edgemont.Modules.Ledger.Contracts
+@using Edgemont.Modules.Settlements.Contracts
+@using Edgemont.Modules.Strategies.Contracts
+@{
+  var s = Model.Strategy;
+  var settlementByLot = Model.Settlements
+      .GroupBy(st => st.LotId)
+      .ToDictionary(g => g.Key, g => g.First());
+  var stagedLots = Model.Lots.Where(l => l.Status == LotStatus.SettlementStaged).ToList();
+  var openLots = Model.Lots.Where(l => l.Status == LotStatus.Open).ToList();
+  var closedLots = Model.Lots.Where(l => l.Status == LotStatus.Closed).ToList();
+}
+
+<div id="active-trades-panel">
+  @if (!string.IsNullOrEmpty(Model.Notice))
+  {
+    <div class="alert alert-success py-2 px-3 mb-3" role="status">@Model.Notice</div>
+  }
+  @if (!string.IsNullOrEmpty(Model.Error))
+  {
+    <div class="alert alert-danger py-2 px-3 mb-3" role="alert">@Model.Error</div>
+  }
+
+  @if (s.Status == StrategyStatus.GoalReached)
+  {
+    <div class="alert alert-success py-2 px-3 mb-3">
+      <strong>Goal Reached!</strong> Verified Strategy equity (@s.Balances.TotalEquity.FormatPlain()) has reached your @s.FinancialGoal.FormatPlain() goal.
+    </div>
+  }
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h2 class="h5 fw-semibold mb-1">Active Trades &amp; Settlements</h2>
+        <div class="small text-muted">
+          Locked in Trades: <strong>@s.Balances.LockedInTrades.FormatPlain()</strong>
+          &middot; Available Cash: <strong>@s.Balances.AvailableCash.FormatPlain()</strong>
+          &middot; Net Realized Result: <strong>@s.Balances.NetRealizedPnL.FormatPlain()</strong>
+        </div>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/track-record">View Track Record</a>
+    </div>
+  </div>
+
+  @if (stagedLots.Count > 0)
+  {
+    <div class="card edgemont-card border-warning mb-4" id="staged-settlements-banner">
+      <div class="card-body">
+        <h3 class="h6 fw-semibold mb-2">Settlements Ready for Your Confirmation</h3>
+        @foreach (var lot in stagedLots)
+        {
+          settlementByLot.TryGetValue(lot.LotId, out SettlementEventDto? staged);
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border rounded p-2 mb-2 bg-light">
+            <div>
+              <div class="fw-semibold small" hx-ignore>@lot.OptionTicker (@(lot.Side == PositionSide.Yes ? "YES" : "NO"))</div>
+              <div class="small text-muted">
+                @lot.ContractsRemaining contract(s) remaining
+                @if (staged is not null)
+                {
+                  <span> &middot; Resolved <strong>@(staged.ResolvedOutcome == PositionSide.Yes ? "YES" : "NO")</strong> &middot; Payout @staged.PayoutPerContract.FormatPlain()/contract</span>
+                }
+              </div>
+            </div>
+            <form method="post"
+                  action="/strategies/@s.StrategyId/trades/@lot.LotId/confirm-settlement"
+                  hx-post="/strategies/@s.StrategyId/trades/@lot.LotId/confirm-settlement"
+                  hx-target="#active-trades-panel"
+                  hx-swap="outerMorph"
+                  hx-sync="this:replace">
+              @Html.AntiForgeryToken()
+              <button type="submit" class="btn btn-success btn-sm" hx-disable="this">
+                Confirm Settlement
+              </button>
+            </form>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-body">
+      <h3 class="h6 fw-semibold mb-3">Open Positions (@openLots.Count)</h3>
+      @if (openLots.Count == 0)
+      {
+        <p class="small text-muted mb-0">No open positions right now. Open a Guided Playbook from your active Goal Plan to enter a trade.</p>
+      }
+      else
+      {
+        @foreach (var lot in openLots)
+        {
+          <div class="border rounded p-3 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <span class="fw-semibold" hx-ignore>@lot.OptionTicker</span>
+                <span class="badge text-bg-primary ms-1">@(lot.Side == PositionSide.Yes ? "YES" : "NO")</span>
+              </div>
+              <div class="small text-muted">
+                <strong>@lot.ContractsRemaining</strong> of @lot.ContractsOpened contract(s) open
+                &middot; Cost Basis: <strong>@lot.RemainingCostBasis.FormatPlain()</strong>
+              </div>
+            </div>
+
+            <div class="row g-2 align-items-end">
+              <div class="col-lg-7">
+                <form method="post"
+                      action="/strategies/@s.StrategyId/trades/@lot.LotId/sell"
+                      hx-post="/strategies/@s.StrategyId/trades/@lot.LotId/sell"
+                      hx-target="#active-trades-panel"
+                      hx-swap="outerMorph"
+                      hx-sync="this:replace"
+                      class="row g-2 align-items-end">
+                  @Html.AntiForgeryToken()
+                  <div class="col-4">
+                    <label class="form-label small mb-1">Sell Qty</label>
+                    <input name="ContractsSold" type="number" class="form-control form-control-sm" min="1" max="@lot.ContractsRemaining" value="@lot.ContractsRemaining" required />
+                  </div>
+                  <div class="col-3">
+                    <label class="form-label small mb-1">Price ($)</label>
+                    <input name="SalePriceDollars" type="number" class="form-control form-control-sm" min="0.01" max="0.99" step="0.01" value="0.65" required />
+                  </div>
+                  <div class="col-2">
+                    <label class="form-label small mb-1">Fee ($)</label>
+                    <input name="FeeDollars" type="number" class="form-control form-control-sm" min="0" step="0.01" value="0.00" />
+                  </div>
+                  <div class="col-3">
+                    <button type="submit" class="btn btn-outline-primary btn-sm w-100" hx-disable="this">Early Sale</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="col-lg-5">
+                <form method="post"
+                      action="/strategies/@s.StrategyId/trades/@lot.LotId/stage-settlement"
+                      hx-post="/strategies/@s.StrategyId/trades/@lot.LotId/stage-settlement"
+                      hx-target="#active-trades-panel"
+                      hx-swap="outerMorph"
+                      hx-sync="this:replace"
+                      class="row g-2 align-items-end">
+                  @Html.AntiForgeryToken()
+                  <div class="col-6">
+                    <label class="form-label small mb-1">Deadline Outcome</label>
+                    <select name="ResolvedOutcome" class="form-select form-select-sm">
+                      <option value="yes">Resolved YES</option>
+                      <option value="no">Resolved NO</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <button type="submit" class="btn btn-outline-secondary btn-sm w-100" hx-disable="this">Stage Settlement</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+  @if (closedLots.Count > 0)
+  {
+    <div class="card edgemont-card">
+      <div class="card-body">
+        <h3 class="h6 fw-semibold mb-2">Closed &amp; Settled Positions (@closedLots.Count)</h3>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Side</th>
+                <th class="text-end">Opened Qty</th>
+                <th class="text-end">Entry Unit Cost</th>
+                <th class="text-end">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var lot in closedLots)
+              {
+                <tr>
+                  <td class="font-monospace small" hx-ignore>@lot.OptionTicker</td>
+                  <td>@(lot.Side == PositionSide.Yes ? "YES" : "NO")</td>
+                  <td class="text-end">@lot.ContractsOpened</td>
+                  <td class="text-end">@lot.UnitCost.FormatPlain()</td>
+                  <td class="text-end"><span class="badge text-bg-secondary">Closed</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>
