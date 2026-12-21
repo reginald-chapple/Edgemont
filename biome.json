@@ -1,0 +1,39 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "src/Edgemont.Host/wwwroot/**/*.js",
+      "src/Edgemont.Host/wwwroot/**/*.mjs",
+      "src/Edgemont.Host/wwwroot/**/*.ts",
+      "src/Edgemont.Host/wwwroot/**/*.json",
+      "package.json",
+      "biome.json",
+      ".htmlhintrc",
+      ".hintrc"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "css": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
+  }
+}

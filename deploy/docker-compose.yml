@@ -3,7 +3,7 @@ name: edgemont
 services:
   postgres:
     image: postgres:19-alpine
-    container_name: gs-postgres
+    container_name: edgemont-postgres
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -29,7 +29,7 @@ services:
 
   rustfs:
     image: rustfs/rustfs:latest
-    container_name: gs-rustfs
+    container_name: edgemont-rustfs
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -57,7 +57,7 @@ services:
 
   searxng:
     image: searxng/searxng:latest
-    container_name: gs-searxng
+    container_name: edgemont-searxng
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

@@ -146,19 +146,19 @@ public sealed class PostgresMarketEventRepository : IMarketEventRepository
             cmd.Parameters.AddWithValue("status", ev.Status.ToSlug());
             cmd.Parameters.AddWithValue("matched_domain", ev.MatchedDomain.ToSlug());
             cmd.Parameters.AddWithValue("matched_archetype", ev.MatchedArchetype.ToSlug());
-            cmd.Parameters.AddWithValue("manual_archetype_override", (object?)ev.ManualArchetypeOverride?.ToSlug() ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("manual_archetype_override", NpgsqlDbType.Text, (object?)ev.ManualArchetypeOverride?.ToSlug() ?? DBNull.Value);
             cmd.Parameters.AddWithValue("match_confidence", (short)Math.Clamp(ev.MatchConfidence, 0, 100));
             cmd.Parameters.AddWithValue("match_reason", ev.MatchReason);
             cmd.Parameters.AddWithValue("alternative_matches", NpgsqlDbType.Jsonb, JsonSerializer.Serialize(ev.AlternativeMatches, JsonOptions));
             cmd.Parameters.AddWithValue("child_markets", NpgsqlDbType.Jsonb, JsonSerializer.Serialize(ev.ChildMarkets, JsonOptions));
             cmd.Parameters.AddWithValue("microstructure", NpgsqlDbType.Jsonb, JsonSerializer.Serialize(ev.Microstructure, JsonOptions));
-            cmd.Parameters.AddWithValue("earliest_close_at", (object?)ev.EarliestCloseAt ?? DBNull.Value);
-            cmd.Parameters.AddWithValue("latest_close_at", (object?)ev.LatestCloseAt ?? DBNull.Value);
-            cmd.Parameters.AddWithValue("effective_resolution_at", (object?)ev.EffectiveResolutionAt ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("earliest_close_at", NpgsqlDbType.TimestampTz, (object?)ev.EarliestCloseAt ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("latest_close_at", NpgsqlDbType.TimestampTz, (object?)ev.LatestCloseAt ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("effective_resolution_at", NpgsqlDbType.TimestampTz, (object?)ev.EffectiveResolutionAt ?? DBNull.Value);
             cmd.Parameters.AddWithValue("total_volume_24h_cents", Math.Max(0L, ev.TotalVolume24hCents));
             cmd.Parameters.AddWithValue("total_open_interest_cents", Math.Max(0L, ev.TotalOpenInterestCents));
             cmd.Parameters.AddWithValue("max_top_book_depth_cents", Math.Max(0L, ev.MaxTopBookDepthCents));
-            cmd.Parameters.AddWithValue("raw_archive_key", (object?)ev.RawArchiveKey ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("raw_archive_key", NpgsqlDbType.Text, (object?)ev.RawArchiveKey ?? DBNull.Value);
             cmd.Parameters.AddWithValue("synced_at", ev.SyncedAt);
 
             await using NpgsqlDataReader reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
@@ -224,9 +224,9 @@ public sealed class PostgresMarketEventRepository : IMarketEventRepository
         await using NpgsqlConnection conn = await _dataSource.OpenConnectionAsync(cancellationToken).ConfigureAwait(false);
         await using NpgsqlCommand cmd = new(sql, conn);
         cmd.Parameters.AddWithValue("domains", NpgsqlDbType.Array | NpgsqlDbType.Text, domainSlugs);
-        cmd.Parameters.AddWithValue("status", (object?)statusFilter?.ToSlug() ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("max_resolution", (object?)maxResolutionUtc ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("search", (object?)trimmedSearch ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("status", NpgsqlDbType.Text, (object?)statusFilter?.ToSlug() ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("max_resolution", NpgsqlDbType.TimestampTz, (object?)maxResolutionUtc ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("search", NpgsqlDbType.Text, (object?)trimmedSearch ?? DBNull.Value);
         cmd.Parameters.AddWithValue("limit", boundedLimit);
 
         List<MarketEventDto> results = [];
@@ -293,8 +293,8 @@ public sealed class PostgresMarketEventRepository : IMarketEventRepository
         await using NpgsqlConnection conn = await _dataSource.OpenConnectionAsync(cancellationToken).ConfigureAwait(false);
         await using NpgsqlCommand cmd = new(sql, conn);
         cmd.Parameters.AddWithValue("id", eventId.Value);
-        cmd.Parameters.AddWithValue("override_slug", (object?)overrideArchetype?.ToSlug() ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("override_domain", (object?)overrideArchetype?.ToDomainCategory().ToSlug() ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("override_slug", NpgsqlDbType.Text, (object?)overrideArchetype?.ToSlug() ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("override_domain", NpgsqlDbType.Text, (object?)overrideArchetype?.ToDomainCategory().ToSlug() ?? DBNull.Value);
 
         await using NpgsqlDataReader reader = await cmd.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false))

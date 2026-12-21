@@ -1,3 +1,4 @@
+using System.Reflection;
 using Edgemont.Host.Middleware;
 using Edgemont.Host.Services;
 using Edgemont.Modules.Ledger;
@@ -10,6 +11,7 @@ using Edgemont.Modules.Strategies;
 using Edgemont.Persistence;
 using Edgemont.Planning.Native;
 using Edgemont.SharedKernel;
+using Npgsql;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,12 @@ builder.Services.AddSingleton<IArtifactObjectStore, InMemoryArtifactObjectStore>
 builder.Services.AddScoped<WorkspaceDashboardAggregator>();
 
 string? postgresConnectionString = builder.Configuration.GetConnectionString("Edgemont");
+if (string.IsNullOrWhiteSpace(postgresConnectionString) &&
+    builder.Environment.IsDevelopment() &&
+    string.Equals(Assembly.GetEntryAssembly()?.GetName().Name, "Edgemont.Host", StringComparison.Ordinal))
+{
+    postgresConnectionString = LocalPostgresEnvLoader.TryLoadConnectionString(builder.Environment.ContentRootPath);
+}
 bool enableLiveVenues = builder.Configuration.GetValue<bool>("MarketEvents:EnableLiveVenues");
 builder.Services.AddLedgerModule(postgresConnectionString);
 builder.Services.AddStrategiesModule(postgresConnectionString);
@@ -34,6 +42,15 @@ builder.Services.AddResearchModule(postgresConnectionString, searxngBaseUrl);
 builder.Services.AddSettlementsModule(postgresConnectionString);
 
 WebApplication app = builder.Build();
+
+// Apply embedded PostgreSQL 19 SQL migrations idempotently before serving traffic
+// whenever a PostgreSQL connection string is configured.
+if (!string.IsNullOrWhiteSpace(postgresConnectionString))
+{
+    NpgsqlDataSource dataSource = app.Services.GetRequiredService<NpgsqlDataSource>();
+    SqlMigrationRunner migrationRunner = new(dataSource);
+    await migrationRunner.MigrateAsync().ConfigureAwait(false);
+}
 
 if (!app.Environment.IsDevelopment())
 {
