@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Planning.Contracts</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Planning.Contracts</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\MarketEvents\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
+  </ItemGroup>
+</Project>

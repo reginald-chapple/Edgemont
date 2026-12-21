@@ -93,11 +93,15 @@
 
   @if (tab == "plan")
   {
-    <div class="card edgemont-card">
-      <div class="card-body">
-        <h2 class="h5 fw-semibold mb-2">Goal Plan</h2>
-        <p class="text-muted mb-3">Your strategy is funded with @s.Balances.AvailableCash.FormatPlain() in Available Cash and @s.Balances.ProtectedReserve.FormatPlain() in Protected Reserve. Sync market events next to build your shortlist and budget plan.</p>
-        <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/ledger">Open Full Trading Ledger</a>
+    <div id="strategy-plan-container"
+         hx-get="/strategies/@s.StrategyId/plan"
+         hx-trigger="load"
+         hx-swap="innerMorph">
+      <div class="card edgemont-card">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <span class="text-muted">Loading Goal Plan...</span>
+          <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/plan">Open Full Goal Plan</a>
+        </div>
       </div>
     </div>
   }

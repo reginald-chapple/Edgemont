@@ -14,5 +14,7 @@
     <ProjectReference Include="..\Modules\Strategies\Edgemont.Modules.Strategies\Edgemont.Modules.Strategies.csproj" />
     <ProjectReference Include="..\Modules\MarketEvents\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
     <ProjectReference Include="..\Modules\MarketEvents\Edgemont.Modules.MarketEvents\Edgemont.Modules.MarketEvents.csproj" />
+    <ProjectReference Include="..\Modules\Planning\Edgemont.Modules.Planning.Contracts\Edgemont.Modules.Planning.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Planning\Edgemont.Modules.Planning\Edgemont.Modules.Planning.csproj" />
   </ItemGroup>
 </Project>

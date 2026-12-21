@@ -1,0 +1,263 @@
+@*
+  Partial DOM Contract:
+  - Root element: `#strategy-plan-panel` (swapped via htmx 4 `outerMorph` / `innerMorph`).
+  - Expects `HX-Request: true` for partial rendering; `Vary: HX-Request` is emitted globally by middleware.
+  - All mutating forms include ASP.NET Core antiforgery tokens, `hx-disable="this"`, and `hx-sync="this:replace"`.
+  - External event titles and tickers are Razor-escaped and marked `hx-ignore`.
+  - Strictly plain-English copy: zero solver, accounting, or internal service jargon.
+*@
+@model Edgemont.Host.Models.StrategyPlanPageViewModel
+@using Edgemont.Modules.MarketEvents.Contracts
+@using Edgemont.Modules.Planning.Contracts
+@using Edgemont.SharedKernel
+@{
+  var s = Model.Strategy;
+}
+
+<div id="strategy-plan-panel">
+  @if (!string.IsNullOrEmpty(Model.Notice))
+  {
+    <div class="alert alert-success py-2 px-3 mb-3" role="status">@Model.Notice</div>
+  }
+  @if (!string.IsNullOrEmpty(Model.Error))
+  {
+    <div class="alert alert-danger py-2 px-3 mb-3" role="alert">@Model.Error</div>
+  }
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h2 class="h5 fw-semibold mb-1">Macro Goal Plan</h2>
+        <div class="small text-muted">
+          Available Cash: <strong>@s.Balances.AvailableCash.FormatPlain()</strong>
+          &middot; Protected Reserve (Untouched): <strong>@s.Balances.ProtectedReserve.FormatPlain()</strong>
+          &middot; Max Per Event: <strong>@s.MaxPerEvent.FormatPlain()</strong>
+          &middot; Target Date: <strong>@s.TargetDate.ToString("yyyy-MM-dd")</strong>
+        </div>
+      </div>
+
+      <form method="post"
+            action="/strategies/@s.StrategyId/plan/build"
+            hx-post="/strategies/@s.StrategyId/plan/build"
+            hx-target="#strategy-plan-panel"
+            hx-swap="outerMorph"
+            hx-sync="this:replace">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-primary btn-sm" hx-disable="this">
+          Build Goal Plan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  @if (!string.IsNullOrEmpty(Model.AdvisoryMessage) || (Model.FilterFunnel is not null && Model.FilterFunnel.EligibleCount == 0))
+  {
+    var f = Model.FilterFunnel;
+    <div class="card edgemont-card border-warning mb-4" id="filter-summary-card">
+      <div class="card-body">
+        <h3 class="h6 fw-semibold mb-2">Filter Summary</h3>
+        @if (!string.IsNullOrEmpty(Model.AdvisoryMessage))
+        {
+          <p class="mb-3">@Model.AdvisoryMessage</p>
+        }
+        @if (f is not null)
+        {
+          <div class="row g-2 small mb-3">
+            <div class="col-md-3"><strong>Scanned:</strong> @f.TotalScanned</div>
+            <div class="col-md-3"><strong>Unique Events:</strong> @f.AfterDeduplication</div>
+            <div class="col-md-3"><strong>Closed / Settled:</strong> @f.ExcludedClosedOrSettled</div>
+            <div class="col-md-3"><strong>Past Target Date:</strong> @f.ExcludedPastDeadline</div>
+            <div class="col-md-3"><strong>Outside Categories:</strong> @f.ExcludedOutsideCategories</div>
+            <div class="col-md-3"><strong>Unquoted / Wide Spread:</strong> @f.ExcludedUnquotedOrWideSpread</div>
+            <div class="col-md-3"><strong>Thin Order Book:</strong> @f.ExcludedInsufficientTopDepth</div>
+            <div class="col-md-3"><strong>Eligible Events:</strong> @f.EligibleCount</div>
+          </div>
+        }
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary btn-sm" href="/strategies/@s.StrategyId?tab=events">Refresh Events</a>
+          <a class="btn btn-outline-secondary btn-sm" href="/strategies/@s.StrategyId?tab=settings">Edit Strategy Categories &amp; Target Date</a>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (Model.DraftPlan is not null)
+  {
+    var draft = Model.DraftPlan;
+    <div class="card edgemont-card mb-4" id="draft-plan-review">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h5 fw-semibold mb-0">Draft Recommendation — Review Before Starting</h3>
+          <span class="badge text-bg-warning">Awaiting Your Agreement</span>
+        </div>
+
+        <div class="alert @(draft.GoalPaceStatus == GoalPaceStatus.OnTrack ? "alert-success" : "alert-info") py-2 px-3 mb-3">
+          <strong>@draft.GoalPaceStatus.ToDisplayLabel():</strong> @draft.GoalPaceSummary
+        </div>
+
+        <div class="row g-3 mb-4">
+          @foreach (var comp in draft.PostureComparisons)
+          {
+            <div class="col-md-4">
+              <div class="card h-100 @(comp.IsRecommended ? "border-primary" : "")">
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">@comp.Posture.ToDisplayLabel()</span>
+                    @if (comp.IsRecommended)
+                    {
+                      <span class="badge text-bg-primary">Recommended</span>
+                    }
+                  </div>
+                  <p class="small text-muted mb-2">@comp.Summary</p>
+                  <ul class="list-unstyled small mb-3">
+                    <li><strong>Events Selected:</strong> @comp.PickCount</li>
+                    <li><strong>Total Budget Used:</strong> @comp.TotalAllocated.FormatPlain()</li>
+                    <li><strong>Projected Gain Range:</strong> @comp.ExpectedGainLow.FormatPlain() – @comp.ExpectedGainHigh.FormatPlain()</li>
+                    <li><strong>Stress Downside:</strong> @comp.StressDownside.FormatPlain()</li>
+                  </ul>
+                  <form method="post"
+                        action="/strategies/@s.StrategyId/plan/@draft.PlanId/approve"
+                        hx-post="/strategies/@s.StrategyId/plan/@draft.PlanId/approve"
+                        hx-target="#strategy-plan-panel"
+                        hx-swap="outerMorph"
+                        hx-sync="this:replace"
+                        class="mt-auto">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Posture" value="@comp.Posture.ToSlug()" />
+                    <button type="submit"
+                            class="btn @(comp.IsRecommended ? "btn-primary" : "btn-outline-primary") btn-sm w-100"
+                            hx-disable="this">
+                      Agree &amp; Start Plan
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <h4 class="h6 fw-semibold mb-2">Proposed Event Shortlist (@draft.ChosenPosture.ToDisplayLabel())</h4>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Event</th>
+                <th>Category &amp; Style</th>
+                <th>Budget Envelope</th>
+                <th>Why Selected</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var pick in draft.Picks)
+              {
+                <tr>
+                  <td>
+                    <span class="badge text-bg-light">#@pick.ResearchPriorityRank</span>
+                    <div class="small text-muted">@pick.ResearchPriorityLabel</div>
+                  </td>
+                  <td>
+                    <div class="fw-semibold" hx-ignore>@pick.EventTitle</div>
+                    <div class="small text-muted font-monospace" hx-ignore>@pick.EventTicker</div>
+                  </td>
+                  <td class="small">
+                    <div>@pick.DomainCategory.ToDisplayLabel()</div>
+                    <div class="text-muted">@pick.ArchetypeSlug.ToDisplayLabel()</div>
+                  </td>
+                  <td class="fw-semibold">@pick.AllocatedEnvelope.FormatPlain()</td>
+                  <td class="small text-muted">@pick.SelectionReason</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (Model.ActivePlan is not null)
+  {
+    var active = Model.ActivePlan;
+    <div class="card edgemont-card" id="active-plan-checklist">
+      <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h3 class="h5 fw-semibold mb-1">Active Goal Plan Checklist</h3>
+            <div class="small text-muted">
+              Posture: <strong>@active.ChosenPosture.ToDisplayLabel()</strong>
+              &middot; Total Allocated: <strong>@active.TotalAllocated.FormatPlain()</strong>
+              &middot; Revision #@active.RevisionCount
+            </div>
+          </div>
+          <span class="badge text-bg-success">Approved &amp; Active</span>
+        </div>
+
+        <div class="alert @(active.GoalPaceStatus == GoalPaceStatus.OnTrack ? "alert-success" : "alert-info") py-2 px-3 mb-3">
+          <strong>@active.GoalPaceStatus.ToDisplayLabel():</strong> @active.GoalPaceSummary
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Event</th>
+                <th>Envelope</th>
+                <th>Remaining</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var pick in active.Picks)
+              {
+                <tr>
+                  <td>
+                    <span class="badge text-bg-light">#@pick.ResearchPriorityRank</span>
+                    <div class="small text-muted">@pick.ResearchPriorityLabel</div>
+                  </td>
+                  <td>
+                    <div class="fw-semibold" hx-ignore>@pick.EventTitle</div>
+                    <div class="small text-muted" hx-ignore>@pick.Venue.ToDisplayLabel() &middot; @pick.EventTicker</div>
+                  </td>
+                  <td class="fw-semibold">@pick.AllocatedEnvelope.FormatPlain()</td>
+                  <td>@pick.RemainingEnvelope.FormatPlain()</td>
+                  <td><span class="badge text-bg-secondary">@pick.Status.ToDisplayLabel()</span></td>
+                  <td class="text-end">
+                    @if (pick.Status == PlanPickStatus.PendingPlaybook)
+                    {
+                      <form method="post"
+                            action="/strategies/@s.StrategyId/plan/picks/@pick.PickId/skip"
+                            hx-post="/strategies/@s.StrategyId/plan/picks/@pick.PickId/skip"
+                            hx-target="#strategy-plan-panel"
+                            hx-swap="outerMorph"
+                            hx-sync="this:replace"
+                            class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-secondary btn-sm" hx-disable="this">
+                          Skip &amp; Release Budget
+                        </button>
+                      </form>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+  else if (Model.DraftPlan is null && string.IsNullOrEmpty(Model.AdvisoryMessage))
+  {
+    <div class="card edgemont-card">
+      <div class="card-body text-center py-5">
+        <h3 class="h6 fw-semibold mb-2">No Goal Plan built yet</h3>
+        <p class="text-muted small mb-3">
+          Sync market events for your strategy, then click <strong>Build Goal Plan</strong> to compare three capital-deployment options.
+        </p>
+        <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId?tab=events">Go to Scoped Events</a>
+      </div>
+    </div>
+  }
+</div>
