@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgravity_planner.a CMakeFiles/gravity_planner.dir/src/core/planner_ffi.cpp.o CMakeFiles/gravity_planner.dir/src/scheduling/scheduling.cpp.o CMakeFiles/gravity_planner.dir/src/resource/resource.cpp.o CMakeFiles/gravity_planner.dir/src/resource/optimization.cpp.o CMakeFiles/gravity_planner.dir/src/risk/risk_mpc.cpp.o CMakeFiles/gravity_planner.dir/src/risk/cvar_milp.cpp.o
+/usr/bin/ranlib libgravity_planner.a

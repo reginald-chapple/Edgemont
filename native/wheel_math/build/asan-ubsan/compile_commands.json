@@ -1,0 +1,116 @@
+[
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/abi.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/abi.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/abi.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/abi.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/coherence.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/coherence.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/coherence.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/coherence.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_ratings.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_ratings.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_scores.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_scores.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/elections.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/elections.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/elections.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/elections.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/macro.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/macro.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/macro.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/macro.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/assets.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/assets.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/assets.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/assets.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/weather_counts.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/weather_counts.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math.dir/src/odds.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/odds.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/odds.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math.dir/src/odds.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_tests.dir/tests/test_abi.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_abi.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_abi.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_tests.dir/tests/test_abi.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_coherence_tests.dir/tests/test_coherence.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_coherence.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_coherence.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_coherence_tests.dir/tests/test_coherence.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_sports_ratings_tests.dir/tests/test_sports_ratings.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_sports_ratings.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_sports_ratings.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_sports_ratings_tests.dir/tests/test_sports_ratings.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_sports_scores_tests.dir/tests/test_sports_scores.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_sports_scores.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_sports_scores.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_sports_scores_tests.dir/tests/test_sports_scores.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_elections_tests.dir/tests/test_elections.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_elections.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_elections.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_elections_tests.dir/tests/test_elections.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_macro_tests.dir/tests/test_macro.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_macro.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_macro.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_macro_tests.dir/tests/test_macro.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_assets_tests.dir/tests/test_assets.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_assets.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_assets.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_assets_tests.dir/tests/test_assets.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_weather_counts_tests.dir/tests/test_weather_counts.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_weather_counts.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_weather_counts.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_weather_counts_tests.dir/tests/test_weather_counts.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_hardening_tests.dir/tests/test_hardening_and_concurrency.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_hardening_and_concurrency.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_hardening_and_concurrency.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_hardening_tests.dir/tests/test_hardening_and_concurrency.cpp.o"
+},
+{
+  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan",
+  "command": "/usr/bin/c++ -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror -o CMakeFiles/wheel_math_odds_tests.dir/tests/test_odds.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_odds.cpp",
+  "file": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_odds.cpp",
+  "output": "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CMakeFiles/wheel_math_odds_tests.dir/tests/test_odds.cpp.o"
+}
+]
