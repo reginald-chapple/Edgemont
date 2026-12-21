@@ -100,4 +100,124 @@ public sealed class NativeInteropTests
             Assert.True(kelly.Value.TotalAllocatedFraction <= 0.25 + 1e-9);
         });
     }
+
+    [Fact]
+    public void WheelMathAllDomainArchetypeBindingsExecuteCleanlyAndProduceCoherentSimplexes()
+    {
+        // Sports ratings & scores
+        Result<double> elo = _wheel.ComputeEloWinProbability(1620, 1520, homeAdvantage: 40);
+        Assert.True(elo.IsSuccess);
+        Assert.InRange(elo.Value, 0.65, 0.75);
+
+        Result<double> pyth = _wheel.ComputePythagoreanExpectation(450, 380, 2.37);
+        Assert.True(pyth.IsSuccess);
+        Assert.InRange(pyth.Value, 0.55, 0.65);
+
+        Result<double> log5 = _wheel.ComputeLog5WinProbability(0.62, 0.48, 0.54);
+        Assert.True(log5.IsSuccess);
+        Assert.InRange(log5.Value, 0.60, 0.75);
+
+        Result<double> glicko = _wheel.ComputeGlicko1WinProbability(1600, 60, 1500, 80);
+        Assert.True(glicko.IsSuccess);
+        Assert.InRange(glicko.Value, 0.55, 0.70);
+
+        Result<double[]> pl = _wheel.ComputePlackettLuceWinProbabilities([0.8, 0.4, 0.1, -0.3]);
+        Assert.True(pl.IsSuccess);
+        Assert.InRange(pl.Value.Sum(), 0.999999, 1.000001);
+
+        Result<ThreeWayOutcomeResult> btd = _wheel.ComputeBradleyTerryDavidson(0.5, 0.2, 0.15, 0.4);
+        Assert.True(btd.IsSuccess);
+        Assert.InRange(btd.Value.ProbHomeWin + btd.Value.ProbDraw + btd.Value.ProbAwayWin, 0.999999, 1.000001);
+
+        Result<ThreeWayOutcomeResult> dc = _wheel.ComputeDixonColesMatchProbabilities(1.6, 1.1, -0.05);
+        Assert.True(dc.IsSuccess);
+        Assert.InRange(dc.Value.ProbHomeWin + dc.Value.ProbDraw + dc.Value.ProbAwayWin, 0.999999, 1.000001);
+
+        Result<ThreeWayOutcomeResult> skellam = _wheel.ComputeSkellamMatchProbabilities(1.5, 1.2);
+        Assert.True(skellam.IsSuccess);
+        Assert.InRange(skellam.Value.ProbHomeWin + skellam.Value.ProbDraw + skellam.Value.ProbAwayWin, 0.999999, 1.000001);
+
+        // Elections & polling
+        Result<DirichletPollPosteriorResult> pollPost = _wheel.ComputeDirichletPollPosterior([2.0, 2.0], [0.53, 0.47], 1200);
+        Assert.True(pollPost.IsSuccess);
+        Result<double[]> plurality = _wheel.ComputeDirichletPluralityWinProbabilities(pollPost.Value.PosteriorAlphas);
+        Assert.True(plurality.IsSuccess);
+        Assert.InRange(plurality.Value.Sum(), 0.999999, 1.000001);
+        Assert.True(plurality.Value[0] > 0.5);
+
+        Result<double[]> mnl = _wheel.ComputeMnlAggregateShares([0.6, 0.3, 0.1, 0.2, 0.5, 0.3], [0.55, 0.45], 2, 3);
+        Assert.True(mnl.IsSuccess);
+        Assert.InRange(mnl.Value.Sum(), 0.999999, 1.000001);
+
+        Result<CorrelatedElectionResult> multiState = _wheel.SimulateCorrelatedElection(
+            [0.15, -0.05, 0.20],
+            [0.04, 0.02, 0.02, 0.02, 0.04, 0.02, 0.02, 0.02, 0.04],
+            [19.0, 16.0, 15.0],
+            majorityThreshold: 26.0,
+            studentTDf: 5.0,
+            numSimulations: 2000,
+            seed: 42);
+        Assert.True(multiState.IsSuccess);
+        Assert.InRange(multiState.Value.MajorityWinProbability, 0.0, 1.0);
+
+        // Macroecon
+        Result<double[]> ordProbit = _wheel.ComputeOrderedProbit(0.2, 1.0, [-1.0, 0.0, 1.0]);
+        Assert.True(ordProbit.IsSuccess);
+        Assert.InRange(ordProbit.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double[]> hj = _wheel.ComputeHamiltonJordaMpp(0.65, 0.1, 1.0, [-0.5, 0.5], holdIndex: 1);
+        Assert.True(hj.IsSuccess);
+        Assert.InRange(hj.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double[]> gauss = _wheel.ComputeGaussianBrackets(2.8, 0.3, [2.5, 2.8, 3.1]);
+        Assert.True(gauss.IsSuccess);
+        Assert.InRange(gauss.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double[]> skew = _wheel.ComputeSkewNormalBrackets(2.8, 0.3, 1.5, [2.5, 2.8, 3.1]);
+        Assert.True(skew.IsSuccess);
+        Assert.InRange(skew.Value.Sum(), 0.999999, 1.000001);
+
+        // Assets & barriers
+        Result<double[]> gbm = _wheel.ComputeGbmTerminalBrackets(100.0, 0.08, 0.35, 0.25, [90.0, 100.0, 110.0]);
+        Assert.True(gbm.IsSuccess);
+        Assert.InRange(gbm.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double> touch = _wheel.ComputeSingleBarrierTouchProbability(100.0, 115.0, 0.08, 0.45, 0.25);
+        Assert.True(touch.IsSuccess);
+        Assert.InRange(touch.Value, 0.0, 1.0);
+
+        Result<DoubleBarrierResult> dbl = _wheel.ComputeDoubleBarrierFirstExit(100.0, 85.0, 115.0, 0.05, 0.40, 0.25);
+        Assert.True(dbl.IsSuccess);
+        Assert.InRange(dbl.Value.ProbUpperFirst + dbl.Value.ProbLowerFirst + dbl.Value.ProbNeither, 0.999999, 1.000001);
+
+        // Weather, counts, and deadlines
+        Result<EmosTemperatureResult> emos = _wheel.ComputeEmosTemperatureBrackets([72.0, 74.0, 73.5, 75.0], 0.0, 2.0, 1.0, [71, 74, 77]);
+        Assert.True(emos.IsSuccess);
+        Assert.InRange(emos.Value.Probabilities.Sum(), 0.999999, 1.000001);
+
+        Result<double[]> poisson = _wheel.ComputePoissonCountBrackets(4.2, [2U, 4U, 6U]);
+        Assert.True(poisson.IsSuccess);
+        Assert.InRange(poisson.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double[]> negbin = _wheel.ComputeNegbinCountBrackets(4.2, 3.0, [2U, 4U, 6U]);
+        Assert.True(negbin.IsSuccess);
+        Assert.InRange(negbin.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double> weibull = _wheel.ComputeWeibullConditionalCompletion(30.0, 1.4, 5.0, 25.0);
+        Assert.True(weibull.IsSuccess);
+        Assert.InRange(weibull.Value, 0.0, 1.0);
+
+        Result<double[]> cif = _wheel.ComputeCompetingRisksCif([25.0, 35.0], [1.2, 1.1], 20.0);
+        Assert.True(cif.IsSuccess);
+        Assert.InRange(cif.Value.Sum(), 0.999999, 1.000001);
+
+        // Coherence & binary Brier
+        Result<double[]> luce = _wheel.NormalizeLuce([3.0, 2.0, 1.0]);
+        Assert.True(luce.IsSuccess);
+        Assert.InRange(luce.Value.Sum(), 0.999999, 1.000001);
+
+        Result<double> brier = _wheel.ComputeBinaryBrierScore(0.75, outcomeOccurred: true);
+        Assert.True(brier.IsSuccess);
+        Assert.InRange(brier.Value, 0.062499, 0.062501);
+    }
 }

@@ -2,6 +2,7 @@ using Edgemont.Host.Middleware;
 using Edgemont.Modules.Ledger;
 using Edgemont.Modules.MarketEvents;
 using Edgemont.Modules.Planning;
+using Edgemont.Modules.Playbooks;
 using Edgemont.Modules.Strategies;
 using Edgemont.Persistence;
 using Edgemont.Planning.Native;
@@ -21,6 +22,7 @@ builder.Services.AddLedgerModule(postgresConnectionString);
 builder.Services.AddStrategiesModule(postgresConnectionString);
 builder.Services.AddMarketEventsModule(postgresConnectionString, enableLiveVenues);
 builder.Services.AddPlanningModule(postgresConnectionString);
+builder.Services.AddPlaybooksModule(postgresConnectionString);
 
 WebApplication app = builder.Build();
 

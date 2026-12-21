@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Playbooks</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Playbooks</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\Edgemont.Modules.Playbooks.Contracts\Edgemont.Modules.Playbooks.Contracts.csproj" />
+    <ProjectReference Include="..\..\Strategies\Edgemont.Modules.Strategies.Contracts\Edgemont.Modules.Strategies.Contracts.csproj" />
+    <ProjectReference Include="..\..\Planning\Edgemont.Modules.Planning.Contracts\Edgemont.Modules.Planning.Contracts.csproj" />
+    <ProjectReference Include="..\..\Ledger\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
+    <ProjectReference Include="..\..\MarketEvents\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.Planning.Native\Edgemont.Planning.Native.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Edgemont.Modules.Playbooks.Tests" />
+  </ItemGroup>
+</Project>

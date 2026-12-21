@@ -1,0 +1,180 @@
+@*
+  Partial DOM Contract:
+  - Swapped inside `#playbook-results-region` via htmx 4 `innerMorph` on live recalculation.
+  - Displays calibrated probability table, envelope usage progress meter, order-book slippage diagnostics,
+    and one-click Confirm Trade / Skip & Rebalance actions.
+  - External contract labels and tickers are Razor-escaped and marked `hx-ignore`.
+*@
+@model Edgemont.Host.Models.PlaybookWorkspaceViewModel
+@using Edgemont.Modules.Ledger.Contracts
+@using Edgemont.Modules.Playbooks.Contracts
+@using Edgemont.Modules.Planning.Contracts
+@{
+  var s = Model.Strategy;
+  var pick = Model.Pick;
+  var forecast = Model.Forecast;
+  bool isLocked = pick.Status != PlanPickStatus.PendingPlaybook;
+}
+
+@if (forecast is null)
+{
+  <div class="card edgemont-card">
+    <div class="card-body text-center py-5">
+      <p class="text-muted small mb-0">Adjust your inputs on the left and click <strong>Recalculate</strong> to see your probability breakdown and order size.</p>
+    </div>
+  </div>
+}
+else
+{
+  var primary = forecast.Recommendations.Count > 0 ? forecast.Recommendations[0] : null;
+  int usagePct = Model.EnvelopeUsagePercent;
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h3 class="h6 fw-semibold mb-0">Recommendation &amp; Envelope Budget</h3>
+        <span class="badge @(forecast.RecommendedAction == PlaybookAction.Skip ? "text-bg-secondary" : forecast.RecommendedAction == PlaybookAction.Watchlist ? "text-bg-warning" : "text-bg-success")">
+          @forecast.RecommendedAction.ToDisplayLabel()
+        </span>
+      </div>
+
+      <p class="small mb-3">@forecast.SummaryText</p>
+
+      <div class="mb-3">
+        <div class="d-flex justify-content-between small text-muted mb-1">
+          <span>Envelope Usage: <strong>@forecast.RecommendedTotalCost.FormatPlain()</strong> of <strong>@forecast.EffectiveEnvelope.FormatPlain()</strong></span>
+          <span>@usagePct%</span>
+        </div>
+        <div class="progress" style="height: 8px;" role="progressbar" aria-valuenow="@usagePct" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: @usagePct%"></div>
+        </div>
+      </div>
+
+      @if (primary is not null)
+      {
+        <div class="border rounded p-3 bg-light mb-3">
+          <div class="row g-2 small">
+            <div class="col-sm-6">
+              <div class="text-muted">Contract &amp; Side</div>
+              <div class="fw-semibold" hx-ignore>@primary.OptionLabel (@(primary.Side == PositionSide.Yes ? "YES" : "NO"))</div>
+            </div>
+            <div class="col-sm-3">
+              <div class="text-muted">Whole Contracts</div>
+              <div class="fw-semibold">@primary.Contracts</div>
+            </div>
+            <div class="col-sm-3">
+              <div class="text-muted">Unit Price</div>
+              <div class="fw-semibold">@primary.UnitCost.FormatPlain()</div>
+            </div>
+            <div class="col-sm-4">
+              <div class="text-muted">Estimated Entry Fees</div>
+              <div class="fw-semibold">@primary.EstimatedFee.FormatPlain()</div>
+            </div>
+            <div class="col-sm-4">
+              <div class="text-muted">All-In Cost</div>
+              <div class="fw-semibold">@primary.TotalCost.FormatPlain()</div>
+            </div>
+            <div class="col-sm-4">
+              <div class="text-muted">Projected Return (All-In)</div>
+              <div class="fw-semibold">@primary.ExpectedRoiPercent.ToString("0.1")%</div>
+            </div>
+          </div>
+
+          <div class="small mt-2 pt-2 border-top @(primary.SlippageCheck.ExceedsTopOfBookDepth ? "text-warning-emphasis" : "text-muted")">
+            <strong>Order Book Check:</strong> @primary.SlippageCheck.Summary
+          </div>
+        </div>
+      }
+
+      @if (!isLocked)
+      {
+        <div class="d-flex flex-wrap gap-2">
+          @if (primary is not null && primary.Contracts > 0)
+          {
+            <form method="post"
+                  action="/strategies/@s.StrategyId/picks/@pick.PickId/playbook/confirm"
+                  hx-post="/strategies/@s.StrategyId/picks/@pick.PickId/playbook/confirm"
+                  hx-target="#playbook-workspace"
+                  hx-swap="outerMorph"
+                  hx-sync="this:replace"
+                  class="d-inline">
+              @Html.AntiForgeryToken()
+              <input type="hidden" name="Ticker" value="@primary.MarketTicker" />
+              <input type="hidden" name="Side" value="@(primary.Side == PositionSide.Yes ? "yes" : "no")" />
+              <input type="hidden" name="Contracts" value="@primary.Contracts" />
+              <button type="submit" class="btn btn-primary btn-sm" hx-disable="this">
+                Confirm Trade (@primary.TotalCost.FormatPlain())
+              </button>
+            </form>
+          }
+
+          <form method="post"
+                action="/strategies/@s.StrategyId/picks/@pick.PickId/playbook/skip"
+                hx-post="/strategies/@s.StrategyId/picks/@pick.PickId/playbook/skip"
+                hx-target="#playbook-workspace"
+                hx-swap="outerMorph"
+                hx-sync="this:replace"
+                class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-secondary btn-sm" hx-disable="this">
+              Skip &amp; Rebalance Plan
+            </button>
+          </form>
+        </div>
+      }
+      else if (forecast.Status == PlaybookForecastStatus.Confirmed)
+      {
+        <div class="alert alert-success py-2 px-3 small mb-0">
+          Trade confirmed and recorded in your Trading Ledger.
+          <a href="/strategies/@s.StrategyId?tab=ledger" class="alert-link">View Ledger</a>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="card edgemont-card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h3 class="h6 fw-semibold mb-0">Your Estimate vs. Market Price</h3>
+        @if (forecast.MarginAdjusted)
+        {
+          <span class="badge text-bg-light">Market Margin Removed</span>
+        }
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th class="text-end">Your Estimate</th>
+              <th class="text-end">Fair Market</th>
+              <th class="text-end">Edge</th>
+              <th class="text-end">YES Ask</th>
+              <th class="text-end">NO Ask</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var opt in forecast.Options)
+            {
+              double edgePct = opt.EdgePoints * 100.0;
+              <tr>
+                <td>
+                  <div class="fw-semibold small" hx-ignore>@opt.Label</div>
+                  <div class="text-muted font-monospace" style="font-size: 0.75rem;" hx-ignore>@opt.MarketTicker</div>
+                </td>
+                <td class="text-end fw-semibold">@((opt.ForecastProbability * 100.0).ToString("0.1"))%</td>
+                <td class="text-end">@((opt.MarketImpliedProbability * 100.0).ToString("0.1"))%</td>
+                <td class="text-end @(edgePct > 0 ? "text-success fw-semibold" : "text-muted")">
+                  @(edgePct >= 0 ? "+" : "")@edgePct.ToString("0.1")%
+                </td>
+                <td class="text-end">@((opt.YesAskBps / 100.0).ToString("0.1"))c</td>
+                <td class="text-end">@((opt.NoAskBps / 100.0).ToString("0.1"))c</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+}

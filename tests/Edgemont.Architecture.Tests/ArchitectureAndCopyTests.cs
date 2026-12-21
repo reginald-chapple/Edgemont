@@ -111,6 +111,31 @@ public sealed class ArchitectureAndCopyTests
     }
 
     [Fact]
+    public void PlaybooksModuleReferencesSiblingContractsOnlyNeverSiblingImplementations()
+    {
+        Assembly contractsAsm = typeof(Edgemont.Modules.Playbooks.Contracts.IPlaybooksModule).Assembly;
+        string[] contractRefs = contractsAsm.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToArray();
+        Assert.DoesNotContain(contractRefs, r => r.StartsWith("Npgsql", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(contractRefs, r => r.StartsWith("Microsoft.AspNetCore", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(contractRefs, r => r.Equals("Edgemont.Persistence", StringComparison.OrdinalIgnoreCase));
+
+        Assembly implAsm = typeof(Edgemont.Modules.Playbooks.PlaybooksModuleExtensions).Assembly;
+        string[] implRefs = implAsm.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToArray();
+        Assert.Contains(implRefs, r => r.Equals("Edgemont.Modules.Strategies.Contracts", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(implRefs, r => r.Equals("Edgemont.Modules.Planning.Contracts", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(implRefs, r => r.Equals("Edgemont.Modules.Ledger.Contracts", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(implRefs, r => r.Equals("Edgemont.Modules.MarketEvents.Contracts", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(implRefs, r => r.Equals("Edgemont.Modules.Strategies", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(implRefs, r => r.Equals("Edgemont.Modules.Planning", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(implRefs, r => r.Equals("Edgemont.Modules.Ledger", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(implRefs, r => r.Equals("Edgemont.Modules.MarketEvents", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(
+            implRefs,
+            r => r.StartsWith("Edgemont.Modules.", StringComparison.OrdinalIgnoreCase) &&
+                 !r.EndsWith(".Contracts", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public async Task WorkspaceHomeRendersPlainEnglishWithSecurityHeaders()
     {
         await using WebApplicationFactory<Program> factory = new();

@@ -1,0 +1,25 @@
+@*
+  Full-page wrapper for the Guided Event Playbook workspace (/strategies/{strategyId}/picks/{pickId}/playbook).
+  Direct browser GET renders this layout page; htmx 4 requests return _PlaybookWorkspace or _PlaybookResults.
+*@
+@model Edgemont.Host.Models.PlaybookWorkspaceViewModel
+@{
+  ViewData["Title"] = $"{Model.Specification.Title} — {Model.Strategy.Name}";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <nav aria-label="breadcrumb" class="small">
+      <ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="/strategies">Strategies</a></li>
+        <li class="breadcrumb-item"><a href="/strategies/@Model.Strategy.StrategyId">@Model.Strategy.Name</a></li>
+        <li class="breadcrumb-item"><a href="/strategies/@Model.Strategy.StrategyId?tab=plan">Goal Plan</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Guided Playbook</li>
+      </ol>
+    </nav>
+    <h1 class="h4 fw-semibold mb-0">@Model.Specification.Title</h1>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="/strategies/@Model.Strategy.StrategyId?tab=plan">Back to Goal Plan</a>
+</div>
+
+<partial name="_PlaybookWorkspace" model="Model" />

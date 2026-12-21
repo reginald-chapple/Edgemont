@@ -224,6 +224,10 @@
                   <td>@pick.RemainingEnvelope.FormatPlain()</td>
                   <td><span class="badge text-bg-secondary">@pick.Status.ToDisplayLabel()</span></td>
                   <td class="text-end">
+                    <a class="btn btn-primary btn-sm me-1"
+                       href="/strategies/@s.StrategyId/picks/@pick.PickId/playbook">
+                      @(pick.Status == PlanPickStatus.PendingPlaybook ? "Open Playbook" : "View Playbook")
+                    </a>
                     @if (pick.Status == PlanPickStatus.PendingPlaybook)
                     {
                       <form method="post"

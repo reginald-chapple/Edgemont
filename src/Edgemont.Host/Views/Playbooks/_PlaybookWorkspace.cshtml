@@ -1,0 +1,132 @@
+@*
+  Partial DOM Contract:
+  - Root element: `#playbook-workspace` (swapped via htmx 4 `outerMorph` on Confirm Trade / Skip & Rebalance).
+  - Contains `#playbook-results-region` swapped via htmx 4 `innerMorph` on live input recalculation so form focus is preserved.
+  - All mutating forms include ASP.NET Core antiforgery tokens, `hx-disable="this"`, and `hx-sync="this:replace"`.
+  - External event titles, tickers, and contract labels are Razor-escaped and marked `hx-ignore`.
+  - Strictly plain-English copy: zero solver, accounting, or internal service jargon.
+*@
+@model Edgemont.Host.Models.PlaybookWorkspaceViewModel
+@using System.Globalization
+@using Edgemont.Modules.MarketEvents.Contracts
+@using Edgemont.Modules.Playbooks.Contracts
+@using Edgemont.Modules.Planning.Contracts
+@using Edgemont.SharedKernel
+@{
+  var s = Model.Strategy;
+  var pick = Model.Pick;
+  var ev = Model.MarketEvent;
+  var spec = Model.Specification;
+  bool isLocked = pick.Status != PlanPickStatus.PendingPlaybook;
+}
+
+<div id="playbook-workspace">
+  @if (!string.IsNullOrEmpty(Model.Notice))
+  {
+    <div class="alert alert-success py-2 px-3 mb-3" role="status">@Model.Notice</div>
+  }
+  @if (!string.IsNullOrEmpty(Model.Error))
+  {
+    <div class="alert alert-danger py-2 px-3 mb-3" role="alert">@Model.Error</div>
+  }
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <span class="badge text-bg-light mb-2">@ev.Venue.ToDisplayLabel() &middot; @ev.MatchedDomain.ToDisplayLabel()</span>
+          <h2 class="h5 fw-semibold mb-1" hx-ignore>@ev.Title</h2>
+          <div class="small text-muted" hx-ignore>
+            <span class="font-monospace">@ev.EventTicker</span>
+            @if (ev.EffectiveResolutionAt.HasValue)
+            {
+              <span> &middot; Resolves @ev.EffectiveResolutionAt.Value.ToString("yyyy-MM-dd")</span>
+            }
+          </div>
+        </div>
+        <div class="text-end">
+          <div class="small text-muted">Pick Status</div>
+          <span class="badge @(pick.Status == PlanPickStatus.Entered ? "text-bg-success" : pick.Status == PlanPickStatus.Skipped ? "text-bg-secondary" : "text-bg-primary")">
+            @pick.Status.ToDisplayLabel()
+          </span>
+        </div>
+      </div>
+
+      <hr class="my-3" />
+
+      <div class="row g-3 align-items-center">
+        <div class="col-md-3">
+          <div class="small text-muted">Assigned Pick Envelope</div>
+          <div class="fw-semibold">@pick.AllocatedEnvelope.FormatPlain()</div>
+        </div>
+        <div class="col-md-3">
+          <div class="small text-muted">Effective Envelope Limit</div>
+          <div class="fw-semibold">@Model.EffectiveEnvelope.FormatPlain()</div>
+        </div>
+        <div class="col-md-3">
+          <div class="small text-muted">Strategy Available Cash</div>
+          <div class="fw-semibold">@s.Balances.AvailableCash.FormatPlain()</div>
+        </div>
+        <div class="col-md-3">
+          <div class="small text-muted">Protected Reserve (Untouched)</div>
+          <div class="fw-semibold">@s.Balances.ProtectedReserve.FormatPlain()</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <h3 class="h6 fw-semibold mb-1">Your Plain-English Inputs</h3>
+          <p class="small text-muted mb-2">@spec.PlainEnglishSummary</p>
+          <p class="small text-muted mb-3"><strong>Research Tip:</strong> @spec.GuidancePrompt</p>
+
+          <form method="post"
+                action="/strategies/@s.StrategyId/picks/@pick.PickId/playbook/calculate"
+                hx-post="/strategies/@s.StrategyId/picks/@pick.PickId/playbook/calculate"
+                hx-target="#playbook-results-region"
+                hx-swap="innerMorph"
+                hx-sync="this:replace"
+                hx-trigger="submit, change delay:250ms from:input">
+            @Html.AntiForgeryToken()
+
+            @foreach (var field in spec.Fields)
+            {
+              double currentVal = Model.GetFieldValue(field);
+              string inputId = $"field-{field.Key}";
+              <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1" for="@inputId">@field.Label</label>
+                <input id="@inputId"
+                       name="input_@field.Key"
+                       type="number"
+                       class="form-control form-control-sm"
+                       value="@currentVal.ToString("0.####", CultureInfo.InvariantCulture)"
+                       min="@field.MinValue.ToString("0.####", CultureInfo.InvariantCulture)"
+                       max="@field.MaxValue.ToString("0.####", CultureInfo.InvariantCulture)"
+                       step="@field.Step.ToString("0.####", CultureInfo.InvariantCulture)"
+                       @(isLocked ? "disabled" : null)
+                       required />
+                <div class="form-text">@field.HelpText</div>
+              </div>
+            }
+
+            @if (!isLocked)
+            {
+              <button type="submit" class="btn btn-outline-primary btn-sm w-100" hx-disable="this">
+                Recalculate Forecast &amp; Order Size
+              </button>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div id="playbook-results-region">
+        <partial name="_PlaybookResults" model="Model" />
+      </div>
+    </div>
+  </div>
+</div>

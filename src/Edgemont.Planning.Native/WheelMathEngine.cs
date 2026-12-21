@@ -82,8 +82,51 @@ public sealed record MultiOutcomeKellyResult(
     double ExpectedRobustLogGrowth,
     uint Iterations);
 
+/// <summary>Three-way match outcome simplex (Home Win / Draw / Away Win).</summary>
+/// <param name="ProbHomeWin">Probability of home win.</param>
+/// <param name="ProbDraw">Probability of draw.</param>
+/// <param name="ProbAwayWin">Probability of away win.</param>
+public sealed record ThreeWayOutcomeResult(double ProbHomeWin, double ProbDraw, double ProbAwayWin);
+
+/// <summary>Dirichlet-Multinomial conjugate poll update summary and posterior parameters.</summary>
+/// <param name="EffectiveSampleSize">Variance-deflated effective sample size.</param>
+/// <param name="PosteriorAlphas">Posterior Dirichlet concentration parameters.</param>
+/// <param name="ExpectedShares">Posterior expected vote shares.</param>
+/// <param name="MarginalStdDevs">Posterior marginal standard deviations.</param>
+public sealed record DirichletPollPosteriorResult(
+    double EffectiveSampleSize,
+    double[] PosteriorAlphas,
+    double[] ExpectedShares,
+    double[] MarginalStdDevs);
+
+/// <summary>Correlated multi-race election simulation summary.</summary>
+/// <param name="MajorityWinProbability">Probability of reaching the electoral/seat majority threshold.</param>
+/// <param name="ExpectedElectoralVotes">Expected electoral vote or seat total.</param>
+/// <param name="StdDevElectoralVotes">Standard deviation of electoral vote or seat total.</param>
+/// <param name="McStandardError">Monte Carlo standard error of the majority win probability.</param>
+/// <param name="StateWinProbabilities">Per-state win probabilities.</param>
+public sealed record CorrelatedElectionResult(
+    double MajorityWinProbability,
+    double ExpectedElectoralVotes,
+    double StdDevElectoralVotes,
+    double McStandardError,
+    double[] StateWinProbabilities);
+
+/// <summary>Three-way absorbing double-barrier first-exit probability simplex.</summary>
+/// <param name="ProbUpperFirst">Probability of touching the upper barrier first.</param>
+/// <param name="ProbLowerFirst">Probability of touching the lower barrier first.</param>
+/// <param name="ProbNeither">Probability of touching neither barrier before horizon.</param>
+public sealed record DoubleBarrierResult(double ProbUpperFirst, double ProbLowerFirst, double ProbNeither);
+
+/// <summary>Calibrated EMOS temperature bracket forecast result.</summary>
+/// <param name="Probabilities">Simplex bracket probabilities summing to 1.</param>
+/// <param name="CalibratedMean">Bias-corrected ensemble mean.</param>
+/// <param name="CalibratedStdDev">Calibrated forecast standard deviation.</param>
+public sealed record EmosTemperatureResult(double[] Probabilities, double CalibratedMean, double CalibratedStdDev);
+
 /// <summary>
 /// Stateless, thread-safe managed contract for the native C++23 Prediction-Market Probability &amp; Odds Engine (<c>libwheel_math</c>).
+/// Covers all 14 domain forecasting archetypes, simplex coherence, proper scoring rules, and market microstructure sizing.
 /// </summary>
 public interface IWheelMathEngine
 {
@@ -118,11 +161,182 @@ public interface IWheelMathEngine
         double kellyFraction,
         double maxTotalFraction);
 
+    /// <summary>Normalizes strictly positive worths onto the probability simplex via Luce's choice axiom.</summary>
+    Result<double[]> NormalizeLuce(ReadOnlySpan<double> worths);
+
+    /// <summary>Maps unconstrained real logits onto the probability simplex via temperature-scaled softmax.</summary>
+    Result<double[]> ComputeSoftmax(ReadOnlySpan<double> logits, double inverseTemperature = 1.0);
+
     /// <summary>Computes the strictly proper binary Brier score <c>(p - y)^2</c>.</summary>
     Result<double> ComputeBinaryBrierScore(double forecastProbability, bool outcomeOccurred);
 
-    /// <summary>Computes Elo win probability for team A against team B.</summary>
+    /// <summary>Computes Elo win probability for team A against team B with optional additive home advantage.</summary>
     Result<double> ComputeEloWinProbability(double ratingA, double ratingB, double homeAdvantage = 0.0, double scale = 400.0);
+
+    /// <summary>Computes Pythagorean win expectation with optional Weibull translation shift.</summary>
+    Result<double> ComputePythagoreanExpectation(double pointsFor, double pointsAgainst, double exponent, double weibullShift = 0.0);
+
+    /// <summary>Computes Bill James Log5 head-to-head win probability.</summary>
+    Result<double> ComputeLog5WinProbability(double probA, double probB, double homeWinRate = 0.5);
+
+    /// <summary>Computes Glicko-1 pairwise win probability attenuated by combined rating deviation.</summary>
+    Result<double> ComputeGlicko1WinProbability(double ratingA, double rdA, double ratingB, double rdB);
+
+    /// <summary>Computes Plackett-Luce multi-competitor outright win probabilities from log-abilities.</summary>
+    Result<double[]> ComputePlackettLuceWinProbabilities(ReadOnlySpan<double> logAbilities);
+
+    /// <summary>Computes three-way Win/Draw/Loss probabilities via Bradley-Terry-Davidson.</summary>
+    Result<ThreeWayOutcomeResult> ComputeBradleyTerryDavidson(
+        double logStrengthHome,
+        double logStrengthAway,
+        double homeAdvantage,
+        double tieParameter);
+
+    /// <summary>Computes three-way Win/Draw/Loss probabilities via Dixon-Coles low-scoring Poisson.</summary>
+    Result<ThreeWayOutcomeResult> ComputeDixonColesMatchProbabilities(double lambdaHome, double muAway, double rho);
+
+    /// <summary>Computes three-way Win/Draw/Loss probabilities via exact Skellam margin distribution.</summary>
+    Result<ThreeWayOutcomeResult> ComputeSkellamMatchProbabilities(double lambdaHome, double lambdaAway);
+
+    /// <summary>Computes weighted aggregate vote shares from a multinomial logit utility matrix.</summary>
+    Result<double[]> ComputeMnlAggregateShares(
+        ReadOnlySpan<double> utilitiesFlat,
+        ReadOnlySpan<double> voterWeights,
+        int numVoters,
+        int numCandidates);
+
+    /// <summary>Computes a Kish-deflated conjugate Dirichlet-Multinomial poll posterior.</summary>
+    Result<DirichletPollPosteriorResult> ComputeDirichletPollPosterior(
+        ReadOnlySpan<double> priorAlphas,
+        ReadOnlySpan<double> pollShares,
+        double rawSampleSize,
+        double weightCv = 0.25,
+        double clusterAndNsMultiplier = 1.25);
+
+    /// <summary>Computes plurality win probabilities under a Dirichlet posterior.</summary>
+    Result<double[]> ComputeDirichletPluralityWinProbabilities(
+        ReadOnlySpan<double> alphas,
+        ulong mcSamples = 20_000,
+        ulong seed = 42);
+
+    /// <summary>Simulates correlated multi-state election seat/electoral-vote totals and majority win probability.</summary>
+    Result<CorrelatedElectionResult> SimulateCorrelatedElection(
+        ReadOnlySpan<double> stateLogitMeans,
+        ReadOnlySpan<double> scaleMatrixFlat,
+        ReadOnlySpan<double> electoralWeights,
+        double majorityThreshold,
+        double studentTDf = 5.0,
+        ulong numSimulations = 10_000,
+        ulong seed = 42);
+
+    /// <summary>Evaluates Ordered Probit probabilities across discrete ordered policy buckets.</summary>
+    Result<double[]> ComputeOrderedProbit(double latentIndex, double errorScale, ReadOnlySpan<double> cutpoints);
+
+    /// <summary>Evaluates Hamilton-Jorda two-stage policy move probabilities with explicit hold index.</summary>
+    Result<double[]> ComputeHamiltonJordaMpp(
+        double moveHazard,
+        double latentIndex,
+        double errorScale,
+        ReadOnlySpan<double> activeCutpoints,
+        int holdIndex);
+
+    /// <summary>Partitions a Gaussian forecast into contiguous range brackets.</summary>
+    Result<double[]> ComputeGaussianBrackets(
+        double mean,
+        double stddev,
+        ReadOnlySpan<double> boundaries,
+        double boundaryShift = 0.0);
+
+    /// <summary>Partitions a moment-matched Azzalini Skew-Normal forecast into contiguous range brackets.</summary>
+    Result<double[]> ComputeSkewNormalBrackets(
+        double targetMean,
+        double targetStddev,
+        double slantAlpha,
+        ReadOnlySpan<double> boundaries,
+        double boundaryShift = 0.0);
+
+    /// <summary>Partitions a Location-Scale Student-t forecast into contiguous range brackets.</summary>
+    Result<double[]> ComputeStudentTBrackets(
+        double locationMu,
+        double scaleS,
+        double dfNu,
+        ReadOnlySpan<double> boundaries,
+        double boundaryShift = 0.0);
+
+    /// <summary>Partitions physical-measure GBM terminal prices into contiguous price brackets.</summary>
+    Result<double[]> ComputeGbmTerminalBrackets(
+        double spot,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        ReadOnlySpan<double> boundaries);
+
+    /// <summary>Partitions physical-measure Merton Jump-Diffusion terminal prices into contiguous brackets.</summary>
+    Result<double[]> ComputeMertonJumpDiffusionBrackets(
+        double spot,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        double jumpIntensity,
+        double jumpMeanLog,
+        double jumpVolLog,
+        ReadOnlySpan<double> boundaries);
+
+    /// <summary>Computes single-barrier hit-before-deadline touch probability.</summary>
+    Result<double> ComputeSingleBarrierTouchProbability(
+        double spot,
+        double barrier,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        uint monitoringSteps = 0);
+
+    /// <summary>Computes three-way absorbing double-barrier first-exit probabilities.</summary>
+    Result<DoubleBarrierResult> ComputeDoubleBarrierFirstExit(
+        double spot,
+        double lowerBarrier,
+        double upperBarrier,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        uint monitoringSteps = 0);
+
+    /// <summary>Computes EMOS calibrated temperature bracket probabilities from ensemble forecasts.</summary>
+    Result<EmosTemperatureResult> ComputeEmosTemperatureBrackets(
+        ReadOnlySpan<double> ensembleForecasts,
+        double biasA,
+        double spreadC,
+        double spreadD,
+        ReadOnlySpan<int> upperBoundsInclusive);
+
+    /// <summary>Partitions a Generalized Extreme Value distribution into contiguous brackets.</summary>
+    Result<double[]> ComputeGevBrackets(
+        double locationMu,
+        double scaleSigma,
+        double shapeXi,
+        ReadOnlySpan<double> boundaries);
+
+    /// <summary>Partitions an inhomogeneous Poisson event count into integer brackets.</summary>
+    Result<double[]> ComputePoissonCountBrackets(double integratedRate, ReadOnlySpan<uint> upperBoundsInclusive);
+
+    /// <summary>Partitions an overdispersed Negative Binomial event count into integer brackets.</summary>
+    Result<double[]> ComputeNegbinCountBrackets(
+        double mean,
+        double dispersionR,
+        ReadOnlySpan<uint> upperBoundsInclusive);
+
+    /// <summary>Computes conditional Weibull milestone completion probability before a deadline.</summary>
+    Result<double> ComputeWeibullConditionalCompletion(
+        double scaleLambda,
+        double shapeK,
+        double elapsedT0,
+        double deadlineT);
+
+    /// <summary>Computes K-way competing-risks cumulative incidence probabilities plus none-before-deadline.</summary>
+    Result<double[]> ComputeCompetingRisksCif(
+        ReadOnlySpan<double> scalesLambda,
+        ReadOnlySpan<double> shapesK,
+        double deadlineT);
 }
 
 /// <summary>
@@ -292,10 +506,49 @@ public sealed unsafe class NativeWheelMathEngine : IWheelMathEngine
     }
 
     /// <inheritdoc />
+    public Result<double[]> NormalizeLuce(ReadOnlySpan<double> worths)
+    {
+        if (worths.Length < 2)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.luce_dimensions", "At least two positive weights are required."));
+        }
+
+        double[] probs = new double[worths.Length];
+        fixed (double* wPtr = worths)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.LuceNormalize(wPtr, (nuint)worths.Length, oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeSoftmax(ReadOnlySpan<double> logits, double inverseTemperature = 1.0)
+    {
+        if (logits.Length < 2)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.softmax_dimensions", "At least two scores are required."));
+        }
+
+        double[] probs = new double[logits.Length];
+        double lse = 0.0;
+        fixed (double* lPtr = logits)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.Softmax(lPtr, (nuint)logits.Length, inverseTemperature, oPtr, &lse);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
     public Result<double> ComputeBinaryBrierScore(double forecastProbability, bool outcomeOccurred)
     {
+        double prob = forecastProbability;
+        double outcome = outcomeOccurred ? 1.0 : 0.0;
         double brier = 0.0;
-        int status = WheelMathNativeMethods.BrierBinary(forecastProbability, outcomeOccurred ? 1 : 0, &brier);
+        int status = WheelMathNativeMethods.BrierBinary(&prob, &outcome, 1, &brier);
         return status == 0
             ? Result<double>.Success(brier)
             : Result<double>.Failure(MapStatus(status));
@@ -305,10 +558,677 @@ public sealed unsafe class NativeWheelMathEngine : IWheelMathEngine
     public Result<double> ComputeEloWinProbability(double ratingA, double ratingB, double homeAdvantage = 0.0, double scale = 400.0)
     {
         double prob = 0.0;
-        int status = WheelMathNativeMethods.EloWinProbability(ratingA, ratingB, homeAdvantage, scale, &prob);
+        int status = WheelMathNativeMethods.EloWinProbability(ratingA + homeAdvantage, ratingB, scale, &prob);
         return status == 0
             ? Result<double>.Success(prob)
             : Result<double>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<double> ComputePythagoreanExpectation(double pointsFor, double pointsAgainst, double exponent, double weibullShift = 0.0)
+    {
+        double prob = 0.0;
+        int status = WheelMathNativeMethods.PythagoreanExpectation(pointsFor, pointsAgainst, exponent, weibullShift, &prob);
+        return status == 0
+            ? Result<double>.Success(prob)
+            : Result<double>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<double> ComputeLog5WinProbability(double probA, double probB, double homeWinRate = 0.5)
+    {
+        double prob = 0.0;
+        int status = WheelMathNativeMethods.Log5(probA, probB, homeWinRate, &prob);
+        return status == 0
+            ? Result<double>.Success(prob)
+            : Result<double>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<double> ComputeGlicko1WinProbability(double ratingA, double rdA, double ratingB, double rdB)
+    {
+        double prob = 0.0;
+        int status = WheelMathNativeMethods.Glicko1WinProbability(ratingA, rdA, ratingB, rdB, &prob);
+        return status == 0
+            ? Result<double>.Success(prob)
+            : Result<double>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputePlackettLuceWinProbabilities(ReadOnlySpan<double> logAbilities)
+    {
+        if (logAbilities.Length < 2)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.pl_dimensions", "At least two competitors are required."));
+        }
+
+        double[] probs = new double[logAbilities.Length];
+        fixed (double* aPtr = logAbilities)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.PlackettLuceWinProbs(aPtr, (nuint)logAbilities.Length, oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<ThreeWayOutcomeResult> ComputeBradleyTerryDavidson(
+        double logStrengthHome,
+        double logStrengthAway,
+        double homeAdvantage,
+        double tieParameter)
+    {
+        WheelMathNativeMethods.WheelBtdResult res = default;
+        int status = WheelMathNativeMethods.BradleyTerryDavidson(
+            logStrengthHome,
+            logStrengthAway,
+            homeAdvantage,
+            tieParameter,
+            &res);
+        return status == 0
+            ? Result<ThreeWayOutcomeResult>.Success(new ThreeWayOutcomeResult(res.ProbHomeWin, res.ProbDraw, res.ProbAwayWin))
+            : Result<ThreeWayOutcomeResult>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<ThreeWayOutcomeResult> ComputeDixonColesMatchProbabilities(double lambdaHome, double muAway, double rho)
+    {
+        WheelMathNativeMethods.WheelThreeWayResult res = default;
+        int status = WheelMathNativeMethods.DixonColesMatchProbs(lambdaHome, muAway, rho, &res);
+        return status == 0
+            ? Result<ThreeWayOutcomeResult>.Success(new ThreeWayOutcomeResult(res.ProbHomeWin, res.ProbDraw, res.ProbAwayWin))
+            : Result<ThreeWayOutcomeResult>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<ThreeWayOutcomeResult> ComputeSkellamMatchProbabilities(double lambdaHome, double lambdaAway)
+    {
+        WheelMathNativeMethods.WheelThreeWayResult res = default;
+        int status = WheelMathNativeMethods.SkellamMatchProbs(lambdaHome, lambdaAway, &res);
+        return status == 0
+            ? Result<ThreeWayOutcomeResult>.Success(new ThreeWayOutcomeResult(res.ProbHomeWin, res.ProbDraw, res.ProbAwayWin))
+            : Result<ThreeWayOutcomeResult>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeMnlAggregateShares(
+        ReadOnlySpan<double> utilitiesFlat,
+        ReadOnlySpan<double> voterWeights,
+        int numVoters,
+        int numCandidates)
+    {
+        if (numVoters < 1 || numCandidates < 2 || voterWeights.Length != numVoters || utilitiesFlat.Length != numVoters * numCandidates)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.mnl_dimensions", "Voter utility matrix dimensions do not match voter and candidate counts."));
+        }
+
+        double[] shares = new double[numCandidates];
+        fixed (double* uPtr = utilitiesFlat)
+        fixed (double* wPtr = voterWeights)
+        fixed (double* oPtr = shares)
+        {
+            int status = WheelMathNativeMethods.MnlAggregateShares(
+                uPtr,
+                wPtr,
+                (nuint)numVoters,
+                (nuint)numCandidates,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(shares) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<DirichletPollPosteriorResult> ComputeDirichletPollPosterior(
+        ReadOnlySpan<double> priorAlphas,
+        ReadOnlySpan<double> pollShares,
+        double rawSampleSize,
+        double weightCv = 0.25,
+        double clusterAndNsMultiplier = 1.25)
+    {
+        int n = priorAlphas.Length;
+        if (n < 2 || pollShares.Length != n)
+        {
+            return Result<DirichletPollPosteriorResult>.Failure(
+                DomainError.Validation("math.dirichlet_dimensions", "At least two matching candidate poll shares are required."));
+        }
+
+        WheelMathNativeMethods.WheelDirichletPollSummary summary = default;
+        double[] postAlphas = new double[n];
+        double[] expShares = new double[n];
+        double[] sds = new double[n];
+
+        fixed (double* pPtr = priorAlphas)
+        fixed (double* sPtr = pollShares)
+        fixed (double* aPtr = postAlphas)
+        fixed (double* ePtr = expShares)
+        fixed (double* sdPtr = sds)
+        {
+            int status = WheelMathNativeMethods.DirichletPollPosterior(
+                pPtr,
+                sPtr,
+                (nuint)n,
+                rawSampleSize,
+                weightCv,
+                clusterAndNsMultiplier,
+                &summary,
+                aPtr,
+                ePtr,
+                sdPtr);
+            if (status != 0)
+            {
+                return Result<DirichletPollPosteriorResult>.Failure(MapStatus(status));
+            }
+        }
+
+        return Result<DirichletPollPosteriorResult>.Success(new DirichletPollPosteriorResult(
+            summary.EffectiveSampleSize,
+            postAlphas,
+            expShares,
+            sds));
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeDirichletPluralityWinProbabilities(
+        ReadOnlySpan<double> alphas,
+        ulong mcSamples = 20_000,
+        ulong seed = 42)
+    {
+        if (alphas.Length < 2)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.dirichlet_win_dimensions", "At least two candidates are required."));
+        }
+
+        double[] probs = new double[alphas.Length];
+        fixed (double* aPtr = alphas)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.DirichletPluralityWinProbs(
+                aPtr,
+                (nuint)alphas.Length,
+                mcSamples,
+                seed,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<CorrelatedElectionResult> SimulateCorrelatedElection(
+        ReadOnlySpan<double> stateLogitMeans,
+        ReadOnlySpan<double> scaleMatrixFlat,
+        ReadOnlySpan<double> electoralWeights,
+        double majorityThreshold,
+        double studentTDf = 5.0,
+        ulong numSimulations = 10_000,
+        ulong seed = 42)
+    {
+        int s = stateLogitMeans.Length;
+        if (s < 1 || electoralWeights.Length != s || scaleMatrixFlat.Length != s * s)
+        {
+            return Result<CorrelatedElectionResult>.Failure(
+                DomainError.Validation("math.election_sim_dimensions", "State arrays and covariance matrix dimensions must match."));
+        }
+
+        WheelMathNativeMethods.WheelMultiRaceSimResult simRes = default;
+        double[] stateProbs = new double[s];
+
+        fixed (double* mPtr = stateLogitMeans)
+        fixed (double* covPtr = scaleMatrixFlat)
+        fixed (double* wPtr = electoralWeights)
+        fixed (double* spPtr = stateProbs)
+        {
+            int status = WheelMathNativeMethods.SimulateCorrelatedElection(
+                mPtr,
+                covPtr,
+                wPtr,
+                (nuint)s,
+                majorityThreshold,
+                studentTDf,
+                numSimulations,
+                seed,
+                &simRes,
+                spPtr);
+            if (status != 0)
+            {
+                return Result<CorrelatedElectionResult>.Failure(MapStatus(status));
+            }
+        }
+
+        return Result<CorrelatedElectionResult>.Success(new CorrelatedElectionResult(
+            simRes.MajorityWinProb,
+            simRes.ExpectedElectoralVotes,
+            simRes.StddevElectoralVotes,
+            simRes.McStandardError,
+            stateProbs));
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeOrderedProbit(double latentIndex, double errorScale, ReadOnlySpan<double> cutpoints)
+    {
+        if (cutpoints.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.ordered_probit_cutpoints", "At least one cutpoint is required."));
+        }
+
+        double[] probs = new double[cutpoints.Length + 1];
+        fixed (double* cPtr = cutpoints)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.OrderedProbit(
+                latentIndex,
+                errorScale,
+                cPtr,
+                (nuint)cutpoints.Length,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeHamiltonJordaMpp(
+        double moveHazard,
+        double latentIndex,
+        double errorScale,
+        ReadOnlySpan<double> activeCutpoints,
+        int holdIndex)
+    {
+        if (activeCutpoints.Length < 1 || holdIndex < 0 || holdIndex > activeCutpoints.Length + 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.hj_mpp_args", "Invalid active cutpoints or hold index."));
+        }
+
+        double[] probs = new double[activeCutpoints.Length + 2];
+        fixed (double* cPtr = activeCutpoints)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.HamiltonJordaMpp(
+                moveHazard,
+                latentIndex,
+                errorScale,
+                cPtr,
+                (nuint)activeCutpoints.Length,
+                (nuint)holdIndex,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeGaussianBrackets(
+        double mean,
+        double stddev,
+        ReadOnlySpan<double> boundaries,
+        double boundaryShift = 0.0)
+    {
+        if (boundaries.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.gaussian_brackets", "At least one interior boundary is required."));
+        }
+
+        double[] probs = new double[boundaries.Length + 1];
+        fixed (double* bPtr = boundaries)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.GaussianBrackets(
+                mean,
+                stddev,
+                bPtr,
+                (nuint)boundaries.Length,
+                boundaryShift,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeSkewNormalBrackets(
+        double targetMean,
+        double targetStddev,
+        double slantAlpha,
+        ReadOnlySpan<double> boundaries,
+        double boundaryShift = 0.0)
+    {
+        if (boundaries.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.skew_normal_brackets", "At least one interior boundary is required."));
+        }
+
+        double xi = 0.0;
+        double omega = 0.0;
+        int mmStatus = WheelMathNativeMethods.SkewNormalMomentMatch(targetMean, targetStddev, slantAlpha, &xi, &omega);
+        if (mmStatus != 0)
+        {
+            return Result<double[]>.Failure(MapStatus(mmStatus));
+        }
+
+        double[] probs = new double[boundaries.Length + 1];
+        fixed (double* bPtr = boundaries)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.SkewNormalBrackets(
+                xi,
+                omega,
+                slantAlpha,
+                bPtr,
+                (nuint)boundaries.Length,
+                boundaryShift,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeStudentTBrackets(
+        double locationMu,
+        double scaleS,
+        double dfNu,
+        ReadOnlySpan<double> boundaries,
+        double boundaryShift = 0.0)
+    {
+        if (boundaries.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.student_t_brackets", "At least one interior boundary is required."));
+        }
+
+        double[] probs = new double[boundaries.Length + 1];
+        fixed (double* bPtr = boundaries)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.StudentTBrackets(
+                locationMu,
+                scaleS,
+                dfNu,
+                bPtr,
+                (nuint)boundaries.Length,
+                boundaryShift,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeGbmTerminalBrackets(
+        double spot,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        ReadOnlySpan<double> boundaries)
+    {
+        if (boundaries.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.gbm_brackets", "At least one positive price boundary is required."));
+        }
+
+        double[] probs = new double[boundaries.Length + 1];
+        fixed (double* bPtr = boundaries)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.GbmTerminalBrackets(
+                spot,
+                physicalDrift,
+                volatility,
+                horizonYears,
+                bPtr,
+                (nuint)boundaries.Length,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeMertonJumpDiffusionBrackets(
+        double spot,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        double jumpIntensity,
+        double jumpMeanLog,
+        double jumpVolLog,
+        ReadOnlySpan<double> boundaries)
+    {
+        if (boundaries.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.mjd_brackets", "At least one positive price boundary is required."));
+        }
+
+        double[] probs = new double[boundaries.Length + 1];
+        WheelMathNativeMethods.WheelMjdCumulants cumulants = default;
+        fixed (double* bPtr = boundaries)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.MertonJumpDiffusionBrackets(
+                spot,
+                physicalDrift,
+                volatility,
+                horizonYears,
+                jumpIntensity,
+                jumpMeanLog,
+                jumpVolLog,
+                bPtr,
+                (nuint)boundaries.Length,
+                oPtr,
+                &cumulants);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double> ComputeSingleBarrierTouchProbability(
+        double spot,
+        double barrier,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        uint monitoringSteps = 0)
+    {
+        double prob = 0.0;
+        int status = WheelMathNativeMethods.SingleBarrierTouchProb(
+            spot,
+            barrier,
+            physicalDrift,
+            volatility,
+            horizonYears,
+            monitoringSteps,
+            &prob);
+        return status == 0
+            ? Result<double>.Success(prob)
+            : Result<double>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<DoubleBarrierResult> ComputeDoubleBarrierFirstExit(
+        double spot,
+        double lowerBarrier,
+        double upperBarrier,
+        double physicalDrift,
+        double volatility,
+        double horizonYears,
+        uint monitoringSteps = 0)
+    {
+        WheelMathNativeMethods.WheelDoubleBarrierResult res = default;
+        int status = WheelMathNativeMethods.DoubleBarrierFirstExit(
+            spot,
+            lowerBarrier,
+            upperBarrier,
+            physicalDrift,
+            volatility,
+            horizonYears,
+            monitoringSteps,
+            &res);
+        return status == 0
+            ? Result<DoubleBarrierResult>.Success(new DoubleBarrierResult(res.ProbUpperFirst, res.ProbLowerFirst, res.ProbNeither))
+            : Result<DoubleBarrierResult>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<EmosTemperatureResult> ComputeEmosTemperatureBrackets(
+        ReadOnlySpan<double> ensembleForecasts,
+        double biasA,
+        double spreadC,
+        double spreadD,
+        ReadOnlySpan<int> upperBoundsInclusive)
+    {
+        if (ensembleForecasts.Length < 1 || upperBoundsInclusive.Length < 1)
+        {
+            return Result<EmosTemperatureResult>.Failure(
+                DomainError.Validation("math.emos_args", "At least one ensemble forecast and one temperature threshold are required."));
+        }
+
+        double[] probs = new double[upperBoundsInclusive.Length + 1];
+        double mean = 0.0;
+        double stddev = 0.0;
+        fixed (double* fPtr = ensembleForecasts)
+        fixed (int* uPtr = upperBoundsInclusive)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.EmosTemperatureBrackets(
+                fPtr,
+                null,
+                (nuint)ensembleForecasts.Length,
+                biasA,
+                spreadC,
+                spreadD,
+                uPtr,
+                (nuint)upperBoundsInclusive.Length,
+                oPtr,
+                &mean,
+                &stddev);
+            return status == 0
+                ? Result<EmosTemperatureResult>.Success(new EmosTemperatureResult(probs, mean, stddev))
+                : Result<EmosTemperatureResult>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeGevBrackets(
+        double locationMu,
+        double scaleSigma,
+        double shapeXi,
+        ReadOnlySpan<double> boundaries)
+    {
+        if (boundaries.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.gev_brackets", "At least one boundary is required."));
+        }
+
+        double[] probs = new double[boundaries.Length + 1];
+        fixed (double* bPtr = boundaries)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.GevBrackets(
+                locationMu,
+                scaleSigma,
+                shapeXi,
+                bPtr,
+                (nuint)boundaries.Length,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputePoissonCountBrackets(double integratedRate, ReadOnlySpan<uint> upperBoundsInclusive)
+    {
+        if (upperBoundsInclusive.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.poisson_brackets", "At least one integer count threshold is required."));
+        }
+
+        double[] probs = new double[upperBoundsInclusive.Length + 1];
+        fixed (uint* uPtr = upperBoundsInclusive)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.PoissonCountBrackets(
+                integratedRate,
+                uPtr,
+                (nuint)upperBoundsInclusive.Length,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeNegbinCountBrackets(
+        double mean,
+        double dispersionR,
+        ReadOnlySpan<uint> upperBoundsInclusive)
+    {
+        if (upperBoundsInclusive.Length < 1)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.negbin_brackets", "At least one integer count threshold is required."));
+        }
+
+        double[] probs = new double[upperBoundsInclusive.Length + 1];
+        fixed (uint* uPtr = upperBoundsInclusive)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.NegbinCountBrackets(
+                mean,
+                dispersionR,
+                uPtr,
+                (nuint)upperBoundsInclusive.Length,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
+    }
+
+    /// <inheritdoc />
+    public Result<double> ComputeWeibullConditionalCompletion(
+        double scaleLambda,
+        double shapeK,
+        double elapsedT0,
+        double deadlineT)
+    {
+        double prob = 0.0;
+        int status = WheelMathNativeMethods.WeibullConditionalCompletion(
+            scaleLambda,
+            shapeK,
+            elapsedT0,
+            deadlineT,
+            &prob);
+        return status == 0
+            ? Result<double>.Success(prob)
+            : Result<double>.Failure(MapStatus(status));
+    }
+
+    /// <inheritdoc />
+    public Result<double[]> ComputeCompetingRisksCif(
+        ReadOnlySpan<double> scalesLambda,
+        ReadOnlySpan<double> shapesK,
+        double deadlineT)
+    {
+        if (scalesLambda.Length < 1 || shapesK.Length != scalesLambda.Length)
+        {
+            return Result<double[]>.Failure(
+                DomainError.Validation("math.competing_risks_args", "Matching milestone scales and shapes are required."));
+        }
+
+        double[] probs = new double[scalesLambda.Length + 1];
+        fixed (double* lPtr = scalesLambda)
+        fixed (double* kPtr = shapesK)
+        fixed (double* oPtr = probs)
+        {
+            int status = WheelMathNativeMethods.CompetingRisksCif(
+                lPtr,
+                kPtr,
+                (nuint)scalesLambda.Length,
+                deadlineT,
+                oPtr);
+            return status == 0 ? Result<double[]>.Success(probs) : Result<double[]>.Failure(MapStatus(status));
+        }
     }
 
     private static DomainError MapStatus(int status) => status switch

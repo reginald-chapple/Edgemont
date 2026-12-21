@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.Playbooks.Tests</AssemblyName>
+    <RootNamespace>Edgemont.Modules.Playbooks.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <ProjectReference Include="..\..\src\Edgemont.Host\Edgemont.Host.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Playbooks\Edgemont.Modules.Playbooks.Contracts\Edgemont.Modules.Playbooks.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Playbooks\Edgemont.Modules.Playbooks\Edgemont.Modules.Playbooks.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Planning\Edgemont.Modules.Planning.Contracts\Edgemont.Modules.Planning.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\MarketEvents\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Strategies\Edgemont.Modules.Strategies.Contracts\Edgemont.Modules.Strategies.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Ledger\Edgemont.Modules.Ledger.Contracts\Edgemont.Modules.Ledger.Contracts.csproj" />
+  </ItemGroup>
+</Project>
