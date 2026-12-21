@@ -11,4 +11,7 @@
     <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
     <ProjectReference Include="..\..\..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Edgemont.Modules.Ledger.Tests" />
+  </ItemGroup>
 </Project>

@@ -118,6 +118,38 @@ public sealed class LedgerController : Controller
         return IsHtmxRequest() ? PartialView("_LedgerPanel", vm) : View("Index", vm);
     }
 
+    /// <summary>
+    /// Archives an immutable plain-English CSV statement snapshot for the Strategy into private storage
+    /// and returns an updated <c>_LedgerPanel</c>.
+    /// </summary>
+    [HttpPost("export")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ExportStatement(
+        Guid strategyId,
+        CancellationToken cancellationToken)
+    {
+        StrategyId id = new(strategyId);
+        Result<string> result = await _ledger.ExportStatementArchiveAsync(id, cancellationToken).ConfigureAwait(false);
+
+        LedgerPageViewModel? vm = await LoadViewModelAsync(
+            id,
+            result.IsSuccess ? "Statement archive saved." : null,
+            result.IsFailure ? result.Error!.Message : null,
+            cancellationToken).ConfigureAwait(false);
+
+        if (vm is null)
+        {
+            return NotFound();
+        }
+
+        if (result.IsFailure)
+        {
+            Response.StatusCode = StatusCodes.Status422UnprocessableEntity;
+        }
+
+        return IsHtmxRequest() ? PartialView("_LedgerPanel", vm) : View("Index", vm);
+    }
+
     private async Task<LedgerPageViewModel?> LoadViewModelAsync(
         StrategyId id,
         string? notice,

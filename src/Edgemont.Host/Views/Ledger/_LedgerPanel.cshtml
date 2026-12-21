@@ -2,6 +2,8 @@
   Partial DOM Contract:
   - Root element `#ledger-panel` is the htmx 4 `outerMorph` swap target for `/strategies/{strategyId}/ledger/*`.
   - Returns HTTP 200 on success and HTTP 422 on validation/guardrail errors (htmx 4 swaps 4xx by default).
+  - Forms use `@Html.AntiForgeryToken()`, `hx-sync="this:replace"`, and `hx-disable="this"` while in flight.
+  - User-authored display fields are HTML-encoded by Razor and marked `hx-ignore` as defense-in-depth.
   - Plain-English register columns only: Date, Description, Account, Money In, Money Out, Status.
 *@
 @model Edgemont.Host.Models.LedgerPageViewModel
@@ -59,7 +61,7 @@
           @foreach (var acct in Model.Accounts)
           {
             <li class="list-group-item d-flex justify-content-between align-items-center">
-              <span>
+              <span hx-ignore>
                 @if (acct.ParentId.HasValue)
                 {
                   <span class="text-muted me-1">&lfloor;</span>
@@ -72,7 +74,7 @@
         </ul>
       </div>
 
-      <div class="card edgemont-card">
+      <div class="card edgemont-card mb-4">
         <div class="card-header fw-semibold">Move Money</div>
         <div class="card-body">
           <form hx-post="/strategies/@Model.StrategyId/ledger/transfers"
@@ -101,11 +103,89 @@
           </form>
         </div>
       </div>
+
+      <div class="card edgemont-card">
+        <div class="card-header fw-semibold">Add Sub-Account</div>
+        <div class="card-body">
+          <form hx-post="/strategies/@Model.StrategyId/ledger/accounts"
+                hx-target="#ledger-panel"
+                hx-swap="outerMorph"
+                hx-sync="this:replace">
+            @Html.AntiForgeryToken()
+            <div class="mb-2">
+              <label class="form-label small" for="subaccount-parent">Parent Account</label>
+              <select id="subaccount-parent" name="ParentAccountId" class="form-select form-select-sm" required>
+                @foreach (var acct in Model.Accounts)
+                {
+                  <option value="@acct.AccountId">@acct.Code — @acct.Name</option>
+                }
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small" for="subaccount-code">Account Code</label>
+              <input id="subaccount-code" name="Code" type="text" maxlength="32" required class="form-control form-control-sm" placeholder="e.g. 1010" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small" for="subaccount-name">Name</label>
+              <input id="subaccount-name" name="Name" type="text" maxlength="80" required class="form-control form-control-sm" placeholder="e.g. Kalshi Cash" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small" for="subaccount-desc">Note (optional)</label>
+              <input id="subaccount-desc" name="Description" type="text" maxlength="280" class="form-control form-control-sm" />
+            </div>
+            <button type="submit" class="btn btn-outline-primary btn-sm w-100" hx-disable="this">Add Sub-Account</button>
+          </form>
+        </div>
+      </div>
     </div>
 
     <div class="col-lg-8">
+      @if (Model.Lots.Count > 0)
+      {
+        <div class="card edgemont-card mb-4">
+          <div class="card-header fw-semibold">Tracked Positions</div>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th>Side</th>
+                  <th class="text-end">Remaining</th>
+                  <th class="text-end">Entry Price</th>
+                  <th class="text-end">Locked Basis</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @foreach (var lot in Model.Lots)
+                {
+                  <tr>
+                    <td hx-ignore>@lot.OptionTicker</td>
+                    <td>@lot.Side</td>
+                    <td class="text-end">@lot.ContractsRemaining / @lot.ContractsOpened</td>
+                    <td class="text-end">@lot.UnitCost.FormatPlain()</td>
+                    <td class="text-end">@lot.RemainingCostBasis.FormatPlain()</td>
+                    <td><span class="badge text-bg-light">@lot.Status</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+
       <div class="card edgemont-card">
-        <div class="card-header fw-semibold">Activity Register</div>
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">Activity Register</span>
+          <form hx-post="/strategies/@Model.StrategyId/ledger/export"
+                hx-target="#ledger-panel"
+                hx-swap="outerMorph"
+                hx-sync="this:replace"
+                class="m-0">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-secondary btn-sm" hx-disable="this">Archive Statement (CSV)</button>
+          </form>
+        </div>
         <div class="table-responsive">
           <table class="table table-sm align-middle mb-0">
             <thead>
@@ -123,8 +203,8 @@
               {
                 <tr>
                   <td class="small text-muted">@row.PostedAt.ToString("yyyy-MM-dd HH:mm")</td>
-                  <td>@row.Description</td>
-                  <td>@row.AccountName</td>
+                  <td hx-ignore>@row.Description</td>
+                  <td hx-ignore>@row.AccountName</td>
                   <td class="text-end text-success">@(row.MoneyIn?.FormatPlain() ?? "")</td>
                   <td class="text-end text-danger">@(row.MoneyOut?.FormatPlain() ?? "")</td>
                   <td><span class="badge text-bg-light">@row.Status</span></td>

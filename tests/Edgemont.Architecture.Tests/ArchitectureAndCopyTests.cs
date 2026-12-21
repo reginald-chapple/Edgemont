@@ -32,6 +32,23 @@ public sealed class ArchitectureAndCopyTests
     }
 
     [Fact]
+    public void LedgerModuleRespectsModularMonolithBoundaries()
+    {
+        Assembly contractsAsm = typeof(Edgemont.Modules.Ledger.Contracts.ILedgerModule).Assembly;
+        string[] contractRefs = contractsAsm.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToArray();
+        Assert.DoesNotContain(contractRefs, r => r.StartsWith("Npgsql", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(contractRefs, r => r.StartsWith("Microsoft.AspNetCore", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(contractRefs, r => r.Equals("Edgemont.Persistence", StringComparison.OrdinalIgnoreCase));
+
+        Assembly implAsm = typeof(Edgemont.Modules.Ledger.LedgerModuleExtensions).Assembly;
+        string[] implRefs = implAsm.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToArray();
+        Assert.DoesNotContain(
+            implRefs,
+            r => r.StartsWith("Edgemont.Modules.", StringComparison.OrdinalIgnoreCase) &&
+                 !r.EndsWith(".Contracts", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public async Task WorkspaceHomeRendersPlainEnglishWithSecurityHeaders()
     {
         await using WebApplicationFactory<Program> factory = new();

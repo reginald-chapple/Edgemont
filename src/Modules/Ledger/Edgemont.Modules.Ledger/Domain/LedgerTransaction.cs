@@ -71,6 +71,10 @@ public sealed class LedgerTransaction : AggregateRoot<TransactionId>
 
     /// <summary>
     /// Validates and constructs an immutable zero-sum <see cref="LedgerTransaction"/>.
+    /// Enforces all structural invariants mirrored in <c>0002_trading_ledger.sql</c>:
+    /// non-blank description (1–240 chars), optional non-blank external reference (1–120 chars),
+    /// strict reversal-link alignment, at least 2 non-zero same-currency splits summing to exact zero,
+    /// memo length (&lt;= 240 chars), reconciled timestamp alignment, and uniform pending/voided/confirmed status.
     /// </summary>
     public static Result<LedgerTransaction> Create(
         StrategyId strategyId,
@@ -80,13 +84,38 @@ public sealed class LedgerTransaction : AggregateRoot<TransactionId>
         DateTimeOffset postedAt,
         IReadOnlyList<LedgerSplit> splits,
         string? externalRef = null,
-        TransactionId? reversesTransactionId = null)
+        TransactionId? reversesTransactionId = null,
+        TransactionId? transactionId = null)
     {
         string cleanDesc = (description ?? string.Empty).Trim();
         if (cleanDesc.Length is < 1 or > 240)
         {
             return Result<LedgerTransaction>.Failure(
                 DomainError.Validation("ledger.invalid_description", "Transaction description must be between 1 and 240 characters."));
+        }
+
+        string? cleanExternalRef = null;
+        if (externalRef is not null)
+        {
+            cleanExternalRef = externalRef.Trim();
+            if (cleanExternalRef.Length is < 1 or > 120)
+            {
+                return Result<LedgerTransaction>.Failure(
+                    DomainError.Validation("ledger.invalid_external_ref", "External reference must be between 1 and 120 characters when provided."));
+            }
+        }
+
+        if ((entryKind == LedgerEntryKind.Reversal) != reversesTransactionId.HasValue)
+        {
+            return Result<LedgerTransaction>.Failure(
+                DomainError.Validation("ledger.invalid_reversal_link", "Reversal entries must reference the original transaction, and non-reversals cannot."));
+        }
+
+        TransactionId resolvedId = transactionId ?? TransactionId.New();
+        if (reversesTransactionId.HasValue && reversesTransactionId.Value == resolvedId)
+        {
+            return Result<LedgerTransaction>.Failure(
+                DomainError.Validation("ledger.self_reversal", "A transaction cannot reverse itself."));
         }
 
         if (splits is null || splits.Count < 2)
@@ -112,6 +141,18 @@ public sealed class LedgerTransaction : AggregateRoot<TransactionId>
             {
                 return Result<LedgerTransaction>.Failure(
                     DomainError.Validation("ledger.zero_split", "Journal entry lines cannot have a zero amount."));
+            }
+
+            if ((split.Memo ?? string.Empty).Length > 240)
+            {
+                return Result<LedgerTransaction>.Failure(
+                    DomainError.Validation("ledger.invalid_memo", "Split memo must be 240 characters or fewer."));
+            }
+
+            if ((split.Status == SplitStatus.Reconciled) != split.ReconciledAt.HasValue)
+            {
+                return Result<LedgerTransaction>.Failure(
+                    DomainError.Validation("ledger.invalid_reconciled_at", "Reconciled status requires a reconciliation timestamp."));
             }
 
             try
@@ -152,16 +193,29 @@ public sealed class LedgerTransaction : AggregateRoot<TransactionId>
         }
 
         return Result<LedgerTransaction>.Success(new LedgerTransaction(
-            TransactionId.New(),
+            resolvedId,
             strategyId,
             currency,
             entryKind,
             cleanDesc,
             postedAt,
             splits.ToArray(),
-            externalRef,
+            cleanExternalRef,
             reversesTransactionId));
     }
+
+    /// <summary>Rehydrates a persisted <see cref="LedgerTransaction"/> and its splits without regenerating IDs.</summary>
+    public static LedgerTransaction Rehydrate(
+        TransactionId id,
+        StrategyId strategyId,
+        Currency currency,
+        LedgerEntryKind entryKind,
+        string description,
+        DateTimeOffset postedAt,
+        IReadOnlyList<LedgerSplit> splits,
+        string? externalRef = null,
+        TransactionId? reversesTransactionId = null) =>
+        new(id, strategyId, currency, entryKind, description, postedAt, splits, externalRef, reversesTransactionId);
 
     /// <summary>Creates a new transaction copy with all pending splits promoted to <see cref="SplitStatus.Cleared"/>.</summary>
     public LedgerTransaction WithClearedSplits() =>

@@ -10,29 +10,33 @@ namespace Edgemont.Modules.Ledger.Application;
 /// </summary>
 internal sealed class LedgerBookState : IDisposable
 {
-    public LedgerBookState(StrategyId strategyId, Currency currency, IReadOnlyList<LedgerAccount> accounts)
+    public LedgerBookState(LedgerBook book, IReadOnlyList<LedgerAccount> accounts)
     {
-        StrategyId = strategyId;
-        Currency = currency;
+        Book = book;
         foreach (LedgerAccount account in accounts)
         {
             Accounts[account.Id] = account;
             if (account.SystemRole.HasValue)
             {
                 SystemRoots[account.SystemRole.Value] = account;
+                SystemRootIds[account.SystemRole.Value] = account.Id;
             }
         }
     }
 
     public SemaphoreSlim Gate { get; } = new(1, 1);
 
-    public StrategyId StrategyId { get; }
+    public LedgerBook Book { get; }
 
-    public Currency Currency { get; }
+    public StrategyId StrategyId => Book.Id;
+
+    public Currency Currency => Book.Currency;
 
     public Dictionary<AccountId, LedgerAccount> Accounts { get; } = [];
 
     public Dictionary<SystemAccountRole, LedgerAccount> SystemRoots { get; } = [];
+
+    public Dictionary<SystemAccountRole, AccountId> SystemRootIds { get; } = [];
 
     public List<LedgerTransaction> Transactions { get; } = [];
 
@@ -84,34 +88,14 @@ internal sealed class LedgerBookState : IDisposable
     public StrategyBalancesDto ComputeBalances()
     {
         Dictionary<AccountId, long> totals = ComputeRolledUpSignedTotals();
+        Dictionary<SystemAccountRole, long> roleTotals = [];
+        foreach (KeyValuePair<SystemAccountRole, AccountId> kvp in SystemRootIds)
+        {
+            roleTotals[kvp.Key] = totals[kvp.Value];
+        }
 
-        long avail = totals[SystemRoots[SystemAccountRole.AvailableCash].Id];
-        long reserve = totals[SystemRoots[SystemAccountRole.ProtectedReserve].Id];
-        long openPos = totals[SystemRoots[SystemAccountRole.OpenPositions].Id];
-        // Income accounts store credits as negative signed minor units; negate for human-positive display.
-        long gains = checked(-totals[SystemRoots[SystemAccountRole.TradingGains].Id]);
-        long losses = totals[SystemRoots[SystemAccountRole.TradingLosses].Id];
-        long fees = totals[SystemRoots[SystemAccountRole.TradingAndVenueFees].Id];
-
-        long netPnl = checked(gains - losses - fees);
-        long equity = checked(avail + reserve + openPos);
-
-        return new StrategyBalancesDto(
-            StrategyId,
-            Currency,
-            new Money(avail, Currency),
-            new Money(reserve, Currency),
-            new Money(openPos, Currency),
-            new Money(gains, Currency),
-            new Money(losses, Currency),
-            new Money(fees, Currency),
-            new Money(netPnl, Currency),
-            new Money(equity, Currency));
+        return LedgerBook.ComputeBalances(StrategyId, Currency, roleTotals);
     }
-
-    /// <summary>Converts a signed account minor-unit total to a natural positive display amount for its kind.</summary>
-    public static long ToNaturalDisplayMinor(AccountKind kind, long signedMinor) =>
-        kind is AccountKind.Equity or AccountKind.Income ? checked(-signedMinor) : signedMinor;
 
     public void Dispose() => Gate.Dispose();
 }

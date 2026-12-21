@@ -266,6 +266,44 @@ public sealed class PositionLot : AggregateRoot<LotId>
         return Result.Success();
     }
 
+    /// <summary>Rehydrates a persisted <see cref="PositionLot"/> row from PostgreSQL.</summary>
+    public static PositionLot Rehydrate(
+        LotId id,
+        StrategyId strategyId,
+        AccountId openPositionsAccountId,
+        Currency currency,
+        MarketEventId marketEventId,
+        string optionTicker,
+        PositionSide side,
+        long contractsOpened,
+        long contractsRemaining,
+        Money unitCost,
+        Money openingCostBasis,
+        Money remainingCostBasis,
+        LotStatus status,
+        TransactionId openedTransactionId,
+        TransactionId? stagedSettlementTransactionId,
+        string? settlementKey,
+        TransactionId? closedTransactionId) =>
+        new(
+            id,
+            strategyId,
+            openPositionsAccountId,
+            currency,
+            marketEventId,
+            optionTicker,
+            side,
+            contractsOpened,
+            contractsRemaining,
+            unitCost,
+            openingCostBasis,
+            remainingCostBasis,
+            status,
+            openedTransactionId,
+            stagedSettlementTransactionId,
+            settlementKey,
+            closedTransactionId);
+
     /// <summary>Converts this aggregate into a read-only cross-module DTO.</summary>
     public PositionLotDto ToDto() => new(
         Id,
