@@ -31,8 +31,7 @@
  *   boundary, and write strictly into caller-allocated buffers.
  */
 
-#ifndef WHEEL_MATH_COHERENCE_H
-#define WHEEL_MATH_COHERENCE_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -75,7 +74,7 @@ typedef struct wheel_fair_odds_t {
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_luce_normalize(
     const double* worths,
     size_t count,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Conditions a probability vector onto a non-empty subset B of outcomes via
@@ -93,7 +92,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_luce_condition_subset(
     const double* probs,
     size_t count,
     const uint8_t* include_mask,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Maps unconstrained real utilities onto int(Delta^(n-1)) using numerically stable
@@ -112,7 +111,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_softmax(
     size_t count,
     double inverse_temperature,
     double* out_probs,
-    double* out_lse);
+    double* out_lse) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Aitchison's (1982) Additive Log-Ratio (alr) transform relative to the
@@ -128,7 +127,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_alr_forward(
     const double* probs,
     size_t count,
     double smoothing_epsilon,
-    double* out_alr);
+    double* out_alr) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the inverse Aitchison alr bijection mapping y in R^(n-1) onto int(Delta^(n-1)).
@@ -141,7 +140,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_alr_forward(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_alr_inverse(
     const double* alr,
     size_t alr_count,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Aitchison's orthonormal Isometric Log-Ratio (ilr) transform using
@@ -157,7 +156,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_forward(
     const double* probs,
     size_t count,
     double smoothing_epsilon,
-    double* out_ilr);
+    double* out_ilr) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the inverse orthonormal Helmert ilr transform mapping z in R^(n-1)
@@ -171,7 +170,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_forward(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_inverse(
     const double* ilr,
     size_t ilr_count,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Fair Zero-Margin Odds Bijections (PDF Section 2.6)                         */
@@ -187,7 +186,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_inverse(
  */
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_probability_to_odds(
     double probability,
-    wheel_fair_odds_t* out_odds);
+    wheel_fair_odds_t* out_odds) WHEEL_NOEXCEPT;
 
 /**
  * @brief Converts fair Decimal odds d > 1 to implied probability p = 1 / d.
@@ -198,7 +197,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_probability_to_odds(
  */
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_decimal_odds_to_probability(
     double decimal_odds,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Converts fair Fractional odds f > 0 to implied probability p = 1 / (1 + f).
@@ -209,7 +208,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_decimal_odds_to_probability(
  */
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_fractional_odds_to_probability(
     double fractional_odds,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Converts fair American (Moneyline) odds A in (-inf, -100] U [+100, +inf)
@@ -223,7 +222,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_fractional_odds_to_probability(
  */
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_american_odds_to_probability(
     double american_odds,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Validates an open-simplex probability vector (sum p_i == 1 within `tolerance`)
@@ -243,7 +242,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simplex_to_odds(
     double tolerance,
     wheel_fair_odds_t* out_odds,
     double* out_prob_sum,
-    double* out_implied_sum);
+    double* out_implied_sum) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Strictly Proper Multi-Class Calibration Scoring Rules (PDF Section 2.6)    */
@@ -268,7 +267,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_brier_multi(
     const double* outcomes_flat,
     size_t num_events,
     size_t num_classes,
-    double* out_brier);
+    double* out_brier) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the single-event Binary Brier Score in [0, 1]:
@@ -284,7 +283,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_brier_binary(
     const double* probs,
     const double* outcomes,
     size_t num_events,
-    double* out_brier);
+    double* out_brier) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Categorical Log-Loss (cross-entropy in nats) in [0, +inf):
@@ -308,7 +307,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_log_loss(
     size_t num_events,
     size_t num_classes,
     double min_prob_clamp,
-    double* out_log_loss);
+    double* out_log_loss) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the exact closed-form Continuous Ranked Probability Score (CRPS)
@@ -327,7 +326,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_crps_gaussian(
     double mean,
     double stddev,
     double observation,
-    double* out_crps);
+    double* out_crps) WHEEL_NOEXCEPT;
 
 /**
  * @brief Numerically evaluates CRPS = integral (F(z) - 1{z >= y_obs})^2 dz from a
@@ -349,10 +348,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_crps_from_cdf_grid(
     const double* cdf_values,
     size_t grid_count,
     double observation,
-    double* out_crps);
+    double* out_crps) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_COHERENCE_H */

@@ -4,8 +4,8 @@
 
 
 # Configuration directories and files
-SourceDirectory: /Users/reginaldchapple/Developer/Edgemont/native/engine
-BuildDirectory: /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug
+SourceDirectory: /Users/reginaldchapple/Developer/cpp-skills/src/engine
+BuildDirectory: /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug
 
 # Where to place the cost data store
 CostDataFile: 
@@ -27,7 +27,7 @@ SubmitInactivityTimeout:
 NightlyStartTime: 00:00:00 EDT
 
 # Commands for the build/test/submit cycle
-ConfigureCommand: "/opt/homebrew/bin/cmake" "/Users/reginaldchapple/Developer/Edgemont/native/engine"
+ConfigureCommand: "/opt/homebrew/bin/cmake" "/Users/reginaldchapple/Developer/cpp-skills/src/engine"
 MakeCommand: /opt/homebrew/bin/cmake --build . --config "${CTEST_CONFIGURATION_TYPE}"
 DefaultCTestConfigurationType: Release
 

@@ -30,8 +30,7 @@
  * - All functions are pure, stateless, thread-safe, and `noexcept` at the C ABI.
  */
 
-#ifndef WHEEL_MATH_SPORTS_RATINGS_H
-#define WHEEL_MATH_SPORTS_RATINGS_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -103,7 +102,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagorean_expectation(
     double points_against,
     double exponent,
     double weibull_shift,
-    double* out_win_prob);
+    double* out_win_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes David Smyth's dynamic Pythagenpat exponent:
@@ -119,7 +118,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagenpat_exponent(
     double points_for,
     double points_against,
     double games_played,
-    double* out_exponent);
+    double* out_exponent) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Clay Davenport's dynamic Pythagenport exponent:
@@ -137,7 +136,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagenport_exponent(
     double points_for,
     double points_against,
     double games_played,
-    double* out_exponent);
+    double* out_exponent) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Bill James's Log5 single-game head-to-head win probability with
@@ -154,7 +153,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_log5(
     double prob_a,
     double prob_b,
     double home_win_rate,
-    double* out_prob_a_wins);
+    double* out_prob_a_wins) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Pairwise & Multi-Competitor Rating Models (PDF Sections 2.1 & 3.1)         */
@@ -174,7 +173,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_elo_win_probability(
     double rating_a,
     double rating_b,
     double scale,
-    double* out_prob_a_wins);
+    double* out_prob_a_wins) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Mark Glickman's (1999) Glicko-1 pairwise predictive win probability
@@ -192,7 +191,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko1_win_probability(
     double rd_a,
     double rating_b,
     double rd_b,
-    double* out_prob_a_wins);
+    double* out_prob_a_wins) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Mark Glickman's Glicko-2 pairwise predictive win probability on the
@@ -219,7 +218,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko2_win_probability(
     double rating_b,
     double rd_b,
     double volatility_b,
-    double* out_prob_a_wins);
+    double* out_prob_a_wins) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Bradley-Terry (n = 2) and Plackett-Luce (n > 2) outright win
@@ -233,7 +232,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko2_win_probability(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_plackett_luce_win_probs(
     const double* log_abilities,
     size_t count,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the exact Plackett-Luce probability of observing a complete rank
@@ -249,7 +248,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_plackett_luce_ranking_prob(
     const double* log_abilities,
     size_t count,
     const size_t* rank_order,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Roger Davidson's (1970) 3-way Bradley-Terry-Davidson Win/Draw/Loss
@@ -267,7 +266,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bradley_terry_davidson(
     double log_strength_away,
     double home_advantage,
     double tie_parameter,
-    wheel_btd_result_t* out_result);
+    wheel_btd_result_t* out_result) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the 4-way Generalized Davidson overtime simplex (Regulation Win,
@@ -285,10 +284,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_davidson_four_way(
     double log_strength_away,
     double home_advantage,
     double tie_parameter,
-    wheel_davidson4_result_t* out_result);
+    wheel_davidson4_result_t* out_result) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_SPORTS_RATINGS_H */

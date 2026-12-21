@@ -1,0 +1,29 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  cert-*,
+  -cert-err58-cpp,
+  concurrency-*,
+  cppcoreguidelines-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-avoid-do-while,
+  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
+  misc-misleading-bidirectional,
+  misc-redundant-expression,
+  misc-unused-parameters,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  performance-*,
+  portability-*,
+  -portability-avoid-pragma-once,
+  readability-const-return-type,
+  readability-redundant-control-flow
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(^|.*/engine/)(include|src|tests)/.*'
+FormatStyle: none
+CheckOptions:
+  - key: bugprone-dangling-handle.HandleClasses
+    value: 'std::basic_string_view;std::span;zstring_view'
+  - key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+    value: 'false'

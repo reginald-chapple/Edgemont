@@ -119,9 +119,9 @@ inline Real run_cpm_passes(const ScheduleNetwork& net,
     if (n == 1U) {
         return sorted[0];
     }
-    const Real pos = std::clamp(q, 0.0, 1.0) * static_cast<Real>(n - 1U);
-    const std::size_t lo = static_cast<std::size_t>(std::floor(pos));
-    const std::size_t hi = std::min(lo + 1U, n - 1U);
+    const Real pos = std::clamp(q, 0.0, 1.0) * static_cast<Real>(n - 1uz);
+    const auto lo = static_cast<std::size_t>(std::floor(pos));
+    const std::size_t hi = std::min(lo + 1uz, n - 1uz);
     const Real frac = pos - static_cast<Real>(lo);
     return sorted[lo] * (1.0 - frac) + sorted[hi] * frac;
 }
@@ -136,26 +136,27 @@ PlanResult<ScheduleNetwork> build_schedule_network(
     std::uint32_t num_activities,
     std::span<const ScheduleEdge> edges,
     ScratchArena& arena) noexcept {
-    if (num_activities == 0U) {
+    if (num_activities == 0U ||
+        edges.size() > static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max())) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "build_schedule_network requires num_activities >= 1",
-            0.0,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="build_schedule_network requires num_activities >= 1 and edges <= UINT32_MAX",
+            .diagnostic_value=0.0,
         });
     }
     for (const auto& e : edges) {
         if (e.from >= num_activities || e.to >= num_activities) {
             return std::unexpected(PlanError{
-                PlanErrorCode::DimensionMismatch,
-                "ScheduleEdge endpoint out of activity bounds",
-                static_cast<Real>(std::max(e.from, e.to)),
+                .code=PlanErrorCode::DimensionMismatch,
+                .context="ScheduleEdge endpoint out of activity bounds",
+                .diagnostic_value=static_cast<Real>(std::max(e.from, e.to)),
             });
         }
         if (!std::isfinite(e.lag)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "ScheduleEdge lag must be finite",
-                e.lag,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="ScheduleEdge lag must be finite",
+                .diagnostic_value=e.lag,
             });
         }
     }
@@ -169,9 +170,9 @@ PlanResult<ScheduleNetwork> build_schedule_network(
     auto in_cursor = arena.allocate<std::uint32_t>(num_activities);
     if (!succ_off || !pred_off || !out_cursor || !in_cursor) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "build_schedule_network exhausted arena for CSR offsets",
-            static_cast<Real>(v_plus_1),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="build_schedule_network exhausted arena for CSR offsets",
+            .diagnostic_value=static_cast<Real>(v_plus_1),
         });
     }
 
@@ -191,9 +192,9 @@ PlanResult<ScheduleNetwork> build_schedule_network(
         auto r_pt = arena.allocate<DepType>(m);
         if (!r_sn || !r_sl || !r_st || !r_pn || !r_pl || !r_pt) {
             return std::unexpected(PlanError{
-                PlanErrorCode::ArenaExhausted,
-                "build_schedule_network exhausted arena for CSR edges",
-                static_cast<Real>(m),
+                .code=PlanErrorCode::ArenaExhausted,
+                .context="build_schedule_network exhausted arena for CSR edges",
+                .diagnostic_value=static_cast<Real>(m),
             });
         }
         succ_nd = *r_sn;
@@ -259,9 +260,9 @@ PlanResult<TopoSortResult> kahn_topological_sort(
     const std::uint32_t n = net.num_activities;
     if (n == 0U || topo_order.size() < n) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "kahn_topological_sort requires topo_order.size() >= num_activities",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="kahn_topological_sort requires topo_order.size() >= num_activities",
+            .diagnostic_value=static_cast<Real>(n),
         });
     }
 
@@ -269,9 +270,9 @@ PlanResult<TopoSortResult> kahn_topological_sort(
     auto queue_res = scratch.allocate<std::uint32_t>(n);
     if (!in_deg_res || !queue_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "kahn_topological_sort exhausted scratch arena",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="kahn_topological_sort exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(n),
         });
     }
     auto in_deg = *in_deg_res;
@@ -340,17 +341,17 @@ PlanResult<void> solve_cpm(
         out.ls.size() < n || out.lf.size() < n || out.total_float.size() < n ||
         out.is_critical.size() < n) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "solve_cpm output buffers must have length >= num_activities",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="solve_cpm output buffers must have length >= num_activities",
+            .diagnostic_value=static_cast<Real>(n),
         });
     }
     for (std::uint32_t i = 0; i < n; ++i) {
         if (!std::isfinite(durations[i]) || durations[i] < 0.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "solve_cpm durations must be finite and non-negative",
-                durations[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="solve_cpm durations must be finite and non-negative",
+                .diagnostic_value=durations[i],
             });
         }
     }
@@ -367,9 +368,9 @@ PlanResult<void> solve_cpm(
     if (!sort_res->is_acyclic) {
         out.cycle_count = sort_res->cycle_count;
         return std::unexpected(PlanError{
-            PlanErrorCode::CyclicDependencyGraph,
-            "CPM precedence graph contains a cycle",
-            static_cast<Real>(sort_res->cycle_count),
+            .code=PlanErrorCode::CyclicDependencyGraph,
+            .context="CPM precedence graph contains a cycle",
+            .diagnostic_value=static_cast<Real>(sort_res->cycle_count),
         });
     }
 
@@ -417,9 +418,9 @@ PlanResult<QmcPertSummary> simulate_qmc_pert(
     if (n == 0U || estimates.size() != n || criticality_index.size() < n ||
         cfg.log2_samples == 0U || cfg.log2_samples > 20U) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "simulate_qmc_pert invalid network, estimates, or log2_samples",
-            static_cast<Real>(cfg.log2_samples),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="simulate_qmc_pert invalid network, estimates, or log2_samples",
+            .diagnostic_value=static_cast<Real>(cfg.log2_samples),
         });
     }
 
@@ -428,9 +429,9 @@ PlanResult<QmcPertSummary> simulate_qmc_pert(
             !std::isfinite(est.pessimistic) || est.optimistic < 0.0 ||
             est.optimistic > est.likely || est.likely > est.pessimistic) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "PertEstimate must satisfy 0 <= optimistic <= likely <= pessimistic",
-                est.likely,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="PertEstimate must satisfy 0 <= optimistic <= likely <= pessimistic",
+                .diagnostic_value=est.likely,
             });
         }
     }
@@ -448,9 +449,9 @@ PlanResult<QmcPertSummary> simulate_qmc_pert(
     if (!topo_res || !dur_res || !es_res || !ef_res || !ls_res || !lf_res ||
         !crit_res || !ms_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "simulate_qmc_pert exhausted scratch arena",
-            static_cast<Real>(num_samples),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="simulate_qmc_pert exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(num_samples),
         });
     }
 
@@ -460,9 +461,9 @@ PlanResult<QmcPertSummary> simulate_qmc_pert(
     }
     if (!sort_res->is_acyclic) {
         return std::unexpected(PlanError{
-            PlanErrorCode::CyclicDependencyGraph,
-            "QMC-PERT precedence graph contains a cycle",
-            static_cast<Real>(sort_res->cycle_count),
+            .code=PlanErrorCode::CyclicDependencyGraph,
+            .context="QMC-PERT precedence graph contains a cycle",
+            .diagnostic_value=static_cast<Real>(sort_res->cycle_count),
         });
     }
 
@@ -541,13 +542,15 @@ PlanResult<RcpspResult> solve_rcpsp(
     ScratchArena scratch) noexcept {
     const std::uint32_t n = prob.network.num_activities;
     const std::uint32_t k_res = prob.num_resources;
-    if (n == 0U || prob.durations.size() != n || start_times.size() < n ||
+    if (n == 0U ||
+        (k_res > 0U && static_cast<std::size_t>(n) > (std::numeric_limits<std::size_t>::max() / k_res)) ||
+        prob.durations.size() != n || start_times.size() < n ||
         finish_times.size() < n || prob.capacities.size() != k_res ||
         prob.demands.size() != static_cast<std::size_t>(n) * k_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "solve_rcpsp input/output dimensions mismatch",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="solve_rcpsp input/output dimensions mismatch",
+            .diagnostic_value=static_cast<Real>(n),
         });
     }
 
@@ -558,30 +561,45 @@ PlanResult<RcpspResult> solve_rcpsp(
         for (std::uint32_t k = 0; k < k_res; ++k) {
             if (prob.demands[static_cast<std::size_t>(i) * k_res + k] > prob.capacities[k]) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::HardConstraintViolation,
-                    "Activity resource demand exceeds renewable capacity R_k",
-                    static_cast<Real>(i),
+                    .code=PlanErrorCode::HardConstraintViolation,
+                    .context="Activity resource demand exceeds renewable capacity R_k",
+                    .diagnostic_value=static_cast<Real>(i),
                 });
             }
         }
     }
 
+    if (prob.max_horizon == 0U &&
+        (sum_dur >= static_cast<std::uint64_t>(std::numeric_limits<std::uint32_t>::max()))) {
+        return std::unexpected(PlanError{
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="solve_rcpsp sum of durations overflows uint32_t horizon",
+            .diagnostic_value=static_cast<Real>(sum_dur),
+        });
+    }
     const std::uint32_t horizon =
-        prob.max_horizon > 0U ? prob.max_horizon : static_cast<std::uint32_t>(sum_dur + 1U);
+        prob.max_horizon > 0U ? prob.max_horizon : static_cast<std::uint32_t>(sum_dur + 1ULL);
 
     auto topo_res = scratch.allocate<std::uint32_t>(n);
     auto sched_res = scratch.allocate<std::uint8_t>(n);
     auto prio_res = scratch.allocate<std::uint32_t>(n);
     if (!topo_res || !sched_res || !prio_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "solve_rcpsp exhausted scratch arena",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="solve_rcpsp exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(n),
         });
     }
 
     std::span<std::uint32_t> usage{};
     if (k_res > 0U && horizon > 0U) {
+        if (static_cast<std::size_t>(horizon) > (std::numeric_limits<std::size_t>::max() / k_res)) {
+            return std::unexpected(PlanError{
+                .code=PlanErrorCode::ArenaExhausted,
+                .context="solve_rcpsp usage matrix size overflow",
+                .diagnostic_value=static_cast<Real>(horizon),
+            });
+        }
         auto usage_res =
             scratch.allocate<std::uint32_t>(static_cast<std::size_t>(horizon) * k_res);
         if (!usage_res) {
@@ -601,9 +619,9 @@ PlanResult<RcpspResult> solve_rcpsp(
     }
     if (!sort_res->is_acyclic) {
         return std::unexpected(PlanError{
-            PlanErrorCode::CyclicDependencyGraph,
-            "RCPSP precedence graph contains a cycle",
-            static_cast<Real>(sort_res->cycle_count),
+            .code=PlanErrorCode::CyclicDependencyGraph,
+            .context="RCPSP precedence graph contains a cycle",
+            .diagnostic_value=static_cast<Real>(sort_res->cycle_count),
         });
     }
 
@@ -614,9 +632,9 @@ PlanResult<RcpspResult> solve_rcpsp(
             const std::uint32_t act = prob.priority_order[r];
             if (act >= n) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::DimensionMismatch,
-                    "RCPSP priority_order contains out-of-range activity index",
-                    static_cast<Real>(act),
+                    .code=PlanErrorCode::DimensionMismatch,
+                    .context="RCPSP priority_order contains out-of-range activity index",
+                    .diagnostic_value=static_cast<Real>(act),
                 });
             }
             prio_rank[act] = r;
@@ -696,9 +714,9 @@ PlanResult<RcpspResult> solve_rcpsp(
             }
             if (best_act == n) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::HardConstraintViolation,
-                    "Serial SGS found no eligible activity",
-                    static_cast<Real>(scheduled_count),
+                    .code=PlanErrorCode::HardConstraintViolation,
+                    .context="Serial SGS found no eligible activity",
+                    .diagnostic_value=static_cast<Real>(scheduled_count),
                 });
             }
 
@@ -708,9 +726,9 @@ PlanResult<RcpspResult> solve_rcpsp(
             }
             if (t + prob.durations[best_act] > horizon) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::HardConstraintViolation,
-                    "Serial SGS exceeded horizon bound",
-                    static_cast<Real>(horizon),
+                    .code=PlanErrorCode::HardConstraintViolation,
+                    .context="Serial SGS exceeded horizon bound",
+                    .diagnostic_value=static_cast<Real>(horizon),
                 });
             }
             commit_at(best_act, t);
@@ -723,9 +741,9 @@ PlanResult<RcpspResult> solve_rcpsp(
         while (scheduled_count < n) {
             if (t > horizon) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::HardConstraintViolation,
-                    "Parallel SGS exceeded horizon bound",
-                    static_cast<Real>(horizon),
+                    .code=PlanErrorCode::HardConstraintViolation,
+                    .context="Parallel SGS exceeded horizon bound",
+                    .diagnostic_value=static_cast<Real>(horizon),
                 });
             }
             bool progressed = true;
@@ -775,9 +793,9 @@ PlanResult<RcpspResult> solve_rcpsp(
     res.verified_feasible = verify_rcpsp_schedule(prob, start_times, finish_times);
     if (!res.verified_feasible) {
         return std::unexpected(PlanError{
-            PlanErrorCode::HardConstraintViolation,
-            "Independent RCPSP capacity/precedence verifier rejected schedule",
-            static_cast<Real>(makespan),
+            .code=PlanErrorCode::HardConstraintViolation,
+            .context="Independent RCPSP capacity/precedence verifier rejected schedule",
+            .diagnostic_value=static_cast<Real>(makespan),
         });
     }
     return res;
@@ -789,7 +807,9 @@ bool verify_rcpsp_schedule(
     std::span<const std::uint32_t> finish_times) noexcept {
     const std::uint32_t n = prob.network.num_activities;
     const std::uint32_t k_res = prob.num_resources;
-    if (n == 0U || prob.durations.size() != n || start_times.size() < n ||
+    if (n == 0U ||
+        (k_res > 0U && static_cast<std::size_t>(n) > (std::numeric_limits<std::size_t>::max() / k_res)) ||
+        prob.durations.size() != n || start_times.size() < n ||
         finish_times.size() < n || prob.capacities.size() != k_res ||
         prob.demands.size() != static_cast<std::size_t>(n) * k_res) {
         return false;
@@ -845,19 +865,20 @@ PlanResult<void> rank_schedule_candidates(
     if (!card_res.has_value()) {
         return std::unexpected(card_res.error());
     }
-    if (out_ranked.size() < candidates.size()) {
+    if (candidates.size() > static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+        out_ranked.size() < candidates.size()) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "out_ranked buffer smaller than candidate count",
-            static_cast<Real>(candidates.size()),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="out_ranked buffer smaller than candidate count",
+            .diagnostic_value=static_cast<Real>(candidates.size()),
         });
     }
     if (!std::isfinite(weight_p80) || !std::isfinite(weight_p95) || !std::isfinite(weight_cost) ||
         weight_p80 < 0.0 || weight_p95 < 0.0 || weight_cost < 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Ranking weights must be finite and non-negative",
-            weight_p80,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Ranking weights must be finite and non-negative",
+            .diagnostic_value=weight_p80,
         });
     }
 
@@ -867,9 +888,9 @@ PlanResult<void> rank_schedule_candidates(
         if (!std::isfinite(c.p50) || !std::isfinite(c.p80) || !std::isfinite(c.p95) ||
             !std::isfinite(c.mean_makespan) || !std::isfinite(c.total_cost)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "ScheduleCandidateMetrics contains non-finite value",
-                static_cast<Real>(i),
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="ScheduleCandidateMetrics contains non-finite value",
+                .diagnostic_value=static_cast<Real>(i),
             });
         }
         out_ranked[i].candidate_id = c.candidate_id;
@@ -880,16 +901,16 @@ PlanResult<void> rank_schedule_candidates(
     }
 
     // Feasible candidates always precede infeasible candidates; ties broken by ID.
-    std::sort(out_ranked.begin(), out_ranked.begin() + static_cast<std::ptrdiff_t>(k),
-              [](const RankedScheduleCandidate& a, const RankedScheduleCandidate& b) noexcept {
-                  if (a.feasible != b.feasible) {
-                      return a.feasible;
-                  }
-                  if (a.composite_score != b.composite_score) {
-                      return a.composite_score < b.composite_score;
-                  }
-                  return a.candidate_id < b.candidate_id;
-              });
+    std::ranges::sort(out_ranked.first(k),
+                      [](const RankedScheduleCandidate& a, const RankedScheduleCandidate& b) noexcept {
+                          if (a.feasible != b.feasible) {
+                              return a.feasible;
+                          }
+                          if (a.composite_score != b.composite_score) {
+                              return a.composite_score < b.composite_score;
+                          }
+                          return a.candidate_id < b.candidate_id;
+                      });
 
     for (std::size_t i = 0; i < k; ++i) {
         out_ranked[i].rank = static_cast<std::uint32_t>(i + 1U);

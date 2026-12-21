@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/cmake_install.cmake"
+		"/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

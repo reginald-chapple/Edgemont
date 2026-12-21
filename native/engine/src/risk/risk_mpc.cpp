@@ -26,17 +26,17 @@ PlanResult<Real> eval_rockafellar_uryasev_objective(
     if (losses.empty() || !std::isfinite(alpha) || alpha <= 0.0 || alpha >= 1.0 ||
         !std::isfinite(eta)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Rockafellar-Uryasev requires non-empty losses, alpha in (0, 1), and finite eta",
-            alpha,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Rockafellar-Uryasev requires non-empty losses, alpha in (0, 1), and finite eta",
+            .diagnostic_value=alpha,
         });
     }
     const bool weighted = !probs.empty();
     if (weighted && probs.size() != losses.size()) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "probs length must match losses length when provided",
-            static_cast<Real>(probs.size()),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="probs length must match losses length when provided",
+            .diagnostic_value=static_cast<Real>(probs.size()),
         });
     }
 
@@ -45,17 +45,17 @@ PlanResult<Real> eval_rockafellar_uryasev_objective(
     for (std::size_t i = 0; i < losses.size(); ++i) {
         if (!std::isfinite(losses[i])) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Loss vector contains non-finite value",
-                losses[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Loss vector contains non-finite value",
+                .diagnostic_value=losses[i],
             });
         }
         const Real p = weighted ? probs[i] : uniform_p;
         if (!std::isfinite(p) || p < 0.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Probability weight must be finite and non-negative",
-                p,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Probability weight must be finite and non-negative",
+                .diagnostic_value=p,
             });
         }
         const Real excess = losses[i] - eta;
@@ -74,17 +74,17 @@ PlanResult<RiskSummary> eval_var_cvar(
     const std::size_t n = losses.size();
     if (n == 0U || !std::isfinite(alpha) || alpha <= 0.0 || alpha >= 1.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "eval_var_cvar requires non-empty losses and alpha in (0, 1)",
-            alpha,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="eval_var_cvar requires non-empty losses and alpha in (0, 1)",
+            .diagnostic_value=alpha,
         });
     }
     const bool weighted = !probs.empty();
     if (weighted && probs.size() != n) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "probs length must match losses length",
-            static_cast<Real>(probs.size()),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="probs length must match losses length",
+            .diagnostic_value=static_cast<Real>(probs.size()),
         });
     }
 
@@ -106,20 +106,20 @@ PlanResult<RiskSummary> eval_var_cvar(
         const Real p = weighted ? probs[i] : uniform_p;
         if (!std::isfinite(l) || !std::isfinite(p) || p < 0.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "eval_var_cvar received invalid loss or probability",
-                l,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="eval_var_cvar received invalid loss or probability",
+                .diagnostic_value=l,
             });
         }
-        pairs[i] = WeightedLoss{l, p};
+        pairs[i] = WeightedLoss{.loss=l, .prob=p};
         prob_sum += p;
         mean_loss += p * l;
     }
     if (std::abs(prob_sum - 1.0) > 1e-6) {
         return std::unexpected(PlanError{
-            PlanErrorCode::HardConstraintViolation,
-            "Scenario probabilities must sum to 1.0",
-            prob_sum,
+            .code=PlanErrorCode::HardConstraintViolation,
+            .context="Scenario probabilities must sum to 1.0",
+            .diagnostic_value=prob_sum,
         });
     }
 
@@ -148,7 +148,7 @@ PlanResult<RiskSummary> eval_var_cvar(
     }
     const Real cvar_alpha = var_alpha + tail_excess / (1.0 - alpha);
 
-    return RiskSummary{alpha, var_alpha, cvar_alpha, mean_loss};
+    return RiskSummary{.alpha=alpha, .var=var_alpha, .cvar=cvar_alpha, .mean_loss=mean_loss};
 }
 
 // ============================================================================
@@ -179,21 +179,23 @@ PlanResult<std::uint32_t> filter_pareto_nondominated(
     std::size_t num_candidates,
     std::size_t num_objectives,
     std::span<std::uint8_t> out_is_nondominated) noexcept {
-    if (num_candidates == 0U || num_objectives == 0U ||
+    if (num_candidates == 0uz || num_objectives == 0uz ||
+        num_candidates > static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+        num_candidates > (std::numeric_limits<std::size_t>::max() / num_objectives) ||
         objectives_row_major.size() != num_candidates * num_objectives ||
         out_is_nondominated.size() < num_candidates) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "filter_pareto_nondominated invalid matrix or output dimensions",
-            static_cast<Real>(num_candidates),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="filter_pareto_nondominated invalid matrix or output dimensions",
+            .diagnostic_value=static_cast<Real>(num_candidates),
         });
     }
     for (Real v : objectives_row_major) {
         if (!std::isfinite(v)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Objective matrix contains non-finite value",
-                v,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Objective matrix contains non-finite value",
+                .diagnostic_value=v,
             });
         }
     }
@@ -228,9 +230,9 @@ PlanResult<Real> eval_augmented_chebyshev(
     const std::size_t d = objectives.size();
     if (d == 0U || utopia.size() != d || weights.size() != d || !std::isfinite(rho) || rho < 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "eval_augmented_chebyshev invalid dimensions or rho",
-            rho,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="eval_augmented_chebyshev invalid dimensions or rho",
+            .diagnostic_value=rho,
         });
     }
     Real max_term = -std::numeric_limits<Real>::infinity();
@@ -239,9 +241,9 @@ PlanResult<Real> eval_augmented_chebyshev(
         if (!std::isfinite(objectives[j]) || !std::isfinite(utopia[j]) ||
             !std::isfinite(weights[j]) || weights[j] < 0.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Chebyshev inputs must be finite with non-negative weights",
-                weights[j],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Chebyshev inputs must be finite with non-negative weights",
+                .diagnostic_value=weights[j],
             });
         }
         const Real term = weights[j] * (objectives[j] - utopia[j]);
@@ -257,18 +259,18 @@ PlanResult<Real> solve_keeney_raiffa_k(std::span<const Real> k_weights) noexcept
     const std::size_t n = k_weights.size();
     if (n == 0U) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "solve_keeney_raiffa_k requires at least 1 weight",
-            0.0,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="solve_keeney_raiffa_k requires at least 1 weight",
+            .diagnostic_value=0.0,
         });
     }
     Real sum_k = 0.0;
     for (Real ki : k_weights) {
         if (!std::isfinite(ki) || ki <= 0.0 || ki >= 1.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Keeney-Raiffa scaling weights k_i must lie strictly in (0, 1)",
-                ki,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Keeney-Raiffa scaling weights k_i must lie strictly in (0, 1)",
+                .diagnostic_value=ki,
             });
         }
         sum_k += ki;
@@ -279,12 +281,12 @@ PlanResult<Real> solve_keeney_raiffa_k(std::span<const Real> k_weights) noexcept
         return 0.0;
     }
 
-    auto g = [&](Real K) noexcept -> Real {
+    auto g = [&](Real k_scale) noexcept -> Real {
         Real prod = 1.0;
-        for (Real ki : k_weights) {
-            prod *= (1.0 + K * ki);
+        for (const Real ki : k_weights) {
+            prod *= (1.0 + k_scale * ki);
         }
-        return prod - (1.0 + K);
+        return prod - (1.0 + k_scale);
     };
 
     Real lo = 0.0;
@@ -330,35 +332,35 @@ PlanResult<Real> solve_keeney_raiffa_k(std::span<const Real> k_weights) noexcept
 
 PlanResult<Real> eval_keeney_raiffa_utility(
     std::span<const Real> k_weights,
-    Real K,
+    Real k_scale,
     std::span<const Real> single_attr_utils) noexcept {
     const std::size_t n = k_weights.size();
-    if (n == 0U || single_attr_utils.size() != n || !std::isfinite(K) || K <= -1.0) {
+    if (n == 0uz || single_attr_utils.size() != n || !std::isfinite(k_scale) || k_scale <= -1.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "eval_keeney_raiffa_utility invalid weights, utilities, or K <= -1",
-            K,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="eval_keeney_raiffa_utility invalid weights, utilities, or k_scale <= -1",
+            .diagnostic_value=k_scale,
         });
     }
-    if (std::abs(K) <= 1e-12) {
+    if (std::abs(k_scale) <= 1e-12) {
         Real u = 0.0;
-        for (std::size_t i = 0; i < n; ++i) {
+        for (std::size_t i = 0uz; i < n; ++i) {
             u += k_weights[i] * single_attr_utils[i];
         }
         return u;
     }
     Real prod = 1.0;
-    for (std::size_t i = 0; i < n; ++i) {
+    for (std::size_t i = 0uz; i < n; ++i) {
         if (!std::isfinite(single_attr_utils[i])) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Single-attribute utility must be finite",
-                single_attr_utils[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Single-attribute utility must be finite",
+                .diagnostic_value=single_attr_utils[i],
             });
         }
-        prod *= (1.0 + K * k_weights[i] * single_attr_utils[i]);
+        prod *= (1.0 + k_scale * k_weights[i] * single_attr_utils[i]);
     }
-    return (prod - 1.0) / K;
+    return (prod - 1.0) / k_scale;
 }
 
 // ============================================================================
@@ -372,14 +374,16 @@ PlanResult<VoiResult> eval_voi_discrete(
     std::size_t num_states,
     std::span<const Real> likelihoods_row_major,
     std::size_t num_signals) noexcept {
-    if (num_actions == 0U || num_states == 0U || num_signals == 0U ||
+    if (num_actions == 0uz || num_states == 0uz || num_signals == 0uz ||
+        num_actions > (std::numeric_limits<std::size_t>::max() / num_states) ||
+        num_states > (std::numeric_limits<std::size_t>::max() / num_signals) ||
         prior_probs.size() != num_states ||
         payoffs_row_major.size() != num_actions * num_states ||
         likelihoods_row_major.size() != num_states * num_signals) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "eval_voi_discrete matrix dimensions mismatch",
-            static_cast<Real>(num_states),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="eval_voi_discrete matrix dimensions mismatch",
+            .diagnostic_value=static_cast<Real>(num_states),
         });
     }
 
@@ -427,7 +431,7 @@ PlanResult<VoiResult> eval_voi_discrete(
 
     const Real evpi = std::max(0.0, perfect_val - prior_val);
     const Real evsi = std::clamp(sample_val - prior_val, 0.0, evpi);
-    return VoiResult{prior_val, perfect_val, sample_val, evpi, evsi};
+    return VoiResult{.prior_value=prior_val, .perfect_info_value=perfect_val, .sample_info_value=sample_val, .evpi=evpi, .evsi=evsi};
 }
 
 // ============================================================================
@@ -439,30 +443,30 @@ PlanResult<void> audit_pred_diagnostics(const PredDiagnostics& diag) noexcept {
         !std::isfinite(diag.tail_ess) || !std::isfinite(diag.psis_khat) ||
         !std::isfinite(diag.crps)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "PredDiagnostics contains non-finite metric",
-            diag.split_rhat,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="PredDiagnostics contains non-finite metric",
+            .diagnostic_value=diag.split_rhat,
         });
     }
     if (diag.split_rhat > 1.01) {
         return std::unexpected(PlanError{
-            PlanErrorCode::UnverifiedSimulationDiagnostics,
-            "Vehtari folded split-Rhat exceeds 1.01 gate",
-            diag.split_rhat,
+            .code=PlanErrorCode::UnverifiedSimulationDiagnostics,
+            .context="Vehtari folded split-Rhat exceeds 1.01 gate",
+            .diagnostic_value=diag.split_rhat,
         });
     }
     if (diag.bulk_ess < 400.0 || diag.tail_ess < 400.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::UnverifiedSimulationDiagnostics,
-            "Bulk or Tail ESS below 400 gate",
-            std::min(diag.bulk_ess, diag.tail_ess),
+            .code=PlanErrorCode::UnverifiedSimulationDiagnostics,
+            .context="Bulk or Tail ESS below 400 gate",
+            .diagnostic_value=std::min(diag.bulk_ess, diag.tail_ess),
         });
     }
     if (diag.psis_khat > 0.70) {
         return std::unexpected(PlanError{
-            PlanErrorCode::UnverifiedSimulationDiagnostics,
-            "PSIS Pareto k-hat exceeds 0.70 reliability gate",
-            diag.psis_khat,
+            .code=PlanErrorCode::UnverifiedSimulationDiagnostics,
+            .context="PSIS Pareto k-hat exceeds 0.70 reliability gate",
+            .diagnostic_value=diag.psis_khat,
         });
     }
     return {};
@@ -475,9 +479,9 @@ PlanResult<Real> eval_crps_empirical(
     const std::size_t m = samples.size();
     if (m == 0U || !std::isfinite(obs)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "eval_crps_empirical requires non-empty samples and finite obs",
-            obs,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="eval_crps_empirical requires non-empty samples and finite obs",
+            .diagnostic_value=obs,
         });
     }
     auto sorted_res = scratch.allocate<Real>(m);
@@ -488,9 +492,9 @@ PlanResult<Real> eval_crps_empirical(
     for (std::size_t i = 0; i < m; ++i) {
         if (!std::isfinite(samples[i])) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "CRPS sample is non-finite",
-                samples[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="CRPS sample is non-finite",
+                .diagnostic_value=samples[i],
             });
         }
         sorted[i] = samples[i];
@@ -501,7 +505,7 @@ PlanResult<Real> eval_crps_empirical(
     // where sum_{i,j} |x_i - x_j| = 2 * sum_{i=0}^{M-1} (2i - M + 1) * x_(i).
     Real abs_err_sum = 0.0;
     Real spread_sum = 0.0;
-    const Real dm = static_cast<Real>(m);
+    const auto dm = static_cast<Real>(m);
     for (std::size_t i = 0; i < m; ++i) {
         abs_err_sum += std::abs(sorted[i] - obs);
         spread_sum += (2.0 * static_cast<Real>(i) - dm + 1.0) * sorted[i];
@@ -522,9 +526,9 @@ PlanResult<DriftStatus> eval_cusum_drift(
     if (!std::isfinite(target_mean) || !std::isfinite(k_slack) || !std::isfinite(h_threshold) ||
         k_slack < 0.0 || h_threshold <= 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "CUSUM requires finite target_mean, k_slack >= 0, and h_threshold > 0",
-            h_threshold,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="CUSUM requires finite target_mean, k_slack >= 0, and h_threshold > 0",
+            .diagnostic_value=h_threshold,
         });
     }
     Real g_pos = 0.0;
@@ -534,19 +538,21 @@ PlanResult<DriftStatus> eval_cusum_drift(
     for (std::size_t i = 0; i < observations.size(); ++i) {
         if (!std::isfinite(observations[i])) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "CUSUM observation is non-finite",
-                observations[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="CUSUM observation is non-finite",
+                .diagnostic_value=observations[i],
             });
         }
         const Real r = observations[i] - target_mean;
         g_pos = std::max(0.0, g_pos + r - k_slack);
         g_neg = std::max(0.0, g_neg - r - k_slack);
         if (alarm_idx < 0 && (g_pos >= h_threshold || g_neg >= h_threshold)) {
-            alarm_idx = static_cast<std::int32_t>(i);
+            alarm_idx = std::in_range<std::int32_t>(i)
+                            ? static_cast<std::int32_t>(i)
+                            : std::numeric_limits<std::int32_t>::max();
         }
     }
-    return DriftStatus{g_pos, g_neg, alarm_idx, alarm_idx >= 0};
+    return DriftStatus{.upper_stat=g_pos, .lower_stat=g_neg, .alarm_index=alarm_idx, .alarm_triggered=alarm_idx >= 0};
 }
 
 PlanResult<DriftStatus> eval_page_hinkley_drift(
@@ -556,9 +562,9 @@ PlanResult<DriftStatus> eval_page_hinkley_drift(
     if (!std::isfinite(delta) || !std::isfinite(lambda_threshold) ||
         delta < 0.0 || lambda_threshold <= 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Page-Hinkley requires delta >= 0 and lambda_threshold > 0",
-            lambda_threshold,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Page-Hinkley requires delta >= 0 and lambda_threshold > 0",
+            .diagnostic_value=lambda_threshold,
         });
     }
     Real running_mean = 0.0;
@@ -571,9 +577,9 @@ PlanResult<DriftStatus> eval_page_hinkley_drift(
         const Real x = observations[i];
         if (!std::isfinite(x)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Page-Hinkley observation is non-finite",
-                x,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Page-Hinkley observation is non-finite",
+                .diagnostic_value=x,
             });
         }
         running_mean += (x - running_mean) / static_cast<Real>(i + 1U);
@@ -586,10 +592,12 @@ PlanResult<DriftStatus> eval_page_hinkley_drift(
             max_ph = ph;
         }
         if (alarm_idx < 0 && ph >= lambda_threshold) {
-            alarm_idx = static_cast<std::int32_t>(i);
+            alarm_idx = std::in_range<std::int32_t>(i)
+                            ? static_cast<std::int32_t>(i)
+                            : std::numeric_limits<std::int32_t>::max();
         }
     }
-    return DriftStatus{max_ph, 0.0, alarm_idx, alarm_idx >= 0};
+    return DriftStatus{.upper_stat=max_ph, .lower_stat=0.0, .alarm_index=alarm_idx, .alarm_triggered=alarm_idx >= 0};
 }
 
 PlanResult<ExecutedAction<Real>> commit_mpc_first_step(

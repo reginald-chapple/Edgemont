@@ -5,8 +5,8 @@
 cmake_minimum_required(VERSION 4.4.5)
 
 # CTest Start Step
-set(CTEST_SOURCE_DIRECTORY "/Users/reginaldchapple/Developer/Edgemont/native/engine")
-set(CTEST_BINARY_DIRECTORY "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug")
+set(CTEST_SOURCE_DIRECTORY "/Users/reginaldchapple/Developer/cpp-skills/src/engine")
+set(CTEST_BINARY_DIRECTORY "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug")
 
 # CTest Update Step
 set(CTEST_UPDATE_COMMAND "")

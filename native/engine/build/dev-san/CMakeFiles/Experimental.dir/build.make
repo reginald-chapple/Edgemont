@@ -53,10 +53,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine
+CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san
+CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san
 
 # Utility rule file for Experimental.
 
@@ -85,6 +85,6 @@ CMakeFiles/Experimental.dir/clean:
 .PHONY : CMakeFiles/Experimental.dir/clean
 
 CMakeFiles/Experimental.dir/depend:
-	cd /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/reginaldchapple/Developer/Edgemont/native/engine /Users/reginaldchapple/Developer/Edgemont/native/engine /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles/Experimental.dir/DependInfo.cmake "--color=$(COLOR)" Experimental
+	cd /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/reginaldchapple/Developer/cpp-skills/src/engine /Users/reginaldchapple/Developer/cpp-skills/src/engine /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles/Experimental.dir/DependInfo.cmake "--color=$(COLOR)" Experimental
 .PHONY : CMakeFiles/Experimental.dir/depend
 

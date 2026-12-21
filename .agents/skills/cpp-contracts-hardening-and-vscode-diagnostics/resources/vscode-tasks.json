@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C++23 Safety: Configure & Build (debug-strict)",
+      "type": "shell",
+      "command": "cmake --preset debug-strict && cmake --build --preset debug-strict",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "C++23 Safety: Run ASan + UBSan + Hardened Stdlib Tests",
+      "type": "shell",
+      "command": "cmake --preset asan-ubsan-hardened && cmake --build --preset asan-ubsan-hardened && ctest --preset asan-ubsan-hardened",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "C++23 Safety: Audit Unjustified NOLINT Wildcards",
+      "type": "shell",
+      "command": "! grep -rnE '//[[:space:]]*NOLINT(\\(\\*\\)|[[:space:]]*$)' include/ src/ 2>/dev/null",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

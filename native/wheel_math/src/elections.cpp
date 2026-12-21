@@ -15,10 +15,12 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <numbers>
 #include <span>
 #include <vector>
 
@@ -55,17 +57,20 @@ class Xoshiro256StarStar {
             x = (x ^ (x >> 27U)) * 0x94d049bb133111ebULL;
             s = x ^ (x >> 31U);
         }
+        if ((state_[0] | state_[1] | state_[2] | state_[3]) == 0ULL) {
+            state_[0] = 0x9e3779b97f4a7c15ULL;
+        }
     }
 
     [[nodiscard]] std::uint64_t next_u64() noexcept {
-        const std::uint64_t result = rotl(state_[1] * 5ULL, 7U) * 9ULL;
+        const std::uint64_t result = std::rotl(state_[1] * 5ULL, 7) * 9ULL;
         const std::uint64_t t = state_[1] << 17U;
         state_[2] ^= state_[0];
         state_[3] ^= state_[1];
         state_[1] ^= state_[2];
         state_[0] ^= state_[3];
         state_[2] ^= t;
-        state_[3] = rotl(state_[3], 45U);
+        state_[3] = std::rotl(state_[3], 45);
         return result;
     }
 
@@ -89,7 +94,7 @@ class Xoshiro256StarStar {
         const double u1 = next_uniform_open();
         const double u2 = next_uniform_open();
         const double r = std::sqrt(-2.0 * std::log(u1));
-        const double theta = 6.283185307179586476925286766559 * u2;
+        const double theta = (2.0 * std::numbers::pi) * u2;
         spare_ = r * std::sin(theta);
         has_spare_ = true;
         return r * std::cos(theta);
@@ -125,13 +130,9 @@ class Xoshiro256StarStar {
     }
 
   private:
-    static std::uint64_t rotl(std::uint64_t x, unsigned k) noexcept {
-        return (x << k) | (x >> (64U - k));
-    }
-
     std::array<std::uint64_t, 4> state_{};
-    double spare_ = 0.0;
-    bool has_spare_ = false;
+    double spare_{0.0};
+    bool has_spare_{false};
 };
 
 /**
@@ -216,11 +217,6 @@ class Xoshiro256StarStar {
 
 } // namespace wheel::math::detail
 
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
-#endif
-
 extern "C" {
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_mnl_aggregate_shares(
@@ -228,23 +224,23 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_mnl_aggregate_shares(
     const double* voter_weights,
     size_t num_voters,
     size_t num_candidates,
-    double* out_shares) {
+    double* out_shares) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (utilities_flat == nullptr || voter_weights == nullptr || out_shares == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_voters < 1UZ || num_candidates < 2UZ) {
+        if (num_voters < 1uz || num_candidates < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (num_voters > (std::numeric_limits<std::size_t>::max() / num_candidates)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> v(utilities_flat, num_voters * num_candidates);
-        const std::span<const double> w(voter_weights, num_voters);
-        const std::span<double> shares(out_shares, num_candidates);
+        const auto v = unsafe_adopt_c_buffer(utilities_flat, num_voters * num_candidates);
+        const auto w = unsafe_adopt_c_buffer(voter_weights, num_voters);
+        const auto shares = unsafe_adopt_c_buffer(out_shares, num_candidates);
 
         double weight_sum = 0.0;
         for (const double wi : w) {
@@ -257,7 +253,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_mnl_aggregate_shares(
             return WHEEL_ERR_NUMERICAL_OVERFLOW;
         }
 
-        std::fill(shares.begin(), shares.end(), 0.0);
+        std::ranges::fill(shares, 0.0);
         std::vector<double> row_probs(num_candidates);
 
         for (std::size_t i = 0UZ; i < num_voters; ++i) {
@@ -290,18 +286,18 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_mnl_aggregate_shares(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_kish_design_effect(
     const double* weights,
     size_t count,
-    double* out_deff_k) {
+    double* out_deff_k) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (weights == nullptr || out_deff_k == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 1UZ) {
+        if (count < 1uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> w(weights, count);
+        const auto w = unsafe_adopt_c_buffer(weights, count);
         double max_w = 0.0;
         for (const double wi : w) {
             if (!is_positive_finite(wi)) {
@@ -337,7 +333,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_poll_posterior(
     wheel_dirichlet_poll_summary_t* out_summary,
     double* out_posterior_alphas,
     double* out_expected_shares,
-    double* out_marginal_sds) {
+    double* out_marginal_sds) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -345,7 +341,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_poll_posterior(
             out_posterior_alphas == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_candidates < 2UZ) {
+        if (num_candidates < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(raw_sample_size) || !is_non_negative_finite(weight_cv) ||
@@ -353,9 +349,9 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_poll_posterior(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> a0(prior_alphas, num_candidates);
-        const std::span<const double> s_hat(poll_shares, num_candidates);
-        const std::span<double> a_post(out_posterior_alphas, num_candidates);
+        const auto a0 = unsafe_adopt_c_buffer(prior_alphas, num_candidates);
+        const auto s_hat = unsafe_adopt_c_buffer(poll_shares, num_candidates);
+        const auto a_post = unsafe_adopt_c_buffer(out_posterior_alphas, num_candidates);
 
         double share_sum = 0.0;
         for (std::size_t j = 0UZ; j < num_candidates; ++j) {
@@ -385,15 +381,15 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_poll_posterior(
         out_summary->posterior_alpha_sum = alpha_sum;
 
         if (out_expected_shares != nullptr) {
-            const std::span<double> exp_shares(out_expected_shares, num_candidates);
-            for (std::size_t j = 0UZ; j < num_candidates; ++j) {
+            const auto exp_shares = unsafe_adopt_c_buffer(out_expected_shares, num_candidates);
+            for (std::size_t j = 0uz; j < num_candidates; ++j) {
                 exp_shares[j] = a_post[j] / alpha_sum;
             }
         }
         if (out_marginal_sds != nullptr) {
-            const std::span<double> sds(out_marginal_sds, num_candidates);
+            const auto sds = unsafe_adopt_c_buffer(out_marginal_sds, num_candidates);
             const double denom = alpha_sum * alpha_sum * (alpha_sum + 1.0);
-            for (std::size_t j = 0UZ; j < num_candidates; ++j) {
+            for (std::size_t j = 0uz; j < num_candidates; ++j) {
                 const double var = (a_post[j] * (alpha_sum - a_post[j])) / denom;
                 sds[j] = std::sqrt(std::max(0.0, var));
             }
@@ -407,19 +403,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_plurality_win_probs(
     size_t num_candidates,
     uint64_t mc_samples,
     uint64_t seed,
-    double* out_win_probs) {
+    double* out_win_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (alphas == nullptr || out_win_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_candidates < 2UZ) {
+        if (num_candidates < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> a(alphas, num_candidates);
-        const std::span<double> out(out_win_probs, num_candidates);
+        const auto a = unsafe_adopt_c_buffer(alphas, num_candidates);
+        const auto out = unsafe_adopt_c_buffer(out_win_probs, num_candidates);
         for (const double aj : a) {
             if (!is_positive_finite(aj)) {
                 return WHEEL_ERR_DOMAIN;
@@ -484,7 +480,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
     uint64_t num_simulations,
     uint64_t seed,
     wheel_multi_race_sim_result_t* out_result,
-    double* out_state_win_probs) {
+    double* out_state_win_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -492,7 +488,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
             out_result == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_states < 1UZ || num_states > kMaxElectionStates) {
+        if (num_states < 1uz || num_states > kMaxElectionStates) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(majority_threshold) || !is_non_negative_finite(student_t_df)) {
@@ -502,9 +498,9 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> mu(state_logit_means, num_states);
-        const std::span<const double> sigma0(scale_matrix_flat, num_states * num_states);
-        const std::span<const double> weights(electoral_weights, num_states);
+        const auto mu = unsafe_adopt_c_buffer(state_logit_means, num_states);
+        const auto sigma0 = unsafe_adopt_c_buffer(scale_matrix_flat, num_states * num_states);
+        const auto weights = unsafe_adopt_c_buffer(electoral_weights, num_states);
 
         for (std::size_t s = 0UZ; s < num_states; ++s) {
             if (!is_finite(mu[s]) || !is_positive_finite(weights[s])) {
@@ -557,14 +553,14 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
             }
 
             // Welford online mean & variance update.
-            const double count_d = static_cast<double>(sim + 1ULL);
+            const auto count_d = static_cast<double>(sim + 1ULL);
             const double delta = ev_total - ev_mean;
             ev_mean += delta / count_d;
             const double delta2 = ev_total - ev_mean;
             ev_m2 += delta * delta2;
         }
 
-        const double n_d = static_cast<double>(num_simulations);
+        const auto n_d = static_cast<double>(num_simulations);
         const double p_maj = static_cast<double>(majority_wins) / n_d;
         const double ev_sd = std::sqrt(ev_m2 / (n_d - 1.0));
         const double mc_se = std::sqrt((p_maj * (1.0 - p_maj)) / n_d);
@@ -575,8 +571,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
         out_result->mc_standard_error = mc_se;
 
         if (out_state_win_probs != nullptr) {
-            const std::span<double> state_probs(out_state_win_probs, num_states);
-            for (std::size_t s = 0UZ; s < num_states; ++s) {
+            const auto state_probs = unsafe_adopt_c_buffer(out_state_win_probs, num_states);
+            for (std::size_t s = 0uz; s < num_states; ++s) {
                 state_probs[s] = static_cast<double>(state_wins[s]) / n_d;
             }
         }
@@ -585,7 +581,3 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
 }
 
 } // extern "C"
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
-#endif

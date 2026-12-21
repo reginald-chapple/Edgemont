@@ -54,10 +54,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine
+CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug
+CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -131,14 +131,14 @@ clean: CMakeFiles/test_cvar_milp.dir/clean
 CMakeFiles/gravity_planner.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gravity_planner.dir/build.make CMakeFiles/gravity_planner.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gravity_planner.dir/build.make CMakeFiles/gravity_planner.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target gravity_planner"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target gravity_planner"
 .PHONY : CMakeFiles/gravity_planner.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/gravity_planner.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/gravity_planner.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/gravity_planner.dir/rule
 
 # Convenience name for target.
@@ -148,7 +148,7 @@ gravity_planner: CMakeFiles/gravity_planner.dir/rule
 # codegen rule for target.
 CMakeFiles/gravity_planner.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gravity_planner.dir/build.make CMakeFiles/gravity_planner.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target gravity_planner"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target gravity_planner"
 .PHONY : CMakeFiles/gravity_planner.dir/codegen
 
 # clean rule for target.
@@ -163,14 +163,14 @@ CMakeFiles/gravity_planner.dir/clean:
 CMakeFiles/gravity_planner_shared.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gravity_planner_shared.dir/build.make CMakeFiles/gravity_planner_shared.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gravity_planner_shared.dir/build.make CMakeFiles/gravity_planner_shared.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=8,9,10,11,12,13,14 "Built target gravity_planner_shared"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=8,9,10,11,12,13,14 "Built target gravity_planner_shared"
 .PHONY : CMakeFiles/gravity_planner_shared.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/gravity_planner_shared.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/gravity_planner_shared.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/gravity_planner_shared.dir/rule
 
 # Convenience name for target.
@@ -180,7 +180,7 @@ gravity_planner_shared: CMakeFiles/gravity_planner_shared.dir/rule
 # codegen rule for target.
 CMakeFiles/gravity_planner_shared.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gravity_planner_shared.dir/build.make CMakeFiles/gravity_planner_shared.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=8,9,10,11,12,13,14 "Finished codegen for target gravity_planner_shared"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=8,9,10,11,12,13,14 "Finished codegen for target gravity_planner_shared"
 .PHONY : CMakeFiles/gravity_planner_shared.dir/codegen
 
 # clean rule for target.
@@ -195,14 +195,14 @@ CMakeFiles/gravity_planner_shared.dir/clean:
 CMakeFiles/Experimental.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Experimental.dir/build.make CMakeFiles/Experimental.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Experimental.dir/build.make CMakeFiles/Experimental.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target Experimental"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target Experimental"
 .PHONY : CMakeFiles/Experimental.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Experimental.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/Experimental.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/Experimental.dir/rule
 
 # Convenience name for target.
@@ -212,7 +212,7 @@ Experimental: CMakeFiles/Experimental.dir/rule
 # codegen rule for target.
 CMakeFiles/Experimental.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Experimental.dir/build.make CMakeFiles/Experimental.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target Experimental"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target Experimental"
 .PHONY : CMakeFiles/Experimental.dir/codegen
 
 # clean rule for target.
@@ -227,14 +227,14 @@ CMakeFiles/Experimental.dir/clean:
 CMakeFiles/Nightly.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Nightly.dir/build.make CMakeFiles/Nightly.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Nightly.dir/build.make CMakeFiles/Nightly.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target Nightly"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target Nightly"
 .PHONY : CMakeFiles/Nightly.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Nightly.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/Nightly.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/Nightly.dir/rule
 
 # Convenience name for target.
@@ -244,7 +244,7 @@ Nightly: CMakeFiles/Nightly.dir/rule
 # codegen rule for target.
 CMakeFiles/Nightly.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Nightly.dir/build.make CMakeFiles/Nightly.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target Nightly"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target Nightly"
 .PHONY : CMakeFiles/Nightly.dir/codegen
 
 # clean rule for target.
@@ -259,14 +259,14 @@ CMakeFiles/Nightly.dir/clean:
 CMakeFiles/Continuous.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Continuous.dir/build.make CMakeFiles/Continuous.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Continuous.dir/build.make CMakeFiles/Continuous.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target Continuous"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target Continuous"
 .PHONY : CMakeFiles/Continuous.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Continuous.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/Continuous.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/Continuous.dir/rule
 
 # Convenience name for target.
@@ -276,7 +276,7 @@ Continuous: CMakeFiles/Continuous.dir/rule
 # codegen rule for target.
 CMakeFiles/Continuous.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Continuous.dir/build.make CMakeFiles/Continuous.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target Continuous"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target Continuous"
 .PHONY : CMakeFiles/Continuous.dir/codegen
 
 # clean rule for target.
@@ -291,14 +291,14 @@ CMakeFiles/Continuous.dir/clean:
 CMakeFiles/NightlyMemoryCheck.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyMemoryCheck.dir/build.make CMakeFiles/NightlyMemoryCheck.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyMemoryCheck.dir/build.make CMakeFiles/NightlyMemoryCheck.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyMemoryCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyMemoryCheck"
 .PHONY : CMakeFiles/NightlyMemoryCheck.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyMemoryCheck.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyMemoryCheck.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyMemoryCheck.dir/rule
 
 # Convenience name for target.
@@ -308,7 +308,7 @@ NightlyMemoryCheck: CMakeFiles/NightlyMemoryCheck.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyMemoryCheck.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyMemoryCheck.dir/build.make CMakeFiles/NightlyMemoryCheck.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyMemoryCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyMemoryCheck"
 .PHONY : CMakeFiles/NightlyMemoryCheck.dir/codegen
 
 # clean rule for target.
@@ -323,14 +323,14 @@ CMakeFiles/NightlyMemoryCheck.dir/clean:
 CMakeFiles/NightlyStart.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyStart.dir/build.make CMakeFiles/NightlyStart.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyStart.dir/build.make CMakeFiles/NightlyStart.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyStart"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyStart"
 .PHONY : CMakeFiles/NightlyStart.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyStart.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyStart.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyStart.dir/rule
 
 # Convenience name for target.
@@ -340,7 +340,7 @@ NightlyStart: CMakeFiles/NightlyStart.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyStart.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyStart.dir/build.make CMakeFiles/NightlyStart.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyStart"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyStart"
 .PHONY : CMakeFiles/NightlyStart.dir/codegen
 
 # clean rule for target.
@@ -355,14 +355,14 @@ CMakeFiles/NightlyStart.dir/clean:
 CMakeFiles/NightlyUpdate.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyUpdate.dir/build.make CMakeFiles/NightlyUpdate.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyUpdate.dir/build.make CMakeFiles/NightlyUpdate.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyUpdate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyUpdate"
 .PHONY : CMakeFiles/NightlyUpdate.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyUpdate.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyUpdate.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyUpdate.dir/rule
 
 # Convenience name for target.
@@ -372,7 +372,7 @@ NightlyUpdate: CMakeFiles/NightlyUpdate.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyUpdate.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyUpdate.dir/build.make CMakeFiles/NightlyUpdate.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyUpdate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyUpdate"
 .PHONY : CMakeFiles/NightlyUpdate.dir/codegen
 
 # clean rule for target.
@@ -387,14 +387,14 @@ CMakeFiles/NightlyUpdate.dir/clean:
 CMakeFiles/NightlyConfigure.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyConfigure.dir/build.make CMakeFiles/NightlyConfigure.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyConfigure.dir/build.make CMakeFiles/NightlyConfigure.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyConfigure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyConfigure"
 .PHONY : CMakeFiles/NightlyConfigure.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyConfigure.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyConfigure.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyConfigure.dir/rule
 
 # Convenience name for target.
@@ -404,7 +404,7 @@ NightlyConfigure: CMakeFiles/NightlyConfigure.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyConfigure.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyConfigure.dir/build.make CMakeFiles/NightlyConfigure.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyConfigure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyConfigure"
 .PHONY : CMakeFiles/NightlyConfigure.dir/codegen
 
 # clean rule for target.
@@ -419,14 +419,14 @@ CMakeFiles/NightlyConfigure.dir/clean:
 CMakeFiles/NightlyBuild.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyBuild.dir/build.make CMakeFiles/NightlyBuild.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyBuild.dir/build.make CMakeFiles/NightlyBuild.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyBuild"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyBuild"
 .PHONY : CMakeFiles/NightlyBuild.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyBuild.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyBuild.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyBuild.dir/rule
 
 # Convenience name for target.
@@ -436,7 +436,7 @@ NightlyBuild: CMakeFiles/NightlyBuild.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyBuild.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyBuild.dir/build.make CMakeFiles/NightlyBuild.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyBuild"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyBuild"
 .PHONY : CMakeFiles/NightlyBuild.dir/codegen
 
 # clean rule for target.
@@ -451,14 +451,14 @@ CMakeFiles/NightlyBuild.dir/clean:
 CMakeFiles/NightlyTest.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyTest.dir/build.make CMakeFiles/NightlyTest.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyTest.dir/build.make CMakeFiles/NightlyTest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyTest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyTest"
 .PHONY : CMakeFiles/NightlyTest.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyTest.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyTest.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyTest.dir/rule
 
 # Convenience name for target.
@@ -468,7 +468,7 @@ NightlyTest: CMakeFiles/NightlyTest.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyTest.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyTest.dir/build.make CMakeFiles/NightlyTest.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyTest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyTest"
 .PHONY : CMakeFiles/NightlyTest.dir/codegen
 
 # clean rule for target.
@@ -483,14 +483,14 @@ CMakeFiles/NightlyTest.dir/clean:
 CMakeFiles/NightlyCoverage.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyCoverage.dir/build.make CMakeFiles/NightlyCoverage.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyCoverage.dir/build.make CMakeFiles/NightlyCoverage.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyCoverage"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyCoverage"
 .PHONY : CMakeFiles/NightlyCoverage.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyCoverage.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyCoverage.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyCoverage.dir/rule
 
 # Convenience name for target.
@@ -500,7 +500,7 @@ NightlyCoverage: CMakeFiles/NightlyCoverage.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyCoverage.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyCoverage.dir/build.make CMakeFiles/NightlyCoverage.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyCoverage"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyCoverage"
 .PHONY : CMakeFiles/NightlyCoverage.dir/codegen
 
 # clean rule for target.
@@ -515,14 +515,14 @@ CMakeFiles/NightlyCoverage.dir/clean:
 CMakeFiles/NightlyMemCheck.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyMemCheck.dir/build.make CMakeFiles/NightlyMemCheck.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyMemCheck.dir/build.make CMakeFiles/NightlyMemCheck.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyMemCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlyMemCheck"
 .PHONY : CMakeFiles/NightlyMemCheck.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlyMemCheck.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlyMemCheck.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlyMemCheck.dir/rule
 
 # Convenience name for target.
@@ -532,7 +532,7 @@ NightlyMemCheck: CMakeFiles/NightlyMemCheck.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlyMemCheck.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlyMemCheck.dir/build.make CMakeFiles/NightlyMemCheck.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyMemCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlyMemCheck"
 .PHONY : CMakeFiles/NightlyMemCheck.dir/codegen
 
 # clean rule for target.
@@ -547,14 +547,14 @@ CMakeFiles/NightlyMemCheck.dir/clean:
 CMakeFiles/NightlySubmit.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlySubmit.dir/build.make CMakeFiles/NightlySubmit.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlySubmit.dir/build.make CMakeFiles/NightlySubmit.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlySubmit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target NightlySubmit"
 .PHONY : CMakeFiles/NightlySubmit.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/NightlySubmit.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/NightlySubmit.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/NightlySubmit.dir/rule
 
 # Convenience name for target.
@@ -564,7 +564,7 @@ NightlySubmit: CMakeFiles/NightlySubmit.dir/rule
 # codegen rule for target.
 CMakeFiles/NightlySubmit.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/NightlySubmit.dir/build.make CMakeFiles/NightlySubmit.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlySubmit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target NightlySubmit"
 .PHONY : CMakeFiles/NightlySubmit.dir/codegen
 
 # clean rule for target.
@@ -579,14 +579,14 @@ CMakeFiles/NightlySubmit.dir/clean:
 CMakeFiles/ExperimentalStart.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalStart.dir/build.make CMakeFiles/ExperimentalStart.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalStart.dir/build.make CMakeFiles/ExperimentalStart.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalStart"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalStart"
 .PHONY : CMakeFiles/ExperimentalStart.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalStart.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalStart.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalStart.dir/rule
 
 # Convenience name for target.
@@ -596,7 +596,7 @@ ExperimentalStart: CMakeFiles/ExperimentalStart.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalStart.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalStart.dir/build.make CMakeFiles/ExperimentalStart.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalStart"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalStart"
 .PHONY : CMakeFiles/ExperimentalStart.dir/codegen
 
 # clean rule for target.
@@ -611,14 +611,14 @@ CMakeFiles/ExperimentalStart.dir/clean:
 CMakeFiles/ExperimentalUpdate.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalUpdate.dir/build.make CMakeFiles/ExperimentalUpdate.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalUpdate.dir/build.make CMakeFiles/ExperimentalUpdate.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalUpdate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalUpdate"
 .PHONY : CMakeFiles/ExperimentalUpdate.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalUpdate.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalUpdate.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalUpdate.dir/rule
 
 # Convenience name for target.
@@ -628,7 +628,7 @@ ExperimentalUpdate: CMakeFiles/ExperimentalUpdate.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalUpdate.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalUpdate.dir/build.make CMakeFiles/ExperimentalUpdate.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalUpdate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalUpdate"
 .PHONY : CMakeFiles/ExperimentalUpdate.dir/codegen
 
 # clean rule for target.
@@ -643,14 +643,14 @@ CMakeFiles/ExperimentalUpdate.dir/clean:
 CMakeFiles/ExperimentalConfigure.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalConfigure.dir/build.make CMakeFiles/ExperimentalConfigure.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalConfigure.dir/build.make CMakeFiles/ExperimentalConfigure.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalConfigure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalConfigure"
 .PHONY : CMakeFiles/ExperimentalConfigure.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalConfigure.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalConfigure.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalConfigure.dir/rule
 
 # Convenience name for target.
@@ -660,7 +660,7 @@ ExperimentalConfigure: CMakeFiles/ExperimentalConfigure.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalConfigure.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalConfigure.dir/build.make CMakeFiles/ExperimentalConfigure.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalConfigure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalConfigure"
 .PHONY : CMakeFiles/ExperimentalConfigure.dir/codegen
 
 # clean rule for target.
@@ -675,14 +675,14 @@ CMakeFiles/ExperimentalConfigure.dir/clean:
 CMakeFiles/ExperimentalBuild.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalBuild.dir/build.make CMakeFiles/ExperimentalBuild.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalBuild.dir/build.make CMakeFiles/ExperimentalBuild.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalBuild"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalBuild"
 .PHONY : CMakeFiles/ExperimentalBuild.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalBuild.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalBuild.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalBuild.dir/rule
 
 # Convenience name for target.
@@ -692,7 +692,7 @@ ExperimentalBuild: CMakeFiles/ExperimentalBuild.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalBuild.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalBuild.dir/build.make CMakeFiles/ExperimentalBuild.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalBuild"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalBuild"
 .PHONY : CMakeFiles/ExperimentalBuild.dir/codegen
 
 # clean rule for target.
@@ -707,14 +707,14 @@ CMakeFiles/ExperimentalBuild.dir/clean:
 CMakeFiles/ExperimentalTest.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalTest.dir/build.make CMakeFiles/ExperimentalTest.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalTest.dir/build.make CMakeFiles/ExperimentalTest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalTest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalTest"
 .PHONY : CMakeFiles/ExperimentalTest.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalTest.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalTest.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalTest.dir/rule
 
 # Convenience name for target.
@@ -724,7 +724,7 @@ ExperimentalTest: CMakeFiles/ExperimentalTest.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalTest.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalTest.dir/build.make CMakeFiles/ExperimentalTest.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalTest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalTest"
 .PHONY : CMakeFiles/ExperimentalTest.dir/codegen
 
 # clean rule for target.
@@ -739,14 +739,14 @@ CMakeFiles/ExperimentalTest.dir/clean:
 CMakeFiles/ExperimentalCoverage.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalCoverage.dir/build.make CMakeFiles/ExperimentalCoverage.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalCoverage.dir/build.make CMakeFiles/ExperimentalCoverage.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalCoverage"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalCoverage"
 .PHONY : CMakeFiles/ExperimentalCoverage.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalCoverage.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalCoverage.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalCoverage.dir/rule
 
 # Convenience name for target.
@@ -756,7 +756,7 @@ ExperimentalCoverage: CMakeFiles/ExperimentalCoverage.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalCoverage.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalCoverage.dir/build.make CMakeFiles/ExperimentalCoverage.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalCoverage"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalCoverage"
 .PHONY : CMakeFiles/ExperimentalCoverage.dir/codegen
 
 # clean rule for target.
@@ -771,14 +771,14 @@ CMakeFiles/ExperimentalCoverage.dir/clean:
 CMakeFiles/ExperimentalMemCheck.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalMemCheck.dir/build.make CMakeFiles/ExperimentalMemCheck.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalMemCheck.dir/build.make CMakeFiles/ExperimentalMemCheck.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalMemCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalMemCheck"
 .PHONY : CMakeFiles/ExperimentalMemCheck.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalMemCheck.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalMemCheck.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalMemCheck.dir/rule
 
 # Convenience name for target.
@@ -788,7 +788,7 @@ ExperimentalMemCheck: CMakeFiles/ExperimentalMemCheck.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalMemCheck.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalMemCheck.dir/build.make CMakeFiles/ExperimentalMemCheck.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalMemCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalMemCheck"
 .PHONY : CMakeFiles/ExperimentalMemCheck.dir/codegen
 
 # clean rule for target.
@@ -803,14 +803,14 @@ CMakeFiles/ExperimentalMemCheck.dir/clean:
 CMakeFiles/ExperimentalSubmit.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalSubmit.dir/build.make CMakeFiles/ExperimentalSubmit.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalSubmit.dir/build.make CMakeFiles/ExperimentalSubmit.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalSubmit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ExperimentalSubmit"
 .PHONY : CMakeFiles/ExperimentalSubmit.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ExperimentalSubmit.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ExperimentalSubmit.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ExperimentalSubmit.dir/rule
 
 # Convenience name for target.
@@ -820,7 +820,7 @@ ExperimentalSubmit: CMakeFiles/ExperimentalSubmit.dir/rule
 # codegen rule for target.
 CMakeFiles/ExperimentalSubmit.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalSubmit.dir/build.make CMakeFiles/ExperimentalSubmit.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalSubmit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ExperimentalSubmit"
 .PHONY : CMakeFiles/ExperimentalSubmit.dir/codegen
 
 # clean rule for target.
@@ -835,14 +835,14 @@ CMakeFiles/ExperimentalSubmit.dir/clean:
 CMakeFiles/ContinuousStart.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousStart.dir/build.make CMakeFiles/ContinuousStart.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousStart.dir/build.make CMakeFiles/ContinuousStart.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousStart"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousStart"
 .PHONY : CMakeFiles/ContinuousStart.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousStart.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousStart.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousStart.dir/rule
 
 # Convenience name for target.
@@ -852,7 +852,7 @@ ContinuousStart: CMakeFiles/ContinuousStart.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousStart.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousStart.dir/build.make CMakeFiles/ContinuousStart.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousStart"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousStart"
 .PHONY : CMakeFiles/ContinuousStart.dir/codegen
 
 # clean rule for target.
@@ -867,14 +867,14 @@ CMakeFiles/ContinuousStart.dir/clean:
 CMakeFiles/ContinuousUpdate.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousUpdate.dir/build.make CMakeFiles/ContinuousUpdate.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousUpdate.dir/build.make CMakeFiles/ContinuousUpdate.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousUpdate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousUpdate"
 .PHONY : CMakeFiles/ContinuousUpdate.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousUpdate.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousUpdate.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousUpdate.dir/rule
 
 # Convenience name for target.
@@ -884,7 +884,7 @@ ContinuousUpdate: CMakeFiles/ContinuousUpdate.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousUpdate.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousUpdate.dir/build.make CMakeFiles/ContinuousUpdate.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousUpdate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousUpdate"
 .PHONY : CMakeFiles/ContinuousUpdate.dir/codegen
 
 # clean rule for target.
@@ -899,14 +899,14 @@ CMakeFiles/ContinuousUpdate.dir/clean:
 CMakeFiles/ContinuousConfigure.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousConfigure.dir/build.make CMakeFiles/ContinuousConfigure.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousConfigure.dir/build.make CMakeFiles/ContinuousConfigure.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousConfigure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousConfigure"
 .PHONY : CMakeFiles/ContinuousConfigure.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousConfigure.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousConfigure.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousConfigure.dir/rule
 
 # Convenience name for target.
@@ -916,7 +916,7 @@ ContinuousConfigure: CMakeFiles/ContinuousConfigure.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousConfigure.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousConfigure.dir/build.make CMakeFiles/ContinuousConfigure.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousConfigure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousConfigure"
 .PHONY : CMakeFiles/ContinuousConfigure.dir/codegen
 
 # clean rule for target.
@@ -931,14 +931,14 @@ CMakeFiles/ContinuousConfigure.dir/clean:
 CMakeFiles/ContinuousBuild.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousBuild.dir/build.make CMakeFiles/ContinuousBuild.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousBuild.dir/build.make CMakeFiles/ContinuousBuild.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousBuild"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousBuild"
 .PHONY : CMakeFiles/ContinuousBuild.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousBuild.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousBuild.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousBuild.dir/rule
 
 # Convenience name for target.
@@ -948,7 +948,7 @@ ContinuousBuild: CMakeFiles/ContinuousBuild.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousBuild.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousBuild.dir/build.make CMakeFiles/ContinuousBuild.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousBuild"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousBuild"
 .PHONY : CMakeFiles/ContinuousBuild.dir/codegen
 
 # clean rule for target.
@@ -963,14 +963,14 @@ CMakeFiles/ContinuousBuild.dir/clean:
 CMakeFiles/ContinuousTest.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousTest.dir/build.make CMakeFiles/ContinuousTest.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousTest.dir/build.make CMakeFiles/ContinuousTest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousTest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousTest"
 .PHONY : CMakeFiles/ContinuousTest.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousTest.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousTest.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousTest.dir/rule
 
 # Convenience name for target.
@@ -980,7 +980,7 @@ ContinuousTest: CMakeFiles/ContinuousTest.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousTest.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousTest.dir/build.make CMakeFiles/ContinuousTest.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousTest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousTest"
 .PHONY : CMakeFiles/ContinuousTest.dir/codegen
 
 # clean rule for target.
@@ -995,14 +995,14 @@ CMakeFiles/ContinuousTest.dir/clean:
 CMakeFiles/ContinuousCoverage.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousCoverage.dir/build.make CMakeFiles/ContinuousCoverage.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousCoverage.dir/build.make CMakeFiles/ContinuousCoverage.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousCoverage"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousCoverage"
 .PHONY : CMakeFiles/ContinuousCoverage.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousCoverage.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousCoverage.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousCoverage.dir/rule
 
 # Convenience name for target.
@@ -1012,7 +1012,7 @@ ContinuousCoverage: CMakeFiles/ContinuousCoverage.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousCoverage.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousCoverage.dir/build.make CMakeFiles/ContinuousCoverage.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousCoverage"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousCoverage"
 .PHONY : CMakeFiles/ContinuousCoverage.dir/codegen
 
 # clean rule for target.
@@ -1027,14 +1027,14 @@ CMakeFiles/ContinuousCoverage.dir/clean:
 CMakeFiles/ContinuousMemCheck.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousMemCheck.dir/build.make CMakeFiles/ContinuousMemCheck.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousMemCheck.dir/build.make CMakeFiles/ContinuousMemCheck.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousMemCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousMemCheck"
 .PHONY : CMakeFiles/ContinuousMemCheck.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousMemCheck.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousMemCheck.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousMemCheck.dir/rule
 
 # Convenience name for target.
@@ -1044,7 +1044,7 @@ ContinuousMemCheck: CMakeFiles/ContinuousMemCheck.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousMemCheck.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousMemCheck.dir/build.make CMakeFiles/ContinuousMemCheck.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousMemCheck"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousMemCheck"
 .PHONY : CMakeFiles/ContinuousMemCheck.dir/codegen
 
 # clean rule for target.
@@ -1059,14 +1059,14 @@ CMakeFiles/ContinuousMemCheck.dir/clean:
 CMakeFiles/ContinuousSubmit.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousSubmit.dir/build.make CMakeFiles/ContinuousSubmit.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousSubmit.dir/build.make CMakeFiles/ContinuousSubmit.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousSubmit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Built target ContinuousSubmit"
 .PHONY : CMakeFiles/ContinuousSubmit.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ContinuousSubmit.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ContinuousSubmit.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/ContinuousSubmit.dir/rule
 
 # Convenience name for target.
@@ -1076,7 +1076,7 @@ ContinuousSubmit: CMakeFiles/ContinuousSubmit.dir/rule
 # codegen rule for target.
 CMakeFiles/ContinuousSubmit.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousSubmit.dir/build.make CMakeFiles/ContinuousSubmit.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousSubmit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num= "Finished codegen for target ContinuousSubmit"
 .PHONY : CMakeFiles/ContinuousSubmit.dir/codegen
 
 # clean rule for target.
@@ -1091,14 +1091,14 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 CMakeFiles/test_core_substrate.dir/all: CMakeFiles/gravity_planner.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_core_substrate.dir/build.make CMakeFiles/test_core_substrate.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_core_substrate.dir/build.make CMakeFiles/test_core_substrate.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=15,16 "Built target test_core_substrate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=15,16 "Built target test_core_substrate"
 .PHONY : CMakeFiles/test_core_substrate.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_core_substrate.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_core_substrate.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/test_core_substrate.dir/rule
 
 # Convenience name for target.
@@ -1108,7 +1108,7 @@ test_core_substrate: CMakeFiles/test_core_substrate.dir/rule
 # codegen rule for target.
 CMakeFiles/test_core_substrate.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_core_substrate.dir/build.make CMakeFiles/test_core_substrate.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=15,16 "Finished codegen for target test_core_substrate"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=15,16 "Finished codegen for target test_core_substrate"
 .PHONY : CMakeFiles/test_core_substrate.dir/codegen
 
 # clean rule for target.
@@ -1123,14 +1123,14 @@ CMakeFiles/test_core_substrate.dir/clean:
 CMakeFiles/test_scheduling.dir/all: CMakeFiles/gravity_planner.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_scheduling.dir/build.make CMakeFiles/test_scheduling.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_scheduling.dir/build.make CMakeFiles/test_scheduling.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=23,24 "Built target test_scheduling"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=23,24 "Built target test_scheduling"
 .PHONY : CMakeFiles/test_scheduling.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_scheduling.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_scheduling.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/test_scheduling.dir/rule
 
 # Convenience name for target.
@@ -1140,7 +1140,7 @@ test_scheduling: CMakeFiles/test_scheduling.dir/rule
 # codegen rule for target.
 CMakeFiles/test_scheduling.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_scheduling.dir/build.make CMakeFiles/test_scheduling.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=23,24 "Finished codegen for target test_scheduling"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=23,24 "Finished codegen for target test_scheduling"
 .PHONY : CMakeFiles/test_scheduling.dir/codegen
 
 # clean rule for target.
@@ -1155,14 +1155,14 @@ CMakeFiles/test_scheduling.dir/clean:
 CMakeFiles/test_resource.dir/all: CMakeFiles/gravity_planner.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_resource.dir/build.make CMakeFiles/test_resource.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_resource.dir/build.make CMakeFiles/test_resource.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=19,20 "Built target test_resource"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=19,20 "Built target test_resource"
 .PHONY : CMakeFiles/test_resource.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_resource.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_resource.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/test_resource.dir/rule
 
 # Convenience name for target.
@@ -1172,7 +1172,7 @@ test_resource: CMakeFiles/test_resource.dir/rule
 # codegen rule for target.
 CMakeFiles/test_resource.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_resource.dir/build.make CMakeFiles/test_resource.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=19,20 "Finished codegen for target test_resource"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=19,20 "Finished codegen for target test_resource"
 .PHONY : CMakeFiles/test_resource.dir/codegen
 
 # clean rule for target.
@@ -1187,14 +1187,14 @@ CMakeFiles/test_resource.dir/clean:
 CMakeFiles/test_risk_mpc.dir/all: CMakeFiles/gravity_planner.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_risk_mpc.dir/build.make CMakeFiles/test_risk_mpc.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_risk_mpc.dir/build.make CMakeFiles/test_risk_mpc.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=21,22 "Built target test_risk_mpc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=21,22 "Built target test_risk_mpc"
 .PHONY : CMakeFiles/test_risk_mpc.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_risk_mpc.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_risk_mpc.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/test_risk_mpc.dir/rule
 
 # Convenience name for target.
@@ -1204,7 +1204,7 @@ test_risk_mpc: CMakeFiles/test_risk_mpc.dir/rule
 # codegen rule for target.
 CMakeFiles/test_risk_mpc.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_risk_mpc.dir/build.make CMakeFiles/test_risk_mpc.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=21,22 "Finished codegen for target test_risk_mpc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=21,22 "Finished codegen for target test_risk_mpc"
 .PHONY : CMakeFiles/test_risk_mpc.dir/codegen
 
 # clean rule for target.
@@ -1219,14 +1219,14 @@ CMakeFiles/test_risk_mpc.dir/clean:
 CMakeFiles/test_cvar_milp.dir/all: CMakeFiles/gravity_planner.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cvar_milp.dir/build.make CMakeFiles/test_cvar_milp.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cvar_milp.dir/build.make CMakeFiles/test_cvar_milp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=17,18 "Built target test_cvar_milp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=17,18 "Built target test_cvar_milp"
 .PHONY : CMakeFiles/test_cvar_milp.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_cvar_milp.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_cvar_milp.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles 0
 .PHONY : CMakeFiles/test_cvar_milp.dir/rule
 
 # Convenience name for target.
@@ -1236,7 +1236,7 @@ test_cvar_milp: CMakeFiles/test_cvar_milp.dir/rule
 # codegen rule for target.
 CMakeFiles/test_cvar_milp.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cvar_milp.dir/build.make CMakeFiles/test_cvar_milp.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles --progress-num=17,18 "Finished codegen for target test_cvar_milp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles --progress-num=17,18 "Finished codegen for target test_cvar_milp"
 .PHONY : CMakeFiles/test_cvar_milp.dir/codegen
 
 # clean rule for target.

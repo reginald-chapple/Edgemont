@@ -34,8 +34,7 @@
  *   from ASP.NET Core `[LibraryImport]` threads on disjoint buffers.
  */
 
-#ifndef WHEEL_MATH_ODDS_H
-#define WHEEL_MATH_ODDS_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -48,6 +47,7 @@ extern "C" {
  */
 typedef int32_t wheel_fee_model_t;
 
+// NOLINTNEXTLINE(cppcoreguidelines-use-enum-class,performance-enum-size) -- C99 extern "C" ABI fee model constants paired with int32_t typedef
 enum wheel_fee_model_code {
     /** Zero execution fee (resting makers or fee-waived series). */
     WHEEL_FEE_NONE = 0,
@@ -64,6 +64,7 @@ enum wheel_fee_model_code {
  */
 typedef int32_t wheel_quote_basis_t;
 
+// NOLINTNEXTLINE(cppcoreguidelines-use-enum-class,performance-enum-size) -- C99 extern "C" ABI quote basis constants paired with int32_t typedef
 enum wheel_quote_basis_code {
     /** Midpoint of fee-adjusted bid and ask: `0.5 * (b_eff + a_eff)`. */
     WHEEL_QUOTE_MID = 0,
@@ -78,6 +79,7 @@ enum wheel_quote_basis_code {
  */
 typedef int32_t wheel_overround_method_t;
 
+// NOLINTNEXTLINE(cppcoreguidelines-use-enum-class,performance-enum-size) -- C99 extern "C" ABI overround method constants paired with int32_t typedef
 enum wheel_overround_method_code {
     /** Proportional normalization `p_i = q_i / Q`. */
     WHEEL_OVERROUND_MULTIPLICATIVE = 0,
@@ -94,6 +96,7 @@ enum wheel_overround_method_code {
  */
 typedef int32_t wheel_coherence_topology_t;
 
+// NOLINTNEXTLINE(cppcoreguidelines-use-enum-class,performance-enum-size) -- C99 extern "C" ABI coherence topology constants paired with int32_t typedef
 enum wheel_coherence_topology_code {
     /** Mutually exclusive, collectively exhaustive (MECE) partition: `sum z_i = 1`. */
     WHEEL_TOPOLOGY_MECE_PARTITION = 0,
@@ -163,7 +166,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_effective_bid_ask(
     double ask,
     double fee_rate,
     wheel_fee_model_t fee_model,
-    wheel_effective_quote_t* out_quote);
+    wheel_effective_quote_t* out_quote) WHEEL_NOEXCEPT;
 
 /**
  * @brief Strips spread/fees and removes multi-outcome overround onto the clamped simplex.
@@ -194,7 +197,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_implied_probabilities(
     double* out_implied_p,
     double* out_overround,
     double* scratch,
-    size_t scratch_len);
+    size_t scratch_len) WHEEL_NOEXCEPT;
 
 /**
  * @brief Converts `m >= 1` descending threshold probabilities `S_k = P(X > K_k)`
@@ -214,7 +217,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_cumulative_bracket_probab
     double eps,
     double* out_bucket_p,
     double* scratch,
-    size_t scratch_len);
+    size_t scratch_len) WHEEL_NOEXCEPT;
 
 /**
  * @brief Audits MECE partition or ascending-strike threshold coherence net of fees.
@@ -235,7 +238,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_check_coherence(
     size_t n,
     wheel_fee_model_t fee_model,
     wheel_coherence_topology_t topology,
-    wheel_coherence_report_t* out_report);
+    wheel_coherence_report_t* out_report) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes discounted break-even probability accounting for entry fee and yield drag.
@@ -256,7 +259,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_discounted_break_even_probability
     double risk_free_rate,
     double venue_collateral_apy,
     double horizon_years,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Baker & McHale (2013) analytical parameter-uncertainty shrinkage multiplier
@@ -272,7 +275,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_baker_mchale_shrinkage(
     double posterior_mean,
     double posterior_var,
     double net_ask,
-    double* out_shrinkage);
+    double* out_shrinkage) WHEEL_NOEXCEPT;
 
 /**
  * @brief Exact Smoczynski & Tomkins (2010) KKT water-filling multi-outcome Kelly
@@ -294,7 +297,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_smoczynski_tomkins_exact_kelly(
     double* out_kelly,
     double* out_reserve_rate,
     double* scratch,
-    size_t scratch_len);
+    size_t scratch_len) WHEEL_NOEXCEPT;
 
 /**
  * @brief Optimizes uncertainty-penalized fractional multi-outcome Kelly allocations
@@ -330,10 +333,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
     double* out_penalized_edge,
     wheel_kelly_report_t* out_report,
     double* scratch,
-    size_t scratch_len);
+    size_t scratch_len) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_ODDS_H */

@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <utility>
 #include <vector>
 
 namespace wheel::math::detail {
@@ -36,17 +37,17 @@ inline constexpr double kTailStopTolerance = 1e-14;
     if (lambda == 0.0) {
         return (k == 0U) ? 0.0 : -std::numeric_limits<double>::infinity();
     }
-    const double kd = static_cast<double>(k);
-    return -lambda + kd * std::log(lambda) - std::lgamma(kd + 1.0);
+    const auto kd = static_cast<double>(k);
+    return -lambda + kd * std::log(lambda) - ln_gamma_positive(kd + 1.0);
 }
 
 /**
  * @brief Log-PMF of Negative Binomial(mean = mu, dispersion = r) at integer count k >= 0.
  */
 [[nodiscard]] double log_negbin_pmf(double mu, double r, std::uint32_t k) noexcept {
-    const double kd = static_cast<double>(k);
+    const auto kd = static_cast<double>(k);
     const double r_plus_mu = r + mu;
-    return std::lgamma(kd + r) - std::lgamma(kd + 1.0) - std::lgamma(r) +
+    return ln_gamma_positive(kd + r) - ln_gamma_positive(kd + 1.0) - ln_gamma_positive(r) +
            r * std::log(r / r_plus_mu) + kd * std::log(mu / r_plus_mu);
 }
 
@@ -109,13 +110,12 @@ inline constexpr double kTailStopTolerance = 1e-14;
     const double y_center = std::max(static_cast<double>(y_min), lambda2);
     const double spread = 12.0 * std::sqrt(lambda1 + lambda2) + 25.0;
     const std::int64_t lo = std::max<std::int64_t>(y_min, static_cast<std::int64_t>(std::floor(y_center - spread)));
-    const std::int64_t hi = static_cast<std::int64_t>(std::ceil(y_center + spread));
+    const auto hi = static_cast<std::int64_t>(std::ceil(y_center + spread));
 
     double sum = 0.0;
     for (std::int64_t y = lo; y <= hi; ++y) {
         const std::int64_t x = y + static_cast<std::int64_t>(k);
-        if (x < 0 || x > static_cast<std::int64_t>(std::numeric_limits<std::uint32_t>::max()) ||
-            y > static_cast<std::int64_t>(std::numeric_limits<std::uint32_t>::max())) {
+        if (!std::in_range<std::uint32_t>(x) || !std::in_range<std::uint32_t>(y)) {
             continue;
         }
         const double lp = log_poisson_pmf(lambda1, static_cast<std::uint32_t>(x)) +
@@ -171,7 +171,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dixon_coles_pmf(
     double rho,
     uint32_t home_goals,
     uint32_t away_goals,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -198,7 +198,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dixon_coles_match_probs(
     double lambda_home,
     double mu_away,
     double rho,
-    wheel_three_way_result_t* out_result) {
+    wheel_three_way_result_t* out_result) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -237,7 +237,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bivariate_poisson_pmf(
     double lambda3,
     uint32_t home_goals,
     uint32_t away_goals,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -266,13 +266,13 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bivariate_poisson_pmf(
         double max_log = -std::numeric_limits<double>::infinity();
 
         for (std::uint32_t k = 0U; k <= k_max; ++k) {
-            const double x_minus_k = static_cast<double>(home_goals - k);
-            const double y_minus_k = static_cast<double>(away_goals - k);
-            const double kd = static_cast<double>(k);
+            const auto x_minus_k = static_cast<double>(home_goals - k);
+            const auto y_minus_k = static_cast<double>(away_goals - k);
+            const auto kd = static_cast<double>(k);
             const double lt = log_base +
-                              x_minus_k * log_l1 - std::lgamma(x_minus_k + 1.0) +
-                              y_minus_k * log_l2 - std::lgamma(y_minus_k + 1.0) +
-                              kd * log_l3 - std::lgamma(kd + 1.0);
+                              x_minus_k * log_l1 - ln_gamma_positive(x_minus_k + 1.0) +
+                              y_minus_k * log_l2 - ln_gamma_positive(y_minus_k + 1.0) +
+                              kd * log_l3 - ln_gamma_positive(kd + 1.0);
             log_terms.push_back(lt);
             if (lt > max_log) {
                 max_log = lt;
@@ -297,7 +297,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dibp_pmf(
     double diag_theta,
     uint32_t home_goals,
     uint32_t away_goals,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -329,7 +329,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_pmf(
     double lambda1,
     double lambda2,
     int32_t margin_k,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -353,7 +353,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_pmf(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_match_probs(
     double lambda1,
     double lambda2,
-    wheel_three_way_result_t* out_result) {
+    wheel_three_way_result_t* out_result) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -372,11 +372,11 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_match_probs(
 
         const double mean_diff = lambda1 - lambda2;
         const double sd_diff = std::sqrt(lambda1 + lambda2);
-        const std::int32_t min_k_win = static_cast<std::int32_t>(std::max(10.0, std::ceil(mean_diff + 8.0 * sd_diff)));
-        const std::int32_t min_k_loss = static_cast<std::int32_t>(std::max(10.0, std::ceil(-mean_diff + 8.0 * sd_diff)));
+        const auto min_k_win = static_cast<std::int32_t>(std::max(10.0, std::ceil(mean_diff + 8.0 * sd_diff)));
+        const auto min_k_loss = static_cast<std::int32_t>(std::max(10.0, std::ceil(-mean_diff + 8.0 * sd_diff)));
 
         double p_win = 0.0;
-        for (std::int32_t k = 1; k <= static_cast<std::int32_t>(kMaxDiscreteSupport); ++k) {
+        for (std::int32_t k = 1; std::cmp_less_equal(k, kMaxDiscreteSupport); ++k) {
             double pk = 0.0;
             st = eval_skellam_pmf(lambda1, lambda2, k, pk);
             if (st != WHEEL_OK) {
@@ -389,7 +389,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_match_probs(
         }
 
         double p_loss = 0.0;
-        for (std::int32_t k = 1; k <= static_cast<std::int32_t>(kMaxDiscreteSupport); ++k) {
+        for (std::int32_t k = 1; std::cmp_less_equal(k, kMaxDiscreteSupport); ++k) {
             double pk = 0.0;
             st = eval_skellam_pmf(lambda1, lambda2, -k, pk);
             if (st != WHEEL_OK) {
@@ -418,7 +418,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_pmf(
     double mean,
     double dispersion_r,
     uint32_t count_x,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -440,7 +440,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_margin_pmf(
     double mean_away,
     double r_away,
     int32_t margin_k,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -464,7 +464,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_margin_pmf(
         }
 
         double prob = 0.0;
-        const std::int64_t k64 = static_cast<std::int64_t>(margin_k);
+        const auto k64 = static_cast<std::int64_t>(margin_k);
         const std::int64_t y_start = std::max<std::int64_t>(0, -k64);
         const std::int64_t y_end = std::min<std::int64_t>(
             static_cast<std::int64_t>(py.size()) - 1,
@@ -484,7 +484,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_match_probs(
     double r_home,
     double mean_away,
     double r_away,
-    wheel_three_way_result_t* out_result) {
+    wheel_three_way_result_t* out_result) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 

@@ -55,21 +55,28 @@ PlanResult<LbfgsbResult> minimize_lbfgsb(
     const LbfgsbConfig& cfg,
     ScratchArena scratch) noexcept {
     const std::size_t n = x_inout.size();
-    const std::size_t m = std::max<std::size_t>(1U, cfg.history_size);
-    if (n == 0U || lower.size() != n || upper.size() != n) {
+    const std::size_t m = std::max<std::size_t>(1uz, cfg.history_size);
+    if (n == 0uz || lower.size() != n || upper.size() != n) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "minimize_lbfgsb requires non-empty equal-length x, lower, upper",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="minimize_lbfgsb requires non-empty equal-length x, lower, upper",
+            .diagnostic_value=static_cast<Real>(n),
+        });
+    }
+    if (m > (std::numeric_limits<std::size_t>::max() / n)) {
+        return std::unexpected(PlanError{
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="minimize_lbfgsb history buffer size overflow",
+            .diagnostic_value=static_cast<Real>(m),
         });
     }
     for (std::size_t i = 0; i < n; ++i) {
         if (!std::isfinite(lower[i]) || !std::isfinite(upper[i]) || !std::isfinite(x_inout[i]) ||
             lower[i] > upper[i]) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "minimize_lbfgsb bounds/initial x must be finite with lower <= upper",
-                static_cast<Real>(i),
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="minimize_lbfgsb bounds/initial x must be finite with lower <= upper",
+                .diagnostic_value=static_cast<Real>(i),
             });
         }
         // Enforce strict box invariance from iterate 0.
@@ -88,9 +95,9 @@ PlanResult<LbfgsbResult> minimize_lbfgsb(
     if (!g_res || !g_new_res || !x_trial_res || !dir_res || !q_res || !s_hist_res ||
         !y_hist_res || !rho_res || !alpha_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "minimize_lbfgsb exhausted scratch arena",
-            static_cast<Real>(m * n),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="minimize_lbfgsb exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(m * n),
         });
     }
 
@@ -111,17 +118,17 @@ PlanResult<LbfgsbResult> minimize_lbfgsb(
     Real f_cur = *f_res;
     if (!std::isfinite(f_cur)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Objective returned non-finite value at initial point",
-            f_cur,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Objective returned non-finite value at initial point",
+            .diagnostic_value=f_cur,
         });
     }
     for (Real gi : g) {
         if (!std::isfinite(gi)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Gradient returned non-finite value at initial point",
-                gi,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Gradient returned non-finite value at initial point",
+                .diagnostic_value=gi,
             });
         }
     }
@@ -147,39 +154,39 @@ PlanResult<LbfgsbResult> minimize_lbfgsb(
             q[i] = (at_lo || at_hi) ? 0.0 : g[i];
         }
 
-        for (std::size_t k = 0; k < hist_count; ++k) {
-            const std::size_t idx = (hist_head + m - 1U - k) % m;
-            const auto sk = std::span<const Real>(&s_hist[idx * n], n);
-            const auto yk = std::span<const Real>(&y_hist[idx * n], n);
+        for (std::size_t k = 0uz; k < hist_count; ++k) {
+            const std::size_t idx = (hist_head + m - 1uz - k) % m;
+            const auto sk = std::span<const Real>{s_hist}.subspan(idx * n, n);
+            const auto yk = std::span<const Real>{y_hist}.subspan(idx * n, n);
             const Real a = rho[idx] * dot_vec(sk, q);
             alpha_vec[idx] = a;
-            for (std::size_t i = 0; i < n; ++i) {
+            for (std::size_t i = 0uz; i < n; ++i) {
                 q[i] -= a * yk[i];
             }
         }
 
         // Initial Hessian scaling gamma = (s·y) / (y·y).
         Real gamma = 1.0;
-        if (hist_count > 0U) {
-            const std::size_t last = (hist_head + m - 1U) % m;
-            const auto sk = std::span<const Real>(&s_hist[last * n], n);
-            const auto yk = std::span<const Real>(&y_hist[last * n], n);
+        if (hist_count > 0uz) {
+            const std::size_t last = (hist_head + m - 1uz) % m;
+            const auto sk = std::span<const Real>{s_hist}.subspan(last * n, n);
+            const auto yk = std::span<const Real>{y_hist}.subspan(last * n, n);
             const Real yy = dot_vec(yk, yk);
             if (yy > 1e-30) {
                 gamma = dot_vec(sk, yk) / yy;
             }
         }
-        for (std::size_t i = 0; i < n; ++i) {
+        for (std::size_t i = 0uz; i < n; ++i) {
             dir[i] = gamma * q[i];
         }
 
-        for (std::size_t k = hist_count; k > 0; --k) {
+        for (std::size_t k = hist_count; k > 0uz; --k) {
             const std::size_t idx = (hist_head + m - k) % m;
-            const auto sk = std::span<const Real>(&s_hist[idx * n], n);
-            const auto yk = std::span<const Real>(&y_hist[idx * n], n);
+            const auto sk = std::span<const Real>{s_hist}.subspan(idx * n, n);
+            const auto yk = std::span<const Real>{y_hist}.subspan(idx * n, n);
             const Real beta = rho[idx] * dot_vec(yk, dir);
             const Real coeff = alpha_vec[idx] - beta;
-            for (std::size_t i = 0; i < n; ++i) {
+            for (std::size_t i = 0uz; i < n; ++i) {
                 dir[i] += coeff * sk[i];
             }
         }
@@ -226,17 +233,17 @@ PlanResult<LbfgsbResult> minimize_lbfgsb(
             f_new = *trial_res;
             if (!std::isfinite(f_new)) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::NonFiniteInput,
-                    "Objective returned non-finite value during line search",
-                    f_new,
+                    .code=PlanErrorCode::NonFiniteInput,
+                    .context="Objective returned non-finite value during line search",
+                    .diagnostic_value=f_new,
                 });
             }
             for (Real gi : g_new) {
                 if (!std::isfinite(gi)) {
                     return std::unexpected(PlanError{
-                        PlanErrorCode::NonFiniteInput,
-                        "Gradient returned non-finite value during line search",
-                        gi,
+                        .code=PlanErrorCode::NonFiniteInput,
+                        .context="Gradient returned non-finite value during line search",
+                        .diagnostic_value=gi,
                     });
                 }
             }
@@ -248,9 +255,9 @@ PlanResult<LbfgsbResult> minimize_lbfgsb(
         }
         if (!accepted) {
             return std::unexpected(PlanError{
-                PlanErrorCode::LineSearchFailed,
-                "Projected Armijo line search failed to decrease objective",
-                step,
+                .code=PlanErrorCode::LineSearchFailed,
+                .context="Projected Armijo line search failed to decrease objective",
+                .diagnostic_value=step,
             });
         }
 
@@ -304,9 +311,9 @@ PlanResult<DualBudgetCertificate> solve_shared_budget_dual(
     const std::size_t n = cost.size();
     if (n == 0U || out_x.size() < n || !std::isfinite(budget) || budget < 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "solve_shared_budget_dual invalid dimensions or budget",
-            budget,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="solve_shared_budget_dual invalid dimensions or budget",
+            .diagnostic_value=budget,
         });
     }
 
@@ -330,12 +337,12 @@ PlanResult<DualBudgetCertificate> solve_shared_budget_dual(
     }
     if (*phi0_res <= 0.0) {
         return DualBudgetCertificate{
-            0.0,
-            budget + *phi0_res,
-            *phi0_res,
-            0.0,
-            evals,
-            false,
+            .lambda_star=0.0,
+            .total_spend=budget + *phi0_res,
+            .budget_residual=*phi0_res,
+            .kkt_slackness_residual=0.0,
+            .evals=evals,
+            .budget_bound=false,
         };
     }
 
@@ -361,9 +368,9 @@ PlanResult<DualBudgetCertificate> solve_shared_budget_dual(
     }
     if (!bracketed) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DualBracketFailure,
-            "Could not bracket non-positive budget residual phi(lambda) <= 0",
-            b,
+            .code=PlanErrorCode::DualBracketFailure,
+            .context="Could not bracket non-positive budget residual phi(lambda) <= 0",
+            .diagnostic_value=b,
         });
     }
 
@@ -440,12 +447,12 @@ PlanResult<DualBudgetCertificate> solve_shared_budget_dual(
     }
     const Real res_val = *final_res;
     return DualBudgetCertificate{
-        b,
-        budget + res_val,
-        res_val,
-        std::abs(b * res_val),
-        evals,
-        b > 0.0,
+        .lambda_star=b,
+        .total_spend=budget + res_val,
+        .budget_residual=res_val,
+        .kkt_slackness_residual=std::abs(b * res_val),
+        .evals=evals,
+        .budget_bound=b > 0.0,
     };
 }
 
@@ -463,9 +470,9 @@ PlanResult<MrpGapResult> eval_mrp_paired_gap(
     ScratchArena scratch) noexcept {
     if (x_hat.empty() || num_replications == 0U || samples_per_rep == 0U) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "eval_mrp_paired_gap requires positive dimensions and replications",
-            static_cast<Real>(num_replications),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="eval_mrp_paired_gap requires positive dimensions and replications",
+            .diagnostic_value=static_cast<Real>(num_replications),
         });
     }
 
@@ -473,9 +480,9 @@ PlanResult<MrpGapResult> eval_mrp_paired_gap(
     auto x_opt_res = scratch.allocate<Real>(x_hat.size());
     if (!scen_res || !x_opt_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "eval_mrp_paired_gap exhausted scratch arena",
-            static_cast<Real>(samples_per_rep),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="eval_mrp_paired_gap exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(samples_per_rep),
         });
     }
     auto scenarios = *scen_res;
@@ -511,10 +518,10 @@ PlanResult<MrpGapResult> eval_mrp_paired_gap(
     }
 
     return MrpGapResult{
-        mean_gap,
-        num_replications > 1U ? (m2 / static_cast<Real>(num_replications - 1U)) : 0.0,
-        min_gap,
-        num_replications,
+        .mean_gap=mean_gap,
+        .var_gap=num_replications > 1U ? (m2 / static_cast<Real>(num_replications - 1U)) : 0.0,
+        .min_gap=min_gap,
+        .num_replications=num_replications,
     };
 }
 
@@ -533,9 +540,9 @@ PlanResult<void> compute_sobol_jansen_indices(
     if (dim == 0U || dim > 16U || log2_samples == 0U || log2_samples > 20U ||
         out_total_effect.size() < dim) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "compute_sobol_jansen_indices requires 1 <= dim <= 16 and 1 <= log2_samples <= 20",
-            static_cast<Real>(dim),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="compute_sobol_jansen_indices requires 1 <= dim <= 16 and 1 <= log2_samples <= 20",
+            .diagnostic_value=static_cast<Real>(dim),
         });
     }
 
@@ -547,9 +554,9 @@ PlanResult<void> compute_sobol_jansen_indices(
     auto sum_first_res = scratch.allocate<Real>(dim);
     if (!a_res || !b_res || !ab_res || !sum_sq_diff_res || !sum_first_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "compute_sobol_jansen_indices exhausted scratch arena",
-            static_cast<Real>(dim),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="compute_sobol_jansen_indices exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(dim),
         });
     }
 
@@ -594,9 +601,9 @@ PlanResult<void> compute_sobol_jansen_indices(
 
     const Real var_y = m2_a / static_cast<Real>(n);
     if (var_y <= 1e-30) {
-        std::ranges::fill_n(out_total_effect.begin(), dim, 0.0);
+        std::ranges::fill(out_total_effect.first(dim), 0.0);
         if (out_first_order.size() >= dim) {
-            std::ranges::fill_n(out_first_order.begin(), dim, 0.0);
+            std::ranges::fill(out_first_order.first(dim), 0.0);
         }
         return {};
     }

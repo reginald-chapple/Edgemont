@@ -1,50 +1,67 @@
 /**
  * @file test_abi.cpp
- * @brief Native C++23 smoke and safety tests for the Slice 0 C ABI harness.
+ * @brief Native C++23 smoke, constexpr oracle, and safety tests for the Slice 0 C ABI harness.
  *
  * Verifies:
  * 1. Valid `wheel_math_get_abi_version` output and Boost.Math presence.
  * 2. Null-pointer guard (`WHEEL_ERR_NULL_POINTER`).
  * 3. Diagnostic strings for every defined status code and out-of-range sentinel.
  * 4. Floating-point domain predicate edge cases (`NaN`, `+/-Inf`, boundaries).
+ * 5. Compile-time `constexpr` UB/accuracy oracle for Neumaier compensated summation
+ *    and C-ABI buffer quarantine helpers.
  */
 
+#include "test_harness.hpp"
 #include "wheel_math/abi.h"
 #include "wheel_math/validation.hpp"
 
-#include <cmath>
-#include <cstdio>
-#include <cstring>
+#include <array>
 #include <limits>
+#include <print>
 #include <stdexcept>
 
 namespace {
 
-int g_failures = 0;
+using wheel::test::expect;
 
-void expect(bool condition, const char* expr, int line) {
-    if (!condition) {
-        std::fprintf(stderr, "FAIL [line %d]: %s\n", line, expr);
-        ++g_failures;
+consteval bool verify_constexpr_neumaier_and_quarantine() {
+    constexpr std::array<double, 4> summands{1.0, 1e-16, -1.0, 1e-16};
+    constexpr double total = wheel::math::detail::neumaier_sum(summands);
+    if (total < 1.9e-16 || total > 2.1e-16) {
+        return false;
     }
+
+    const auto empty_buf = wheel::math::detail::unsafe_adopt_c_buffer<const double>(nullptr, 4uz);
+    if (!empty_buf.empty()) {
+        return false;
+    }
+
+    const auto zero_len_buf = wheel::math::detail::unsafe_adopt_c_buffer<const double>(summands.data(), 0uz);
+    if (!zero_len_buf.empty()) {
+        return false;
+    }
+
+    const auto empty_sv = wheel::math::detail::unsafe_cstr_view(nullptr);
+    return empty_sv.empty();
 }
 
-#define WHEEL_EXPECT(expr) expect((expr), #expr, __LINE__)
+static_assert(verify_constexpr_neumaier_and_quarantine(),
+              "constexpr Neumaier summation and C-ABI quarantine invariants must hold");
 
 void test_abi_version_and_null_guard() {
-    WHEEL_EXPECT(wheel_math_get_abi_version(nullptr) == WHEEL_ERR_NULL_POINTER);
+    expect(wheel_math_get_abi_version(nullptr) == WHEEL_ERR_NULL_POINTER);
 
     wheel_abi_version_t version{};
     const wheel_status_t status = wheel_math_get_abi_version(&version);
-    WHEEL_EXPECT(status == WHEEL_OK);
-    WHEEL_EXPECT(version.major == 0U);
-    WHEEL_EXPECT(version.minor == 1U);
-    WHEEL_EXPECT(version.patch == 0U);
-    WHEEL_EXPECT(version.boost_version >= 107500U);
+    expect(status == WHEEL_OK);
+    expect(version.major == 0U);
+    expect(version.minor == 1U);
+    expect(version.patch == 0U);
+    expect(version.boost_version >= 107500U);
 }
 
 void test_status_messages() {
-    const wheel_status_t codes[] = {
+    constexpr std::array<wheel_status_t, 9> codes{
         WHEEL_OK,
         WHEEL_ERR_NULL_POINTER,
         WHEEL_ERR_INVALID_ARGUMENT,
@@ -57,63 +74,67 @@ void test_status_messages() {
     };
 
     for (const wheel_status_t code : codes) {
-        const char* msg = wheel_math_status_message(code);
-        WHEEL_EXPECT(msg != nullptr);
-        WHEEL_EXPECT(std::strlen(msg) > 0U);
+        const char* const msg = wheel_math_status_message(code);
+        expect(msg != nullptr);
+        expect(!wheel::math::detail::unsafe_cstr_view(msg).empty());
     }
 
-    const char* unknown = wheel_math_status_message(static_cast<wheel_status_t>(9999));
-    WHEEL_EXPECT(unknown != nullptr);
-    WHEEL_EXPECT(std::strcmp(unknown, "Unknown Wheel Math status code") == 0);
+    // 15 lies within the ISO C++23 [0, 15] bit-range of {0..8} unscoped enum while exercising default:.
+    const char* const unknown = wheel_math_status_message(static_cast<wheel_status_t>(15));
+    expect(unknown != nullptr);
+    expect(wheel::math::detail::unsafe_cstr_view(unknown) == "Unknown Wheel Math status code");
 }
 
 void test_validation_predicates_and_ffi_guard() {
-    using namespace wheel::math::detail;
+    using wheel::math::detail::ffi_guard;
+    using wheel::math::detail::is_finite;
+    using wheel::math::detail::is_non_negative_finite;
+    using wheel::math::detail::is_positive_finite;
+    using wheel::math::detail::is_probability_closed;
+    using wheel::math::detail::is_probability_open;
 
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
 
-    WHEEL_EXPECT(is_finite(0.0));
-    WHEEL_EXPECT(!is_finite(nan));
-    WHEEL_EXPECT(!is_finite(inf));
-    WHEEL_EXPECT(!is_finite(-inf));
+    expect(is_finite(0.0));
+    expect(!is_finite(nan));
+    expect(!is_finite(inf));
+    expect(!is_finite(-inf));
 
-    WHEEL_EXPECT(is_probability_open(0.5));
-    WHEEL_EXPECT(!is_probability_open(0.0));
-    WHEEL_EXPECT(!is_probability_open(1.0));
-    WHEEL_EXPECT(!is_probability_open(nan));
+    expect(is_probability_open(0.5));
+    expect(!is_probability_open(0.0));
+    expect(!is_probability_open(1.0));
+    expect(!is_probability_open(nan));
 
-    WHEEL_EXPECT(is_probability_closed(0.0));
-    WHEEL_EXPECT(is_probability_closed(1.0));
-    WHEEL_EXPECT(!is_probability_closed(-0.0001));
-    WHEEL_EXPECT(!is_probability_closed(1.0001));
+    expect(is_probability_closed(0.0));
+    expect(is_probability_closed(1.0));
+    expect(!is_probability_closed(-0.0001));
+    expect(!is_probability_closed(1.0001));
 
-    WHEEL_EXPECT(is_positive_finite(1e-12));
-    WHEEL_EXPECT(!is_positive_finite(0.0));
-    WHEEL_EXPECT(!is_positive_finite(-1.0));
+    expect(is_positive_finite(1e-12));
+    expect(!is_positive_finite(0.0));
+    expect(!is_positive_finite(-1.0));
 
-    WHEEL_EXPECT(is_non_negative_finite(0.0));
-    WHEEL_EXPECT(!is_non_negative_finite(-1e-12));
+    expect(is_non_negative_finite(0.0));
+    expect(!is_non_negative_finite(-1e-12));
 
     // Verify exception firewall translates thrown C++ exceptions into WHEEL_ERR_INTERNAL.
     const wheel_status_t guarded = ffi_guard([]() -> wheel_status_t {
         throw std::runtime_error("simulated internal error");
     });
-    WHEEL_EXPECT(guarded == WHEEL_ERR_INTERNAL);
+    expect(guarded == WHEEL_ERR_INTERNAL);
 }
 
 } // namespace
 
 int main() {
-    test_abi_version_and_null_guard();
-    test_status_messages();
-    test_validation_predicates_and_ffi_guard();
-
-    if (g_failures > 0) {
-        std::fprintf(stderr, "wheel_math_tests: %d failure(s)\n", g_failures);
+    try {
+        test_abi_version_and_null_guard();
+        test_status_messages();
+        test_validation_predicates_and_ffi_guard();
+        std::println("wheel_math_tests: all Slice 0 ABI tests passed.");
+        return 0;
+    } catch (...) {
         return 1;
     }
-
-    std::printf("wheel_math_tests: all Slice 0 ABI tests passed.\n");
-    return 0;
 }

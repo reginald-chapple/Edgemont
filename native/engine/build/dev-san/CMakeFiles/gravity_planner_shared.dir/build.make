@@ -53,10 +53,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine
+CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san
+CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san
 
 # Include any dependencies generated for this target.
 include CMakeFiles/gravity_planner_shared.dir/depend.make
@@ -73,88 +73,88 @@ CMakeFiles/gravity_planner_shared.dir/codegen:
 .PHONY : CMakeFiles/gravity_planner_shared.dir/codegen
 
 CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o: CMakeFiles/gravity_planner_shared.dir/flags.make
-CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o: /Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp
+CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o: /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp
 CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o: CMakeFiles/gravity_planner_shared.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp
 
 CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp > CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp > CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.i
 
 CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp -o CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp -o CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.s
 
 CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o: CMakeFiles/gravity_planner_shared.dir/flags.make
-CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o: /Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp
+CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o: /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp
 CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o: CMakeFiles/gravity_planner_shared.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp
 
 CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp > CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp > CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.i
 
 CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp -o CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp -o CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.s
 
 CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o: CMakeFiles/gravity_planner_shared.dir/flags.make
-CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o: /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp
+CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o: /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp
 CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o: CMakeFiles/gravity_planner_shared.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp
 
 CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp > CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp > CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.i
 
 CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp -o CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp -o CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.s
 
 CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o: CMakeFiles/gravity_planner_shared.dir/flags.make
-CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o: /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp
+CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o: /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp
 CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o: CMakeFiles/gravity_planner_shared.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp
 
 CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp > CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp > CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.i
 
 CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp -o CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp -o CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.s
 
 CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o: CMakeFiles/gravity_planner_shared.dir/flags.make
-CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o: /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp
+CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o: /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp
 CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o: CMakeFiles/gravity_planner_shared.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp
 
 CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp > CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp > CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.i
 
 CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp -o CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp -o CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.s
 
 CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o: CMakeFiles/gravity_planner_shared.dir/flags.make
-CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o: /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp
+CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o: /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp
 CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o: CMakeFiles/gravity_planner_shared.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o -MF CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o.d -o CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp
 
 CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp > CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp > CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.i
 
 CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp -o CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp -o CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.s
 
 # Object files for target gravity_planner_shared
 gravity_planner_shared_OBJECTS = \
@@ -176,7 +176,7 @@ libgravity_planner.dylib: CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mp
 libgravity_planner.dylib: CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o
 libgravity_planner.dylib: CMakeFiles/gravity_planner_shared.dir/build.make
 libgravity_planner.dylib: CMakeFiles/gravity_planner_shared.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX shared library libgravity_planner.dylib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX shared library libgravity_planner.dylib"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/gravity_planner_shared.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -188,6 +188,6 @@ CMakeFiles/gravity_planner_shared.dir/clean:
 .PHONY : CMakeFiles/gravity_planner_shared.dir/clean
 
 CMakeFiles/gravity_planner_shared.dir/depend:
-	cd /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/reginaldchapple/Developer/Edgemont/native/engine /Users/reginaldchapple/Developer/Edgemont/native/engine /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san/CMakeFiles/gravity_planner_shared.dir/DependInfo.cmake "--color=$(COLOR)" gravity_planner_shared
+	cd /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/reginaldchapple/Developer/cpp-skills/src/engine /Users/reginaldchapple/Developer/cpp-skills/src/engine /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san/CMakeFiles/gravity_planner_shared.dir/DependInfo.cmake "--color=$(COLOR)" gravity_planner_shared
 .PHONY : CMakeFiles/gravity_planner_shared.dir/depend
 

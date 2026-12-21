@@ -1,104 +1,104 @@
 [
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/core/planner_ffi.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/core/planner_ffi.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp",
   "output": "CMakeFiles/gravity_planner.dir/src/core/planner_ffi.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/scheduling/scheduling.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/scheduling/scheduling.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp",
   "output": "CMakeFiles/gravity_planner.dir/src/scheduling/scheduling.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/resource/resource.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/resource/resource.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp",
   "output": "CMakeFiles/gravity_planner.dir/src/resource/resource.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/resource/optimization.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/resource/optimization.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp",
   "output": "CMakeFiles/gravity_planner.dir/src/resource/optimization.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/risk/risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/risk/risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp",
   "output": "CMakeFiles/gravity_planner.dir/src/risk/risk_mpc.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/risk/cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner.dir/src/risk/cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp",
   "output": "CMakeFiles/gravity_planner.dir/src/risk/cvar_milp.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/core/planner_ffi.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/core/planner_ffi.cpp",
   "output": "CMakeFiles/gravity_planner_shared.dir/src/core/planner_ffi.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/scheduling/scheduling.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/scheduling/scheduling.cpp",
   "output": "CMakeFiles/gravity_planner_shared.dir/src/scheduling/scheduling.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/resource.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/resource.cpp",
   "output": "CMakeFiles/gravity_planner_shared.dir/src/resource/resource.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/resource/optimization.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/resource/optimization.cpp",
   "output": "CMakeFiles/gravity_planner_shared.dir/src/resource/optimization.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/risk_mpc.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/risk_mpc.cpp",
   "output": "CMakeFiles/gravity_planner_shared.dir/src/risk/risk_mpc.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/src/risk/cvar_milp.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/src/risk/cvar_milp.cpp",
   "output": "CMakeFiles/gravity_planner_shared.dir/src/risk/cvar_milp.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/Edgemont/native/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_core_substrate.dir/tests/test_core_substrate.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_core_substrate.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_core_substrate.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/cpp-skills/src/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_core_substrate.dir/tests/test_core_substrate.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_core_substrate.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_core_substrate.cpp",
   "output": "CMakeFiles/test_core_substrate.dir/tests/test_core_substrate.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/Edgemont/native/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_scheduling.dir/tests/test_scheduling.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_scheduling.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_scheduling.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/cpp-skills/src/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_scheduling.dir/tests/test_scheduling.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_scheduling.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_scheduling.cpp",
   "output": "CMakeFiles/test_scheduling.dir/tests/test_scheduling.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/Edgemont/native/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_resource.dir/tests/test_resource.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_resource.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_resource.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/cpp-skills/src/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_resource.dir/tests/test_resource.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_resource.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_resource.cpp",
   "output": "CMakeFiles/test_resource.dir/tests/test_resource.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/Edgemont/native/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_risk_mpc.dir/tests/test_risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_risk_mpc.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_risk_mpc.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++ -DGRAVITY_PROOFS_FIXTURES_DIR=\\\"/Users/reginaldchapple/Developer/cpp-skills/src/engine/../proofs/fixtures\\\" -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_risk_mpc.dir/tests/test_risk_mpc.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_risk_mpc.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_risk_mpc.cpp",
   "output": "CMakeFiles/test_risk_mpc.dir/tests/test_risk_mpc.cpp.o"
 },
 {
-  "directory": "/Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-san",
-  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_cvar_milp.dir/tests/test_cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_cvar_milp.cpp",
-  "file": "/Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_cvar_milp.cpp",
+  "directory": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-san",
+  "command": "/usr/bin/c++  -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/test_cvar_milp.dir/tests/test_cvar_milp.cpp.o -c /Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_cvar_milp.cpp",
+  "file": "/Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_cvar_milp.cpp",
   "output": "CMakeFiles/test_cvar_milp.dir/tests/test_cvar_milp.cpp.o"
 }
 ]

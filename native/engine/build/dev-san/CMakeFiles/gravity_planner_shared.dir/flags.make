@@ -4,9 +4,9 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DGRAVITY_PLANNER_EXPORTS -DGRAVITY_PLANNER_SHARED -Dgravity_planner_shared_EXPORTS
 
-CXX_INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include
+CXX_INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include
 
-CXX_FLAGSarm64 = -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined
+CXX_FLAGSarm64 = -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined
 
-CXX_FLAGS = -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined
+CXX_FLAGS = -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined
 

@@ -16,7 +16,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <concepts>
 #include <cstddef>
+#include <limits>
 #include <span>
 #include <vector>
 
@@ -44,11 +46,11 @@ namespace {
  *
  * Precondition: `bounds` is strictly increasing and `out_probs.size() == bounds.size() + 1`.
  */
-template <typename CdfFn>
+template <std::invocable<double> CdfFn>
 void telescope_brackets(std::span<const double> bounds,
                         double shift,
                         std::span<double> out_probs,
-                        CdfFn&& cdf_fn) {
+                        const CdfFn& cdf_fn) {
     double prev_cdf = 0.0;
     for (std::size_t j = 0UZ; j < bounds.size(); ++j) {
         const double cur_cdf = std::clamp(cdf_fn(bounds[j] + shift), prev_cdf, 1.0);
@@ -126,11 +128,6 @@ void telescope_brackets(std::span<const double> bounds,
 
 } // namespace wheel::math::detail
 
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
-#endif
-
 extern "C" {
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ordered_probit(
@@ -138,26 +135,27 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ordered_probit(
     double error_scale,
     const double* cutpoints,
     size_t num_cutpoints,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (cutpoints == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_cutpoints < 1UZ || !is_finite(latent_index)) {
+        if (num_cutpoints < 1uz || num_cutpoints == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(latent_index)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(error_scale)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> tau(cutpoints, num_cutpoints);
+        const auto tau = unsafe_adopt_c_buffer(cutpoints, num_cutpoints);
         if (!is_strictly_increasing_finite(tau)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_cutpoints + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_cutpoints + 1uz);
         const boost::math::normal_distribution<double> standard_normal(0.0, 1.0);
         telescope_brackets(tau, 0.0, probs, [&](double cut) -> double {
             return boost::math::cdf(standard_normal, (cut - latent_index) / error_scale);
@@ -171,26 +169,27 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ordered_logit(
     double error_scale,
     const double* cutpoints,
     size_t num_cutpoints,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (cutpoints == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_cutpoints < 1UZ || !is_finite(latent_index)) {
+        if (num_cutpoints < 1uz || num_cutpoints == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(latent_index)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(error_scale)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> tau(cutpoints, num_cutpoints);
+        const auto tau = unsafe_adopt_c_buffer(cutpoints, num_cutpoints);
         if (!is_strictly_increasing_finite(tau)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_cutpoints + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_cutpoints + 1uz);
         telescope_brackets(tau, 0.0, probs, [&](double cut) -> double {
             return logistic_cdf((cut - latent_index) / error_scale);
         });
@@ -205,22 +204,24 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_hamilton_jorda_mpp(
     const double* active_cutpoints,
     size_t num_active_cutpoints,
     size_t hold_index,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (active_cutpoints == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_active_cutpoints < 1UZ || !is_finite(latent_index)) {
+        if (num_active_cutpoints < 1uz ||
+            num_active_cutpoints >= std::numeric_limits<std::size_t>::max() - 1uz ||
+            !is_finite(latent_index)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_probability_closed(move_hazard) || !is_positive_finite(error_scale)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::size_t num_active_outcomes = num_active_cutpoints + 1UZ;
-        const std::size_t total_outcomes = num_active_outcomes + 1UZ;
+        const std::size_t num_active_outcomes = num_active_cutpoints + 1uz;
+        const std::size_t total_outcomes = num_active_outcomes + 1uz;
         if (hold_index >= total_outcomes) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
@@ -232,7 +233,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_hamilton_jorda_mpp(
             return st;
         }
 
-        const std::span<double> out(out_probs, total_outcomes);
+        const auto out = unsafe_adopt_c_buffer(out_probs, total_outcomes);
         std::size_t active_idx = 0UZ;
         for (std::size_t i = 0UZ; i < total_outcomes; ++i) {
             if (i == hold_index) {
@@ -252,26 +253,27 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gaussian_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(mean) || !is_finite(boundary_shift)) {
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(mean) || !is_finite(boundary_shift)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(stddev)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         if (!is_strictly_increasing_finite(b)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         const boost::math::normal_distribution<double> dist(mean, stddev);
         telescope_brackets(b, boundary_shift, probs, [&](double y) -> double {
             return boost::math::cdf(dist, y);
@@ -285,7 +287,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_moment_match(
     double target_stddev,
     double slant_alpha,
     double* out_location_xi,
-    double* out_scale_omega) {
+    double* out_scale_omega) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -319,7 +321,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_cdf(
     double location_xi,
     double scale_omega,
     double slant_alpha,
-    double* out_cdf) {
+    double* out_cdf) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -345,14 +347,15 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(location_xi) || !is_finite(slant_alpha) ||
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(location_xi) || !is_finite(slant_alpha) ||
             !is_finite(boundary_shift)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
@@ -360,12 +363,12 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_brackets(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         if (!is_strictly_increasing_finite(b)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         telescope_brackets(b, boundary_shift, probs, [&](double y) -> double {
             return standard_skew_normal_cdf((y - location_xi) / scale_omega, slant_alpha);
         });
@@ -380,26 +383,27 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_student_t_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(location_mu) || !is_finite(boundary_shift)) {
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(location_mu) || !is_finite(boundary_shift)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(scale_s) || !is_positive_finite(df_nu)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         if (!is_strictly_increasing_finite(b)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         const boost::math::students_t_distribution<double> t_dist(df_nu);
         telescope_brackets(b, boundary_shift, probs, [&](double y) -> double {
             return boost::math::cdf(t_dist, (y - location_mu) / scale_s);
@@ -414,7 +418,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skewed_t_cdf(
     double scale_omega,
     double slant_alpha,
     double df_nu,
-    double* out_cdf) {
+    double* out_cdf) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -441,14 +445,15 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skewed_t_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(location_xi) || !is_finite(slant_alpha) ||
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(location_xi) || !is_finite(slant_alpha) ||
             !is_finite(boundary_shift)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
@@ -456,12 +461,12 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skewed_t_brackets(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         if (!is_strictly_increasing_finite(b)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         telescope_brackets(b, boundary_shift, probs, [&](double y) -> double {
             return standard_skewed_t_cdf((y - location_xi) / scale_omega, slant_alpha, df_nu);
         });
@@ -470,7 +475,3 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skewed_t_brackets(
 }
 
 } // extern "C"
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
-#endif

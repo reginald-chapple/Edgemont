@@ -53,10 +53,10 @@ RM = /opt/homebrew/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine
+CMAKE_SOURCE_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug
+CMAKE_BINARY_DIR = /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug
 
 # Utility rule file for NightlyTest.
 
@@ -85,6 +85,6 @@ CMakeFiles/NightlyTest.dir/clean:
 .PHONY : CMakeFiles/NightlyTest.dir/clean
 
 CMakeFiles/NightlyTest.dir/depend:
-	cd /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/reginaldchapple/Developer/Edgemont/native/engine /Users/reginaldchapple/Developer/Edgemont/native/engine /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug /Users/reginaldchapple/Developer/Edgemont/native/engine/build/dev-debug/CMakeFiles/NightlyTest.dir/DependInfo.cmake "--color=$(COLOR)" NightlyTest
+	cd /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/reginaldchapple/Developer/cpp-skills/src/engine /Users/reginaldchapple/Developer/cpp-skills/src/engine /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug /Users/reginaldchapple/Developer/cpp-skills/src/engine/build/dev-debug/CMakeFiles/NightlyTest.dir/DependInfo.cmake "--color=$(COLOR)" NightlyTest
 .PHONY : CMakeFiles/NightlyTest.dir/depend
 

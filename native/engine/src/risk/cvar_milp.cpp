@@ -27,7 +27,7 @@ constexpr Real kReducedCostTol = 1e-9;
 }
 
 [[nodiscard]] inline PlanError make_err(PlanErrorCode code, std::string_view msg, Real val = 0.0) noexcept {
-    return PlanError{code, msg, val};
+    return PlanError{.code=code, .context=msg, .diagnostic_value=val};
 }
 
 /// @brief Exact empirical (VaR_alpha, CVaR_alpha) matching Rockafellar-Uryasev (2002) Eq. (8).
@@ -40,7 +40,7 @@ constexpr Real kReducedCostTol = 1e-9;
     for (std::size_t i = 0; i < s; ++i) {
         pairs[i] = {losses[i], probs[i]};
     }
-    std::sort(pairs.begin(), pairs.end(), [](const auto& a, const auto& b) {
+    std::ranges::sort(pairs, [](const auto& a, const auto& b) noexcept {
         return a.first < b.first;
     });
 
@@ -64,7 +64,7 @@ constexpr Real kReducedCostTol = 1e-9;
     return {var_alpha, cvar_alpha};
 }
 
-enum class LpStatus {
+enum class LpStatus : std::uint8_t {
     Optimal,
     Infeasible,
     Unbounded,
@@ -182,7 +182,7 @@ struct LpResult {
 
     for (std::size_t i = 0; i < n; ++i) {
         if (node_lb[i] > node_ub[i] + kFeasTol) {
-            return LpResult{LpStatus::Infeasible, -std::numeric_limits<Real>::infinity(), {}};
+            return LpResult{.status=LpStatus::Infeasible, .objective=-std::numeric_limits<Real>::infinity(), .x={}};
         }
     }
 
@@ -308,11 +308,11 @@ struct LpResult {
         }
         const LpStatus st1 = run_simplex_tableau(tab, m, total_phase1_vars, basis, max_lp_iters);
         if (st1 != LpStatus::Optimal) {
-            return LpResult{st1, -std::numeric_limits<Real>::infinity(), {}};
+            return LpResult{.status=st1, .objective=-std::numeric_limits<Real>::infinity(), .x={}};
         }
         // Phase I maximizes `-sum(art)`, so optimal value must be ~0.
         if (tab[m * stride1 + total_phase1_vars] < -1e-6) {
-            return LpResult{LpStatus::Infeasible, -std::numeric_limits<Real>::infinity(), {}};
+            return LpResult{.status=LpStatus::Infeasible, .objective=-std::numeric_limits<Real>::infinity(), .x={}};
         }
 
         // Pivot out any remaining degenerate basic artificial variables if possible.
@@ -390,7 +390,7 @@ struct LpResult {
 
     const LpStatus st2 = run_simplex_tableau(tab2, m, total_phase2_vars, basis, max_lp_iters);
     if (st2 != LpStatus::Optimal) {
-        return LpResult{st2, -std::numeric_limits<Real>::infinity(), {}};
+        return LpResult{.status=st2, .objective=-std::numeric_limits<Real>::infinity(), .x={}};
     }
 
     std::vector<Real> x_sol = node_lb;
@@ -404,7 +404,7 @@ struct LpResult {
     }
 
     const Real obj = tab2[m * stride2 + total_phase2_vars] + const_obj_shift;
-    return LpResult{LpStatus::Optimal, obj, std::move(x_sol)};
+    return LpResult{.status=LpStatus::Optimal, .objective=obj, .x=std::move(x_sol)};
 }
 
 /// @brief Independently audits hard feasibility (box, integrality, inequalities, CVaR cap)
@@ -482,7 +482,9 @@ PlanResult<CvarMilpSummary> solve_cvar_milp(
     try {
         const std::size_t n = prob.num_vars;
         const std::size_t s = prob.num_scenarios;
-        if (n == 0 || s == 0 ||
+        if (n == 0uz || s == 0uz ||
+            s > (std::numeric_limits<std::size_t>::max() / n) ||
+            (prob.num_inequalities > (std::numeric_limits<std::size_t>::max() / n)) ||
             prob.expected_utility_coeffs.size() != n ||
             prob.lower_bounds.size() != n ||
             prob.upper_bounds.size() != n ||
@@ -491,7 +493,7 @@ PlanResult<CvarMilpSummary> solve_cvar_milp(
             prob.scenario_losses_row_major.size() != s * n ||
             (!prob.scenario_offsets.empty() && prob.scenario_offsets.size() != s) ||
             (!prob.scenario_probs.empty() && prob.scenario_probs.size() != s) ||
-            (prob.num_inequalities > 0 &&
+            (prob.num_inequalities > 0uz &&
              (prob.ineq_coeffs_row_major.size() != prob.num_inequalities * n ||
               prob.ineq_rhs.size() != prob.num_inequalities))) {
             return std::unexpected(
@@ -582,7 +584,7 @@ PlanResult<CvarMilpSummary> solve_cvar_milp(
         };
 
         std::priority_queue<BbNode> pq;
-        pq.push(BbNode{std::numeric_limits<Real>::infinity(), std::move(root_lb), std::move(root_ub)});
+        pq.push(BbNode{.upper_bound=std::numeric_limits<Real>::infinity(), .lb=std::move(root_lb), .ub=std::move(root_ub)});
 
         bool has_incumbent = false;
         std::vector<Real> best_x(n, 0.0);
@@ -651,12 +653,12 @@ PlanResult<CvarMilpSummary> solve_cvar_milp(
             const Real ceil_val = std::ceil(lp.x[branch_var]);
 
             if (floor_val >= node.lb[branch_var] - 1e-12) {
-                BbNode left{lp.objective, node.lb, node.ub};
+                BbNode left{.upper_bound=lp.objective, .lb=node.lb, .ub=node.ub};
                 left.ub[branch_var] = std::min(left.ub[branch_var], floor_val);
                 pq.push(std::move(left));
             }
             if (ceil_val <= node.ub[branch_var] + 1e-12) {
-                BbNode right{lp.objective, std::move(node.lb), std::move(node.ub)};
+                BbNode right{.upper_bound=lp.objective, .lb=std::move(node.lb), .ub=std::move(node.ub)};
                 right.lb[branch_var] = std::max(right.lb[branch_var], ceil_val);
                 pq.push(std::move(right));
             }
@@ -667,7 +669,7 @@ PlanResult<CvarMilpSummary> solve_cvar_milp(
                 make_err(PlanErrorCode::HardConstraintViolation, "cvar_milp infeasible", static_cast<Real>(nodes_explored)));
         }
 
-        std::copy(best_x.begin(), best_x.end(), out_x.begin());
+        std::ranges::copy(best_x, out_x.begin());
         best_summary.nodes_explored = nodes_explored;
         best_summary.is_optimal = pq.empty();
         return best_summary;
@@ -681,7 +683,9 @@ PlanResult<EvpiGateReport> eval_evpi_gate(
     std::size_t num_alternatives,
     std::size_t num_scenarios,
     Real proposed_info_cost) noexcept {
-    if (num_alternatives == 0 || num_scenarios == 0 ||
+    if (num_alternatives == 0uz || num_scenarios == 0uz ||
+        num_alternatives > static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+        num_alternatives > (std::numeric_limits<std::size_t>::max() / num_scenarios) ||
         utilities_row_major.size() != num_alternatives * num_scenarios) {
         return std::unexpected(
             make_err(PlanErrorCode::DimensionMismatch, "evpi dimension mismatch", static_cast<Real>(num_alternatives)));
@@ -690,7 +694,7 @@ PlanResult<EvpiGateReport> eval_evpi_gate(
         return std::unexpected(make_err(PlanErrorCode::NonFiniteInput, "evpi cost", proposed_info_cost));
     }
 
-    const Real s_f = static_cast<Real>(num_scenarios);
+    const auto s_f = static_cast<Real>(num_scenarios);
     Real best_expected = -std::numeric_limits<Real>::infinity();
     std::uint32_t best_prior_alt = 0;
 
@@ -738,7 +742,9 @@ PlanResult<void> generate_sobol_normals(
     std::size_t num_dims,
     std::uint64_t seed,
     std::span<Real> out_normals_row_major) noexcept {
-    if (num_samples == 0 || num_dims == 0 ||
+    if (num_samples == 0uz || num_dims == 0uz ||
+        num_samples > static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+        num_samples > (std::numeric_limits<std::size_t>::max() / num_dims) ||
         out_normals_row_major.size() != num_samples * num_dims) {
         return std::unexpected(
             make_err(PlanErrorCode::DimensionMismatch, "sobol dimension mismatch", static_cast<Real>(num_samples)));
@@ -760,7 +766,8 @@ PlanResult<std::uint32_t> rank_postures(
     Real weight_diversification,
     std::span<RankedPosture> out_ranked) noexcept {
     const std::size_t k = candidates.size();
-    if (k == 0 || out_ranked.size() != k) {
+    if (k == 0uz || k > static_cast<std::size_t>(std::numeric_limits<std::uint32_t>::max()) ||
+        out_ranked.size() != k) {
         return std::unexpected(
             make_err(PlanErrorCode::DimensionMismatch, "rank_postures dimension", static_cast<Real>(k)));
     }

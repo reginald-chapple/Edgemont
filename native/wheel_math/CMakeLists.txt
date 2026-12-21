@@ -24,6 +24,7 @@ target_compile_options(wheel_math_warnings INTERFACE
         -Wshadow
         -Wnon-virtual-dtor
         -Wold-style-cast
+        -Wcast-qual
         -Woverloaded-virtual
         -Wnull-dereference
         -Wformat=2
@@ -33,6 +34,7 @@ target_compile_options(wheel_math_warnings INTERFACE
     $<$<CXX_COMPILER_ID:MSVC>:
         /W4
         /WX
+        /sdl
         /permissive-
         /Zc:__cplusplus
         /Zc:preprocessor

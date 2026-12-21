@@ -15,6 +15,8 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
+#include <numbers>
 #include <span>
 #include <vector>
 
@@ -52,6 +54,13 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
 }
 
 /**
+ * @brief Standard normal CDF Phi(z) = 0.5 * erfc(-z / sqrt(2)) (strictly noexcept, IEEE 754).
+ */
+[[nodiscard]] double standard_normal_cdf(double z) noexcept {
+    return 0.5 * std::erfc(-z * (0.5 * std::numbers::sqrt2));
+}
+
+/**
  * @brief Scaled complementary error function erfcx(x) = exp(x^2) * erfc(x) for x >= 0.
  *
  * Uses exact `exp(x^2) * erfc(x)` for moderate x <= 25 and the rapidly convergent
@@ -62,7 +71,6 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
         return std::exp(x * x) * std::erfc(x);
     }
     // Asymptotic expansion: erfcx(x) ~ (1 / (sqrt(pi) * x)) * (1 - 1/(2x^2) + 3/(4x^4) - 15/(8x^6) + ...)
-    const double inv_sqrt_pi = boost::math::constants::one_div_root_pi<double>();
     const double inv_2x2 = 0.5 / (x * x);
     double term = 1.0;
     double sum = 1.0;
@@ -70,7 +78,7 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
         term *= -static_cast<double>(2 * k - 1) * inv_2x2;
         sum += term;
     }
-    return (inv_sqrt_pi / x) * sum;
+    return (std::numbers::inv_sqrtpi / x) * sum;
 }
 
 /**
@@ -85,11 +93,9 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
         if (combined_exp < -745.0) {
             return 0.0;
         }
-        const double inv_sqrt2 = boost::math::constants::one_div_root_two<double>();
-        return 0.5 * std::exp(combined_exp) * erfcx_nonneg(-z * inv_sqrt2);
+        return 0.5 * std::exp(combined_exp) * erfcx_nonneg(-z * (0.5 * std::numbers::sqrt2));
     }
-    const boost::math::normal_distribution<double> standard_normal(0.0, 1.0);
-    return std::exp(exponent) * boost::math::cdf(standard_normal, z);
+    return std::exp(exponent) * standard_normal_cdf(z);
 }
 
 /**
@@ -100,8 +106,7 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
 [[nodiscard]] double single_barrier_psi(double d, double drift_signed, double sigma, double horizon) noexcept {
     const double sqrt_t = std::sqrt(horizon);
     const double denom = sigma * sqrt_t;
-    const boost::math::normal_distribution<double> standard_normal(0.0, 1.0);
-    const double term1 = boost::math::cdf(standard_normal, (-d + drift_signed * horizon) / denom);
+    const double term1 = standard_normal_cdf((-d + drift_signed * horizon) / denom);
     const double exp_arg = (2.0 * drift_signed * d) / (sigma * sigma);
     const double term2 = exp_times_normal_cdf(exp_arg, (-d - drift_signed * horizon) / denom);
     return std::clamp(term1 + term2, 0.0, 1.0);
@@ -144,7 +149,6 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
     double horizon,
     double& out_upper,
     double& out_lower) noexcept {
-    const double pi = boost::math::constants::pi<double>();
     const double half_sigma2_t = 0.5 * sigma * sigma * horizon;
     const double gamma2 = gamma * gamma;
 
@@ -155,9 +159,9 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
     double sum_lower = 0.0;
     bool converged = false;
 
-    for (std::size_t k = 1UZ; k <= kMaxSeriesTerms; ++k) {
-        const double kd = static_cast<double>(k);
-        const double omega_k = (kd * pi) / l;
+    for (std::size_t k = 1uz; k <= kMaxSeriesTerms; ++k) {
+        const auto kd = static_cast<double>(k);
+        const double omega_k = (kd * std::numbers::pi) / l;
         const double alpha_k = 0.5 * sigma * sigma * (gamma2 + omega_k * omega_k);
         const double sin_kx = std::sin(omega_k * x);
         const double base_coeff = (2.0 / l) * (omega_k / (gamma2 + omega_k * omega_k));
@@ -221,8 +225,8 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
     double p_lower = 0.0;
     bool converged = false;
 
-    for (std::size_t n = 0UZ; n < kMaxSeriesTerms; ++n) {
-        const double nd = static_cast<double>(n);
+    for (std::size_t n = 0uz; n < kMaxSeriesTerms; ++n) {
+        const auto nd = static_cast<double>(n);
         const double two_n_l = 2.0 * nd * l;
 
         const double up_pos = scaled_psi(-2.0 * gamma * nd * l, two_n_l + (l - x), mu_tilde);
@@ -255,11 +259,6 @@ inline constexpr std::size_t kMaxSeriesTerms = 5000UZ;
 
 } // namespace wheel::math::detail
 
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
-#endif
-
 extern "C" {
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gbm_terminal_brackets(
@@ -269,26 +268,27 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gbm_terminal_brackets(
     double horizon,
     const double* boundaries,
     size_t num_boundaries,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(physical_drift)) {
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(physical_drift)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(spot) || !is_positive_finite(volatility) || !is_positive_finite(horizon)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         if (!is_strictly_increasing_positive(b)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         const double mu_tilde = physical_drift - 0.5 * volatility * volatility;
         const double mean_log = mu_tilde * horizon;
         const double sd_log = volatility * std::sqrt(horizon);
@@ -317,14 +317,15 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_merton_jump_diffusion_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double* out_probs,
-    wheel_mjd_cumulants_t* out_cumulants) {
+    wheel_mjd_cumulants_t* out_cumulants) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(physical_drift) || !is_finite(jump_mean_log)) {
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(physical_drift) || !is_finite(jump_mean_log)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(spot) || !is_positive_finite(volatility) || !is_positive_finite(horizon) ||
@@ -332,7 +333,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_merton_jump_diffusion_brackets(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         if (!is_strictly_increasing_positive(b)) {
             return WHEEL_ERR_DOMAIN;
         }
@@ -360,11 +361,11 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_merton_jump_diffusion_brackets(
                 spot, physical_drift, volatility, horizon, boundaries, num_boundaries, out_probs);
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
-        std::fill(probs.begin(), probs.end(), 0.0);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
+        std::ranges::fill(probs, 0.0);
 
         std::vector<double> log_ratios(num_boundaries);
-        for (std::size_t j = 0UZ; j < num_boundaries; ++j) {
+        for (std::size_t j = 0uz; j < num_boundaries; ++j) {
             log_ratios[j] = std::log(b[j] / spot);
         }
 
@@ -375,10 +376,10 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_merton_jump_diffusion_brackets(
         const boost::math::normal_distribution<double> standard_normal(0.0, 1.0);
 
         double weight_sum = 0.0;
-        for (std::size_t m = 0UZ; m < kMaxSeriesTerms; ++m) {
-            const double md = static_cast<double>(m);
+        for (std::size_t m = 0uz; m < kMaxSeriesTerms; ++m) {
+            const auto md = static_cast<double>(m);
             // Physical Poisson weight e^(-lambda*T) * (lambda*T)^m / m! in log-space.
-            const double weight = std::exp(-lambda_t + md * log_lambda_t - std::lgamma(md + 1.0));
+            const double weight = std::exp(-lambda_t + md * log_lambda_t - ln_gamma_positive(md + 1.0));
             weight_sum += weight;
 
             if (weight > 0.0) {
@@ -417,7 +418,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_single_barrier_touch_prob(
     double volatility,
     double horizon,
     uint32_t monitoring_steps,
-    double* out_touch_prob) {
+    double* out_touch_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -451,7 +452,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_single_barrier_perpetual_touch_pr
     double barrier,
     double physical_drift,
     double volatility,
-    double* out_touch_prob) {
+    double* out_touch_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -489,7 +490,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_double_barrier_first_exit(
     double volatility,
     double horizon,
     uint32_t monitoring_steps,
-    wheel_double_barrier_result_t* out_result) {
+    wheel_double_barrier_result_t* out_result) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -541,7 +542,3 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_double_barrier_first_exit(
 }
 
 } // extern "C"
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
-#endif

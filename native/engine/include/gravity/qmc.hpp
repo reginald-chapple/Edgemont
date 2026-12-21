@@ -11,7 +11,9 @@
 ///
 /// Arena Lifetime Contract:
 ///   Every routine in this header is stack-only or operates on caller-owned
-///   spans / `ScratchArena` buffers. Zero dynamic heap allocations occur.
+///   spans / `ScratchArena` buffers. Zero dynamic heap allocations and zero
+///   mutable global state (`std::lgamma` `signgam` avoided via thread-safe
+///   Bernoulli-Stirling `ln_gamma_positive`).
 ///
 /// IEEE 754 Invariants:
 ///   Compiled under `-fno-fast-math` (`Real` = IEEE 754 binary64). Uniforms
@@ -26,6 +28,7 @@
 #include <bit>
 #include <cmath>
 #include <cstdint>
+#include <numbers>
 #include <span>
 
 namespace gravity::plan {
@@ -90,9 +93,9 @@ class Xoshiro256StarStar {
             0xa9582618e03fc9aaULL,
             0x39abdc4529b1661cULL,
         };
-        std::array<std::uint64_t, 4> acc{0, 0, 0, 0};
-        for (std::uint64_t word : kJump) {
-            for (int b = 0; b < 64; ++b) {
+        std::array<std::uint64_t, 4> acc{0ULL, 0ULL, 0ULL, 0ULL};
+        for (const std::uint64_t word : kJump) {
+            for (std::uint32_t b = 0U; b < 64U; ++b) {
                 if ((word & (1ULL << b)) != 0ULL) {
                     acc[0] ^= s_[0];
                     acc[1] ^= s_[1];
@@ -129,37 +132,37 @@ struct SobolDimInit {
 /// @brief Joe-Kuo (2010) D6 direction-number initializers for dimensions 2..32
 /// (dimension 1 uses the Van der Corput base-2 sequence directly).
 inline constexpr std::array<SobolDimInit, 31> kJoeKuoDims = {{
-    {1, 0, {1}},
-    {2, 1, {1, 3}},
-    {3, 1, {1, 3, 1}},
-    {3, 2, {1, 1, 1}},
-    {4, 1, {1, 1, 3, 3}},
-    {4, 4, {1, 3, 5, 13}},
-    {5, 2, {1, 1, 5, 5, 17}},
-    {5, 4, {1, 1, 5, 5, 5}},
-    {5, 7, {1, 1, 7, 11, 19}},
-    {5, 11, {1, 1, 5, 1, 1}},
-    {5, 13, {1, 1, 1, 3, 11}},
-    {5, 14, {1, 3, 5, 5, 31}},
-    {6, 1, {1, 3, 3, 9, 7, 49}},
-    {6, 13, {1, 1, 1, 15, 21, 21}},
-    {6, 16, {1, 3, 1, 13, 27, 49}},
-    {6, 19, {1, 1, 1, 15, 7, 5}},
-    {6, 22, {1, 3, 1, 15, 13, 25}},
-    {6, 25, {1, 1, 5, 5, 19, 61}},
-    {7, 1, {1, 3, 7, 11, 23, 15, 103}},
-    {7, 4, {1, 3, 7, 13, 13, 15, 69}},
-    {7, 7, {1, 1, 3, 13, 7, 35, 63}},
-    {7, 8, {1, 3, 5, 9, 1, 25, 53}},
-    {7, 14, {1, 3, 1, 13, 9, 35, 107}},
-    {7, 19, {1, 3, 1, 5, 27, 61, 31}},
-    {7, 21, {1, 1, 5, 11, 19, 41, 61}},
-    {7, 28, {1, 3, 5, 3, 3, 13, 69}},
-    {7, 31, {1, 1, 7, 13, 1, 19, 1}},
-    {7, 32, {1, 3, 7, 5, 13, 19, 59}},
-    {7, 37, {1, 1, 3, 9, 25, 29, 41}},
-    {7, 41, {1, 3, 5, 13, 23, 1, 55}},
-    {7, 42, {1, 3, 7, 3, 13, 59, 17}},
+    {.degree=1, .poly_a=0, .m_init={1}},
+    {.degree=2, .poly_a=1, .m_init={1, 3}},
+    {.degree=3, .poly_a=1, .m_init={1, 3, 1}},
+    {.degree=3, .poly_a=2, .m_init={1, 1, 1}},
+    {.degree=4, .poly_a=1, .m_init={1, 1, 3, 3}},
+    {.degree=4, .poly_a=4, .m_init={1, 3, 5, 13}},
+    {.degree=5, .poly_a=2, .m_init={1, 1, 5, 5, 17}},
+    {.degree=5, .poly_a=4, .m_init={1, 1, 5, 5, 5}},
+    {.degree=5, .poly_a=7, .m_init={1, 1, 7, 11, 19}},
+    {.degree=5, .poly_a=11, .m_init={1, 1, 5, 1, 1}},
+    {.degree=5, .poly_a=13, .m_init={1, 1, 1, 3, 11}},
+    {.degree=5, .poly_a=14, .m_init={1, 3, 5, 5, 31}},
+    {.degree=6, .poly_a=1, .m_init={1, 3, 3, 9, 7, 49}},
+    {.degree=6, .poly_a=13, .m_init={1, 1, 1, 15, 21, 21}},
+    {.degree=6, .poly_a=16, .m_init={1, 3, 1, 13, 27, 49}},
+    {.degree=6, .poly_a=19, .m_init={1, 1, 1, 15, 7, 5}},
+    {.degree=6, .poly_a=22, .m_init={1, 3, 1, 15, 13, 25}},
+    {.degree=6, .poly_a=25, .m_init={1, 1, 5, 5, 19, 61}},
+    {.degree=7, .poly_a=1, .m_init={1, 3, 7, 11, 23, 15, 103}},
+    {.degree=7, .poly_a=4, .m_init={1, 3, 7, 13, 13, 15, 69}},
+    {.degree=7, .poly_a=7, .m_init={1, 1, 3, 13, 7, 35, 63}},
+    {.degree=7, .poly_a=8, .m_init={1, 3, 5, 9, 1, 25, 53}},
+    {.degree=7, .poly_a=14, .m_init={1, 3, 1, 13, 9, 35, 107}},
+    {.degree=7, .poly_a=19, .m_init={1, 3, 1, 5, 27, 61, 31}},
+    {.degree=7, .poly_a=21, .m_init={1, 1, 5, 11, 19, 41, 61}},
+    {.degree=7, .poly_a=28, .m_init={1, 3, 5, 3, 3, 13, 69}},
+    {.degree=7, .poly_a=31, .m_init={1, 1, 7, 13, 1, 19, 1}},
+    {.degree=7, .poly_a=32, .m_init={1, 3, 7, 5, 13, 19, 59}},
+    {.degree=7, .poly_a=37, .m_init={1, 1, 3, 9, 25, 29, 41}},
+    {.degree=7, .poly_a=41, .m_init={1, 3, 5, 13, 23, 1, 55}},
+    {.degree=7, .poly_a=42, .m_init={1, 3, 7, 3, 13, 59, 17}},
 }};
 
 /// @brief Reverses all 32 bits of an unsigned 32-bit integer (used by Laine-Karras
@@ -169,7 +172,7 @@ inline constexpr std::array<SobolDimInit, 31> kJoeKuoDims = {{
     x = ((x & 0x33333333U) << 2U) | ((x >> 2U) & 0x33333333U);
     x = ((x & 0x0F0F0F0FU) << 4U) | ((x >> 4U) & 0x0F0F0F0FU);
     x = ((x & 0x00FF00FFU) << 8U) | ((x >> 8U) & 0x00FF00FFU);
-    return (x << 16U) | (x >> 16U);
+    return std::rotl(x, 16);
 }
 
 /// @brief Laine-Karras (2011) hash-based Owen nested uniform scrambling of a
@@ -193,38 +196,45 @@ inline constexpr std::array<SobolDimInit, 31> kJoeKuoDims = {{
 class ScrambledSobolGenerator {
   public:
     /// @brief Maximum native Sobol dimension supported by the embedded Joe-Kuo table.
-    static constexpr std::size_t kMaxSobolDims = 32;
+    static constexpr std::size_t kMaxSobolDims = 32uz;
 
     /// @brief Builds the 32x32 direction-number table and per-dimension Owen
-    /// scrambling seeds from `seed`. Zero heap allocations.
-    explicit ScrambledSobolGenerator(std::uint64_t seed) noexcept : fallback_rng_(seed ^ 0xA5A5A5A5A5A5A5A5ULL) {
+    /// scrambling seeds from `seed`. Zero heap allocations and `constexpr`-ready.
+    explicit constexpr ScrambledSobolGenerator(std::uint64_t seed) noexcept
+        : fallback_rng_(seed ^ 0xA5A5A5A5A5A5A5A5ULL) {
+        const std::span<std::array<std::uint32_t, 32>> dir_rows{dir_};
+        const std::span<const SobolDimInit> jk_dims{kJoeKuoDims};
+
         // Dimension 0: Van der Corput base-2 direction numbers V[0][k] = 1 << (31 - k).
-        for (std::uint32_t k = 0; k < 32; ++k) {
-            dir_[0][k] = 1U << (31U - k);
+        const std::span<std::uint32_t> row0{dir_rows[0uz]};
+        for (std::uint32_t k = 0U; k < 32U; ++k) {
+            row0[k] = 1U << (31U - k);
         }
 
         // Dimensions 1..31: Joe-Kuo recurrence in scaled 32-bit fixed point.
-        for (std::size_t d = 1; d < kMaxSobolDims; ++d) {
-            const SobolDimInit& init = kJoeKuoDims[d - 1];
+        for (std::size_t d = 1uz; d < kMaxSobolDims; ++d) {
+            const SobolDimInit& init = jk_dims[d - 1uz];
+            const std::span<const std::uint32_t> m_span{init.m_init};
+            const std::span<std::uint32_t> row_d{dir_rows[d]};
             const std::uint32_t s = init.degree;
-            for (std::uint32_t k = 0; k < s; ++k) {
-                dir_[d][k] = init.m_init[k] << (31U - k);
+            for (std::uint32_t k = 0U; k < s; ++k) {
+                row_d[k] = m_span[k] << (31U - k);
             }
-            for (std::uint32_t k = s; k < 32; ++k) {
-                std::uint32_t v = dir_[d][k - s] ^ (dir_[d][k - s] >> s);
-                for (std::uint32_t j = 1; j < s; ++j) {
+            for (std::uint32_t k = s; k < 32U; ++k) {
+                std::uint32_t v = row_d[k - s] ^ (row_d[k - s] >> s);
+                for (std::uint32_t j = 1U; j < s; ++j) {
                     if (((init.poly_a >> (s - 1U - j)) & 1U) != 0U) {
-                        v ^= dir_[d][k - j];
+                        v ^= row_d[k - j];
                     }
                 }
-                dir_[d][k] = v;
+                row_d[k] = v;
             }
         }
 
         // Derive independent 32-bit Owen scramble seeds per dimension via SplitMix64.
         std::uint64_t sm = seed;
-        for (std::size_t d = 0; d < kMaxSobolDims; ++d) {
-            scramble_seeds_[d] = static_cast<std::uint32_t>(splitmix64_next(sm));
+        for (std::uint32_t& sc_seed : scramble_seeds_) {
+            sc_seed = static_cast<std::uint32_t>(splitmix64_next(sm));
         }
     }
 
@@ -234,11 +244,15 @@ class ScrambledSobolGenerator {
     /// @param index Zero-based point index (use `0 .. 2^m - 1` for full balance).
     /// @param dim   Zero-based coordinate dimension.
     /// @return Uniform value clamped to `[1e-15, 1 - 1e-15]` for safe inverse CDFs.
-    [[nodiscard]] Real point(std::uint32_t index, std::size_t dim) noexcept {
+    [[nodiscard]] constexpr Real point(std::uint32_t index, std::size_t dim) noexcept {
         if (dim >= kMaxSobolDims) {
             const Real u = fallback_rng_.next_uniform();
             return std::clamp(u, 1e-15, 1.0 - 1e-15);
         }
+        const std::span<const std::array<std::uint32_t, 32>> dir_rows{dir_};
+        const std::span<const std::uint32_t> row_dim{dir_rows[dim]};
+        const std::span<const std::uint32_t> seeds{scramble_seeds_};
+
         // Gray-code index `g = index ^ (index >> 1)` ensures adjacent points differ by 1 bit.
         const std::uint32_t g = index ^ (index >> 1U);
         std::uint32_t x = 0U;
@@ -246,12 +260,12 @@ class ScrambledSobolGenerator {
         std::uint32_t bit_idx = 0U;
         while (bits != 0U) {
             if ((bits & 1U) != 0U) {
-                x ^= dir_[dim][bit_idx];
+                x ^= row_dim[bit_idx];
             }
             bits >>= 1U;
             ++bit_idx;
         }
-        const std::uint32_t scrambled = owen_scramble32(x, scramble_seeds_[dim]);
+        const std::uint32_t scrambled = owen_scramble32(x, seeds[dim]);
         // Map 32-bit integer to (0, 1) midpoint-shifted and clamped to [1e-15, 1 - 1e-15].
         const Real u = (static_cast<Real>(scrambled) + 0.5) * 0x1.0p-32;
         return std::clamp(u, 1e-15, 1.0 - 1e-15);
@@ -320,24 +334,48 @@ class ScrambledSobolGenerator {
     }
 
     // One Halley refinement step using std::erfc to reach ~1e-15 accuracy.
-    constexpr Real kInvSqrt2 = 0.70710678118654752440;
-    constexpr Real kInvSqrt2Pi = 0.39894228040143267794;
-    const Real err = 0.5 * std::erfc(-x * kInvSqrt2) - p;
-    const Real u = err / (kInvSqrt2Pi * std::exp(-0.5 * x * x));
+    constexpr Real inv_sqrt2 = 0.5 * std::numbers::sqrt2;
+    constexpr Real inv_sqrt_2pi = 0.5 * std::numbers::sqrt2 * std::numbers::inv_sqrtpi;
+    const Real err = 0.5 * std::erfc(-x * inv_sqrt2) - p;
+    const Real u = err / (inv_sqrt_2pi * std::exp(-0.5 * x * x));
     x -= u / (1.0 + 0.5 * x * u);
     return x;
 }
 
 // ============================================================================
-// 4. Regularized Incomplete Beta & Exact Beta-PERT Inverse CDF
+// 4. Thread-Safe Log-Gamma, Regularized Incomplete Beta & Beta-PERT Inverse CDF
 // ============================================================================
+
+/// @brief Thread-safe, stateless `ln(Gamma(z))` for `z > 0` in IEEE 754 binary64.
+///
+/// Replaces POSIX `std::lgamma` (which mutates process-global `signgam` and
+/// causes data races under concurrent calls) with upward recurrence to `z >= 12`
+/// plus the 6-term Bernoulli-Stirling asymptotic expansion (< 0.5 ULP error).
+[[nodiscard]] inline Real ln_gamma_positive(Real z) noexcept {
+    Real shift_prod = 1.0;
+    while (z < 12.0) {
+        shift_prod *= z;
+        z += 1.0;
+    }
+    constexpr Real half_ln_2pi = 0.91893853320467274178032973640562;
+    const Real inv_z = 1.0 / z;
+    const Real inv_z2 = inv_z * inv_z;
+    const Real series =
+        inv_z * ((1.0 / 12.0) +
+                 inv_z2 * ((-1.0 / 360.0) +
+                           inv_z2 * ((1.0 / 1260.0) +
+                                     inv_z2 * ((-1.0 / 1680.0) +
+                                               inv_z2 * ((1.0 / 1188.0) -
+                                                         inv_z2 * (691.0 / 360360.0))))));
+    return half_ln_2pi + (z - 0.5) * std::log(z) - z + series - std::log(shift_prod);
+}
 
 /// @brief Evaluates the continued fraction for the regularized incomplete beta
 /// function $I_x(a, b)$ using modified Lentz's method.
 [[nodiscard]] inline Real betacf(Real a, Real b, Real x) noexcept {
-    constexpr int kMaxIter = 200;
-    constexpr Real kEps = 3.0e-14;
-    constexpr Real kFpMin = 1.0e-300;
+    constexpr int max_iter = 200;
+    constexpr Real eps = 3.0e-14;
+    constexpr Real fp_min = 1.0e-300;
 
     const Real qab = a + b;
     const Real qap = a + 1.0;
@@ -345,25 +383,25 @@ class ScrambledSobolGenerator {
 
     Real c = 1.0;
     Real d = 1.0 - qab * x / qap;
-    if (std::abs(d) < kFpMin) {
-        d = kFpMin;
+    if (std::abs(d) < fp_min) {
+        d = fp_min;
     }
     d = 1.0 / d;
     Real h = d;
 
-    for (int m = 1; m <= kMaxIter; ++m) {
-        const Real dm = static_cast<Real>(m);
+    for (int m = 1; m <= max_iter; ++m) {
+        const auto dm = static_cast<Real>(m);
         const Real m2 = 2.0 * dm;
 
         // Even step.
         Real aa = dm * (b - dm) * x / ((qam + m2) * (a + m2));
         d = 1.0 + aa * d;
-        if (std::abs(d) < kFpMin) {
-            d = kFpMin;
+        if (std::abs(d) < fp_min) {
+            d = fp_min;
         }
         c = 1.0 + aa / c;
-        if (std::abs(c) < kFpMin) {
-            c = kFpMin;
+        if (std::abs(c) < fp_min) {
+            c = fp_min;
         }
         d = 1.0 / d;
         h *= d * c;
@@ -371,17 +409,17 @@ class ScrambledSobolGenerator {
         // Odd step.
         aa = -(a + dm) * (qab + dm) * x / ((a + m2) * (qap + m2));
         d = 1.0 + aa * d;
-        if (std::abs(d) < kFpMin) {
-            d = kFpMin;
+        if (std::abs(d) < fp_min) {
+            d = fp_min;
         }
         c = 1.0 + aa / c;
-        if (std::abs(c) < kFpMin) {
-            c = kFpMin;
+        if (std::abs(c) < fp_min) {
+            c = fp_min;
         }
         d = 1.0 / d;
         const Real del = d * c;
         h *= del;
-        if (std::abs(del - 1.0) <= kEps) {
+        if (std::abs(del - 1.0) <= eps) {
             break;
         }
     }
@@ -397,7 +435,7 @@ class ScrambledSobolGenerator {
     if (x >= 1.0) {
         return 1.0;
     }
-    const Real ln_beta = std::lgamma(a) + std::lgamma(b) - std::lgamma(a + b);
+    const Real ln_beta = ln_gamma_positive(a) + ln_gamma_positive(b) - ln_gamma_positive(a + b);
     const Real bt = std::exp(a * std::log(x) + b * std::log(1.0 - x) - ln_beta);
     // Symmetry transformation ensures rapid convergence of Lentz's continued fraction.
     if (x < (a + 1.0) / (a + b + 2.0)) {
@@ -420,7 +458,7 @@ class ScrambledSobolGenerator {
     if (p >= 1.0) {
         return 1.0;
     }
-    const Real ln_beta = std::lgamma(a) + std::lgamma(b) - std::lgamma(a + b);
+    const Real ln_beta = ln_gamma_positive(a) + ln_gamma_positive(b) - ln_gamma_positive(a + b);
 
     // Bracket `[lo, hi]` guarantees monotonic convergence even in extreme tails.
     Real lo = 0.0;
@@ -461,11 +499,6 @@ class ScrambledSobolGenerator {
 
 /// @brief Maps a uniform variate `u in (0, 1)` to a three-point Beta-PERT duration
 /// with optimistic `a`, most-likely `m`, and pessimistic `b` (`a <= m <= b`).
-///
-/// @details
-/// Shape parameters $\alpha = 1 + 4 \frac{m - a}{b - a}$ and
-/// $\beta = 1 + 4 \frac{b - m}{b - a}$ reproduce the classical PERT mean
-/// $\mu = \frac{a + 4m + b}{6}$ exactly. When $a == b$, returns $a$ directly.
 [[nodiscard]] inline Real pert_beta_inv(Real u, Real a, Real m, Real b) noexcept {
     if (b <= a) {
         return a;

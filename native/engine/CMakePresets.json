@@ -8,32 +8,35 @@
   "configurePresets": [
     {
       "name": "dev-debug",
-      "displayName": "Dev Debug (ISO C++23, strict IEEE 754)",
+      "displayName": "Dev Debug (ISO C++23, strict IEEE 754, stdlib fast hardening)",
       "binaryDir": "${sourceDir}/build/dev-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_CXX_FLAGS": "-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST",
         "BUILD_TESTING": "ON"
       }
     },
     {
       "name": "dev-san",
-      "displayName": "Dev Sanitizers (ASan + UBSan)",
+      "displayName": "Dev Sanitizers (ASan + UBSan + stdlib debug hardening)",
       "binaryDir": "${sourceDir}/build/dev-san",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_CXX_FLAGS": "-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG",
         "GRAVITY_ENABLE_SANITIZERS": "ON",
         "BUILD_TESTING": "ON"
       }
     },
     {
       "name": "release",
-      "displayName": "Release (O3, strict IEEE 754 -fno-fast-math)",
+      "displayName": "Release (O3, strict IEEE 754 -fno-fast-math, stdlib fast hardening)",
       "binaryDir": "${sourceDir}/build/release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_CXX_FLAGS": "-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST",
         "BUILD_TESTING": "ON"
       }
     }
@@ -63,6 +66,13 @@
     {
       "name": "dev-san",
       "configurePreset": "dev-san",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
       "output": {
         "outputOnFailure": true
       }

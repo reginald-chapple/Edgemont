@@ -34,8 +34,7 @@
  * - All functions are pure, stateless, thread-safe, and `noexcept` at the C ABI.
  */
 
-#ifndef WHEEL_MATH_ASSETS_H
-#define WHEEL_MATH_ASSETS_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -96,7 +95,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gbm_terminal_brackets(
     double horizon,
     const double* boundaries,
     size_t num_boundaries,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes terminal price bracket probabilities under physical-measure Merton (1976)
@@ -129,7 +128,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_merton_jump_diffusion_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double* out_probs,
-    wheel_mjd_cumulants_t* out_cumulants);
+    wheel_mjd_cumulants_t* out_cumulants) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* First-Passage Barrier Models (PDF Section 2.4, pp. 25-28)                  */
@@ -159,7 +158,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_single_barrier_touch_prob(
     double volatility,
     double horizon,
     uint32_t monitoring_steps,
-    double* out_touch_prob);
+    double* out_touch_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the perpetual (T -> +inf) single-barrier touch probability using exact
@@ -180,7 +179,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_single_barrier_perpetual_touch_pr
     double barrier,
     double physical_drift,
     double volatility,
-    double* out_touch_prob);
+    double* out_touch_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes the exact 3-way absorbing double-barrier first-exit simplex
@@ -209,10 +208,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_double_barrier_first_exit(
     double volatility,
     double horizon,
     uint32_t monitoring_steps,
-    wheel_double_barrier_result_t* out_result);
+    wheel_double_barrier_result_t* out_result) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_ASSETS_H */

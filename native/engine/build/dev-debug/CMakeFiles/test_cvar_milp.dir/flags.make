@@ -4,9 +4,9 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/engine/include
+CXX_INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/engine/include
 
-CXX_FLAGSarm64 = -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast
+CXX_FLAGSarm64 = -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast
 
-CXX_FLAGS = -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=fast
+CXX_FLAGS = -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -Werror -fno-fast-math -ffp-contract=fast
 

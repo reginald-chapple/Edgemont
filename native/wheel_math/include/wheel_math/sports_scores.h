@@ -26,8 +26,7 @@
  * - All functions are pure, stateless, thread-safe, and `noexcept` at the C ABI.
  */
 
-#ifndef WHEEL_MATH_SPORTS_SCORES_H
-#define WHEEL_MATH_SPORTS_SCORES_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -73,7 +72,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dixon_coles_pmf(
     double rho,
     uint32_t home_goals,
     uint32_t away_goals,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates exact 3-way (Home Win / Draw / Away Win) probabilities under Dixon-Coles (1997).
@@ -91,7 +90,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dixon_coles_match_probs(
     double lambda_home,
     double mu_away,
     double rho,
-    wheel_three_way_result_t* out_result);
+    wheel_three_way_result_t* out_result) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Bivariate Poisson, DIBP & Skellam Margin (PDF Section 2.1, pp. 11-14)      */
@@ -117,7 +116,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bivariate_poisson_pmf(
     double lambda3,
     uint32_t home_goals,
     uint32_t away_goals,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates Karlis & Ntzoufras's Diagonal-Inflated Bivariate Poisson (DIBP) joint PMF:
@@ -141,7 +140,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dibp_pmf(
     double diag_theta,
     uint32_t home_goals,
     uint32_t away_goals,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates the Skellam(lambda1, lambda2) margin-of-victory PMF P(Z = margin_k)
@@ -157,7 +156,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_pmf(
     double lambda1,
     double lambda2,
     int32_t margin_k,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates exact 3-way (Home Win / Draw / Away Win) probabilities from the Skellam(lambda1, lambda2)
@@ -171,7 +170,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_pmf(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skellam_match_probs(
     double lambda1,
     double lambda2,
-    wheel_three_way_result_t* out_result);
+    wheel_three_way_result_t* out_result) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Negative Binomial Overdispersed Score Models (PDF Section 2.1, pp. 12, 14) */
@@ -191,7 +190,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_pmf(
     double mean,
     double dispersion_r,
     uint32_t count_x,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates the discrete-convolution margin-of-victory PMF P(X - Y = margin_k)
@@ -211,7 +210,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_margin_pmf(
     double mean_away,
     double r_away,
     int32_t margin_k,
-    double* out_prob);
+    double* out_prob) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates 3-way (Home Win / Draw / Away Win) match probabilities via O(K) prefix-sum
@@ -229,10 +228,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_match_probs(
     double r_home,
     double mean_away,
     double r_away,
-    wheel_three_way_result_t* out_result);
+    wheel_three_way_result_t* out_result) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_SPORTS_SCORES_H */

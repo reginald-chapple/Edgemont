@@ -33,8 +33,7 @@
  * - All functions are pure, stateless, thread-safe, and `noexcept` at the C ABI.
  */
 
-#ifndef WHEEL_MATH_MACRO_H
-#define WHEEL_MATH_MACRO_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -67,7 +66,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ordered_probit(
     double error_scale,
     const double* cutpoints,
     size_t num_cutpoints,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates Ordered Logit probabilities across `num_cutpoints + 1` ordered brackets
@@ -85,7 +84,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ordered_logit(
     double error_scale,
     const double* cutpoints,
     size_t num_cutpoints,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates James Hamilton & Oscar Jorda's (2002) two-stage Marked Point Process
@@ -111,7 +110,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_hamilton_jorda_mpp(
     const double* active_cutpoints,
     size_t num_active_cutpoints,
     size_t hold_index,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Continuous Macroeconomic Indicator Range Ladders (PDF Section 2.3)         */
@@ -135,7 +134,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gaussian_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Solves Azzalini Skew-Normal moment-matching equations mapping consensus mean
@@ -154,7 +153,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_moment_match(
     double target_stddev,
     double slant_alpha,
     double* out_location_xi,
-    double* out_scale_omega);
+    double* out_scale_omega) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates Adelchi Azzalini's (1985) Skew-Normal CDF using Owen's T-function:
@@ -172,7 +171,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_cdf(
     double location_xi,
     double scale_omega,
     double slant_alpha,
-    double* out_cdf);
+    double* out_cdf) WHEEL_NOEXCEPT;
 
 /**
  * @brief Partitions an Azzalini Skew-Normal distribution into `num_boundaries + 1` contiguous brackets.
@@ -193,7 +192,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skew_normal_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Partitions a Location-Scale Student-t distribution lst(location_mu, scale_s, df_nu)
@@ -215,7 +214,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_student_t_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates the Azzalini-Capitanio (2003) Skewed-t ("Vulnerable Growth") CDF
@@ -237,7 +236,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skewed_t_cdf(
     double scale_omega,
     double slant_alpha,
     double df_nu,
-    double* out_cdf);
+    double* out_cdf) WHEEL_NOEXCEPT;
 
 /**
  * @brief Partitions an Azzalini-Capitanio Skewed-t distribution into `num_boundaries + 1` contiguous brackets.
@@ -260,10 +259,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_skewed_t_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_MACRO_H */

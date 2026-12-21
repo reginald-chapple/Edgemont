@@ -1,0 +1,118 @@
+{
+  "version": 8,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "23",
+        "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+        "CMAKE_CXX_EXTENSIONS": "OFF",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "debug-strict",
+      "displayName": "Debug (C++23 Safety Profiles + Hardened Stdlib)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-Wall -Wextra -Wpedantic -Werror -Wold-style-cast -Wcast-qual -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Woverloaded-virtual -Wformat=2 -Wunsafe-buffer-usage -Wdangling -Wthread-safety -Wfunction-effects -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -D_GLIBCXX_ASSERTIONS"
+      }
+    },
+    {
+      "name": "asan-ubsan-hardened",
+      "displayName": "ASan + UBSan + Debug Hardened Stdlib",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wunsafe-buffer-usage -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -D_GLIBCXX_ASSERTIONS -fsanitize=address,undefined,implicit-integer-truncation,float-divide-by-zero",
+        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=address,undefined",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "tsan",
+      "displayName": "ThreadSanitizer (Concurrency & Lock-Free Audit)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_CXX_FLAGS": "-O1 -g -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror -Wthread-safety -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -D_GLIBCXX_ASSERTIONS -fsanitize=thread",
+        "CMAKE_SHARED_LINKER_FLAGS": "-fsanitize=thread",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread"
+      }
+    },
+    {
+      "name": "release-openssf-hardened",
+      "displayName": "Release (OpenSSF 2026 + P3471R4 Fast Hardened Stdlib)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_FLAGS": "-O2 -Wall -Wextra -Wpedantic -Wformat=2 -Werror=format-security -Wconversion -Wsign-conversion -Wunsafe-buffer-usage -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -D_GLIBCXX_ASSERTIONS -fstrict-flex-arrays=3 -fstack-protector-strong -ftrivial-auto-var-init=zero -fno-strict-overflow -fno-delete-null-pointer-checks -fzero-call-used-regs=used-gpr"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug-strict",
+      "configurePreset": "debug-strict"
+    },
+    {
+      "name": "asan-ubsan-hardened",
+      "configurePreset": "asan-ubsan-hardened"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
+    },
+    {
+      "name": "release-openssf-hardened",
+      "configurePreset": "release-openssf-hardened"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "debug-strict",
+      "configurePreset": "debug-strict",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "asan-ubsan-hardened",
+      "configurePreset": "asan-ubsan-hardened",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_stack_use_after_return=1:strict_string_checks=1:check_initialization_order=1:alloc_dealloc_mismatch=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      }
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan",
+      "output": {
+        "outputOnFailure": true
+      },
+      "environment": {
+        "TSAN_OPTIONS": "halt_on_error=1:second_deadlock_stack=1"
+      }
+    },
+    {
+      "name": "release-openssf-hardened",
+      "configurePreset": "release-openssf-hardened",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -20,7 +20,7 @@ namespace {
 
 constexpr Real kSqrt2 = std::numbers::sqrt2;
 constexpr Real kInvSqrtPi = std::numbers::inv_sqrtpi;
-constexpr Real kSqrt2OverPi = 0.79788456080286535588;  // sqrt(2 / pi)
+constexpr Real kSqrt2OverPi = std::numbers::sqrt2 * std::numbers::inv_sqrtpi;
 constexpr Real kAsymptoticSwitch = 40.0;
 
 /// @brief Computes $\log \Phi(w)$ accurately without underflow for all finite `w`.
@@ -44,9 +44,9 @@ constexpr Real kAsymptoticSwitch = 40.0;
     std::span<Real> out_x) noexcept {
     if (m < n || n == 0U) {
         return std::unexpected(PlanError{
-            PlanErrorCode::SingularOrRankDeficientMatrix,
-            "Householder QR requires m >= n >= 1",
-            static_cast<Real>(m),
+            .code=PlanErrorCode::SingularOrRankDeficientMatrix,
+            .context="Householder QR requires m >= n >= 1",
+            .diagnostic_value=static_cast<Real>(m),
         });
     }
 
@@ -61,9 +61,9 @@ constexpr Real kAsymptoticSwitch = 40.0;
         const Real norm = std::sqrt(norm_sq);
         if (!std::isfinite(norm) || norm <= 1e-13 * std::max(1.0, max_diag)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::SingularOrRankDeficientMatrix,
-                "Design matrix is rank-deficient in Householder QR",
-                norm,
+                .code=PlanErrorCode::SingularOrRankDeficientMatrix,
+                .context="Design matrix is rank-deficient in Householder QR",
+                .diagnostic_value=norm,
             });
         }
         if (norm > max_diag) {
@@ -111,9 +111,9 @@ constexpr Real kAsymptoticSwitch = 40.0;
         const Real r_kk = a_row_major[k * n + k];
         if (!std::isfinite(r_kk) || std::abs(r_kk) <= 1e-13 * std::max(1.0, max_diag)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::SingularOrRankDeficientMatrix,
-                "Near-zero diagonal in Householder QR back-substitution",
-                r_kk,
+                .code=PlanErrorCode::SingularOrRankDeficientMatrix,
+                .context="Near-zero diagonal in Householder QR back-substitution",
+                .diagnostic_value=r_kk,
             });
         }
         Real rhs = b[k];
@@ -137,16 +137,16 @@ constexpr Real kAsymptoticSwitch = 40.0;
     if (n == 0U || lower.size() != n || upper.size() != n || cost.size() != n ||
         out_x.size() < n) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "Projection input/output vectors must have equal non-zero length",
-            static_cast<Real>(n),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="Projection input/output vectors must have equal non-zero length",
+            .diagnostic_value=static_cast<Real>(n),
         });
     }
     if (!std::isfinite(budget) || budget < 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Budget must be finite and non-negative",
-            budget,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Budget must be finite and non-negative",
+            .diagnostic_value=budget,
         });
     }
 
@@ -155,9 +155,9 @@ constexpr Real kAsymptoticSwitch = 40.0;
         if (!std::isfinite(x_raw[i]) || !std::isfinite(lower[i]) || !std::isfinite(upper[i]) ||
             !std::isfinite(cost[i]) || lower[i] > upper[i] || cost[i] < 0.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Projection requires finite x/bounds/cost with lower <= upper and cost >= 0",
-                static_cast<Real>(i),
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Projection requires finite x/bounds/cost with lower <= upper and cost >= 0",
+                .diagnostic_value=static_cast<Real>(i),
             });
         }
         min_spend += cost[i] * lower[i];
@@ -165,9 +165,9 @@ constexpr Real kAsymptoticSwitch = 40.0;
 
     if (min_spend > budget + 1e-12 * std::max(1.0, budget)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::InfeasibleBudget,
-            "Mandatory minimum spend c·l exceeds budget B",
-            min_spend - budget,
+            .code=PlanErrorCode::InfeasibleBudget,
+            .context="Mandatory minimum spend c·l exceeds budget B",
+            .diagnostic_value=min_spend - budget,
         });
     }
     return min_spend;
@@ -200,7 +200,7 @@ PlanResult<ProjectionResult> project_baseline_excess_scaling(
     }
 
     if (clamped_spend <= budget) {
-        return ProjectionResult{clamped_spend, 1.0, false};
+        return ProjectionResult{.total_spend=clamped_spend, .multiplier=1.0, .budget_bound=false};
     }
 
     const Real excess_spend = clamped_spend - min_spend;
@@ -212,7 +212,7 @@ PlanResult<ProjectionResult> project_baseline_excess_scaling(
         out_x[i] = lower[i] + theta * (out_x[i] - lower[i]);
         final_spend += cost[i] * out_x[i];
     }
-    return ProjectionResult{final_spend, theta, true};
+    return ProjectionResult{.total_spend=final_spend, .multiplier=theta, .budget_bound=true};
 }
 
 PlanResult<ProjectionResult> project_euclidean_box_budget(
@@ -244,7 +244,7 @@ PlanResult<ProjectionResult> project_euclidean_box_budget(
             out_x[i] = std::clamp(x_raw[i], lower[i], upper[i]);
             spend += cost[i] * out_x[i];
         }
-        return ProjectionResult{spend, 0.0, false};
+        return ProjectionResult{.total_spend=spend, .multiplier=0.0, .budget_bound=false};
     }
 
     // Exact upper bracket: tau_hi >= max_i (x_raw[i] - lower[i]) / cost[i] for cost[i] > 0
@@ -281,7 +281,7 @@ PlanResult<ProjectionResult> project_euclidean_box_budget(
         out_x[i] = std::clamp(x_raw[i] - tau_star * cost[i], lower[i], upper[i]);
         final_spend += cost[i] * out_x[i];
     }
-    return ProjectionResult{final_spend, tau_star, true};
+    return ProjectionResult{.total_spend=final_spend, .multiplier=tau_star, .budget_bound=true};
 }
 
 // ============================================================================
@@ -312,9 +312,9 @@ PlanResult<SfaEfficiency> eval_sfa_efficiency(const SfaParams& params, Real eps)
         !std::isfinite(params.mu) || !std::isfinite(eps) ||
         params.sigma_v <= 0.0 || params.sigma_u <= 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "SFA requires finite eps and strictly positive sigma_v, sigma_u",
-            eps,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="SFA requires finite eps and strictly positive sigma_v, sigma_u",
+            .diagnostic_value=eps,
         });
     }
 
@@ -353,7 +353,7 @@ PlanResult<SfaEfficiency> eval_sfa_efficiency(const SfaParams& params, Real eps)
     }
     bc = std::clamp(bc, 0.0, 1.0);
 
-    return SfaEfficiency{jlms, plugin_te, bc};
+    return SfaEfficiency{.jlms=jlms, .plugin_te=plugin_te, .battese_coelli=bc};
 }
 
 // ============================================================================
@@ -368,9 +368,9 @@ PlanResult<Real> eval_cobb_douglas(
     const std::size_t d = x.size();
     if (d == 0U || model.beta.size() != d || !std::isfinite(model.beta0)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "CobbDouglasModel beta length must match x length",
-            static_cast<Real>(d),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="CobbDouglasModel beta length must match x length",
+            .diagnostic_value=static_cast<Real>(d),
         });
     }
 
@@ -378,9 +378,9 @@ PlanResult<Real> eval_cobb_douglas(
     for (std::size_t i = 0; i < d; ++i) {
         if (!std::isfinite(x[i]) || x[i] <= 0.0 || !std::isfinite(model.beta[i])) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Cobb-Douglas inputs x_i must be finite and strictly positive",
-                x[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Cobb-Douglas inputs x_i must be finite and strictly positive",
+                .diagnostic_value=x[i],
             });
         }
         log_y += model.beta[i] * std::log(x[i]);
@@ -388,9 +388,9 @@ PlanResult<Real> eval_cobb_douglas(
     const Real y = std::exp(log_y);
     if (!std::isfinite(y)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Cobb-Douglas output overflowed binary64",
-            log_y,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Cobb-Douglas output overflowed binary64",
+            .diagnostic_value=log_y,
         });
     }
 
@@ -399,7 +399,7 @@ PlanResult<Real> eval_cobb_douglas(
             out_grad[i] = y * model.beta[i] / x[i];
         }
     }
-    if (out_hess.size() >= d * d) {
+    if (!out_hess.empty() && d <= (std::numeric_limits<std::size_t>::max() / d) && out_hess.size() >= d * d) {
         for (std::size_t i = 0; i < d; ++i) {
             for (std::size_t j = 0; j < d; ++j) {
                 const Real delta_ij = (i == j) ? 1.0 : 0.0;
@@ -417,12 +417,13 @@ PlanResult<Real> eval_translog(
     std::span<Real> out_grad,
     std::span<Real> out_hess) noexcept {
     const std::size_t d = x.size();
-    if (d == 0U || model.beta.size() != d || model.gamma.size() != d * d ||
+    if (d == 0uz || d > (std::numeric_limits<std::size_t>::max() / d) ||
+        model.beta.size() != d || model.gamma.size() != d * d ||
         !std::isfinite(model.beta0)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "TranslogModel dimensions must match x length",
-            static_cast<Real>(d),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="TranslogModel dimensions must match x length",
+            .diagnostic_value=static_cast<Real>(d),
         });
     }
 
@@ -431,9 +432,9 @@ PlanResult<Real> eval_translog(
     for (std::size_t i = 0; i < d; ++i) {
         if (!std::isfinite(x[i]) || x[i] <= 0.0 || !std::isfinite(model.beta[i])) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Translog inputs x_i must be finite and strictly positive",
-                x[i],
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Translog inputs x_i must be finite and strictly positive",
+                .diagnostic_value=x[i],
             });
         }
         const Real lxi = std::log(x[i]);
@@ -442,9 +443,9 @@ PlanResult<Real> eval_translog(
             const Real g_ij = model.gamma[i * d + j];
             if (!std::isfinite(g_ij) || !std::isfinite(x[j]) || x[j] <= 0.0) {
                 return std::unexpected(PlanError{
-                    PlanErrorCode::NonFiniteInput,
-                    "Translog gamma/x contains invalid values",
-                    g_ij,
+                    .code=PlanErrorCode::NonFiniteInput,
+                    .context="Translog gamma/x contains invalid values",
+                    .diagnostic_value=g_ij,
                 });
             }
             log_y += 0.5 * g_ij * lxi * std::log(x[j]);
@@ -453,9 +454,9 @@ PlanResult<Real> eval_translog(
     const Real y = std::exp(log_y);
     if (!std::isfinite(y)) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "Translog output overflowed binary64",
-            log_y,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="Translog output overflowed binary64",
+            .diagnostic_value=log_y,
         });
     }
 
@@ -473,7 +474,7 @@ PlanResult<Real> eval_translog(
             out_grad[i] = y * elasticity(i) / x[i];
         }
     }
-    if (out_hess.size() >= d * d) {
+    if (!out_hess.empty() && d <= (std::numeric_limits<std::size_t>::max() / d) && out_hess.size() >= d * d) {
         for (std::size_t i = 0; i < d; ++i) {
             const Real ei = elasticity(i);
             for (std::size_t j = 0; j < d; ++j) {
@@ -500,21 +501,22 @@ PlanResult<GammaGlmFitResult> fit_gamma_glm_irls_qr(
     ScratchArena scratch,
     std::uint32_t max_iter,
     Real tol) noexcept {
-    if (n_rows == 0U || n_cols == 0U || n_rows < n_cols ||
+    if (n_rows == 0uz || n_cols == 0uz || n_rows < n_cols ||
+        n_rows > (std::numeric_limits<std::size_t>::max() / n_cols) ||
         x_row_major.size() != n_rows * n_cols || y.size() != n_rows ||
         out_beta.size() < n_cols) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "Gamma GLM IRLS requires n_rows >= n_cols >= 1 and matching spans",
-            static_cast<Real>(n_rows),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="Gamma GLM IRLS requires n_rows >= n_cols >= 1 and matching spans",
+            .diagnostic_value=static_cast<Real>(n_rows),
         });
     }
     for (Real yi : y) {
         if (!std::isfinite(yi) || yi <= 0.0) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "Gamma GLM response y_i must be finite and strictly positive",
-                yi,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="Gamma GLM response y_i must be finite and strictly positive",
+                .diagnostic_value=yi,
             });
         }
     }
@@ -524,9 +526,9 @@ PlanResult<GammaGlmFitResult> fit_gamma_glm_irls_qr(
     auto next_beta_res = scratch.allocate<Real>(n_cols);
     if (!a_res || !z_res || !next_beta_res) {
         return std::unexpected(PlanError{
-            PlanErrorCode::ArenaExhausted,
-            "Gamma GLM IRLS exhausted scratch arena",
-            static_cast<Real>(n_rows * n_cols),
+            .code=PlanErrorCode::ArenaExhausted,
+            .context="Gamma GLM IRLS exhausted scratch arena",
+            .diagnostic_value=static_cast<Real>(n_rows * n_cols),
         });
     }
     auto a_work = *a_res;
@@ -581,18 +583,18 @@ PlanResult<GammaGlmFitResult> fit_gamma_glm_irls_qr(
 PlanResult<Real> duan_smearing_factor(std::span<const Real> log_residuals) noexcept {
     if (log_residuals.empty()) {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "duan_smearing_factor requires at least one residual",
-            0.0,
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="duan_smearing_factor requires at least one residual",
+            .diagnostic_value=0.0,
         });
     }
     Real sum_expm1 = 0.0;
     for (Real r : log_residuals) {
         if (!std::isfinite(r)) {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "duan_smearing_factor received non-finite residual",
-                r,
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="duan_smearing_factor received non-finite residual",
+                .diagnostic_value=r,
             });
         }
         // Summing expm1(r) preserves precision when residuals are near zero.
@@ -604,9 +606,9 @@ PlanResult<Real> duan_smearing_factor(std::span<const Real> log_residuals) noexc
 PlanResult<Real> lognormal_retransform(Real log_mu, Real sigma_sq) noexcept {
     if (!std::isfinite(log_mu) || !std::isfinite(sigma_sq) || sigma_sq < 0.0) {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "lognormal_retransform requires finite log_mu and sigma_sq >= 0",
-            sigma_sq,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="lognormal_retransform requires finite log_mu and sigma_sq >= 0",
+            .diagnostic_value=sigma_sq,
         });
     }
     return std::exp(log_mu + 0.5 * sigma_sq);

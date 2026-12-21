@@ -1,0 +1,36 @@
+CompileFlags:
+  Add:
+    - -std=c++23
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+    - -Wold-style-cast
+    - -Wcast-qual
+    - -Wconversion
+    - -Wsign-conversion
+    - -Wshadow
+    - -Wnon-virtual-dtor
+    - -Woverloaded-virtual
+    - -Wnull-dereference
+    - -Wformat=2
+    - -Wunsafe-buffer-usage
+    - -Wdangling
+    - -Wdangling-gsl
+    - -Wreturn-stack-address
+    - -Wthread-safety
+    - -Wthread-safety-negative
+    - -Wfunction-effects
+    - -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST
+    - -D_GLIBCXX_ASSERTIONS
+    - -Wlifetime-safety
+  Remove:
+    - -std=gnu++*
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true

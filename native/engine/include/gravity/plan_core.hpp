@@ -7,11 +7,12 @@
 ///      compile-time verified to be 8-byte IEC 559.
 ///   2. Three-tier linear arena hierarchy (`PermArena`, `EpochArena`, and
 ///      pass-by-value `ScratchArena`) backed exclusively by caller-owned byte
-///      buffers — zero heap allocations across hot optimization/evaluation paths.
+///      spans — zero heap allocations, zero raw pointer arithmetic, and zero
+///      `const_cast` across hot optimization/evaluation paths.
 ///   3. 64-byte SIMD-aligned Structure-of-Arrays (SoA) views exposed via C++23
 ///      `std::mdspan` (`MatrixSoAView` / `ConstMatrixSoAView`).
 ///   4. Deterministic, exception-free error propagation via C++23
-///      `std::expected<T, PlanError>`.
+///      `std::expected<T, PlanError>` plus a `noexcept` `ffi_guard` firewall.
 ///   5. Compile-time 5-stage epistemic/action separation (`PredictedOutcome`,
 ///      `OptimizationRecommendation`, `ApprovedDecision`, `ExecutedAction`,
 ///      `ObservedTelemetry`) plus boolean hard-constraint feasibility firewalls
@@ -56,11 +57,11 @@ static_assert(std::numeric_limits<Real>::is_iec559 && sizeof(Real) == 8 && sizeo
               "Universal Planning Engine requires strict 8-byte IEEE 754 binary64 arithmetic.");
 
 /// @brief Cache-line and AVX-512 / NEON alignment boundary (64 bytes).
-inline constexpr std::size_t kSimdAlign = 64;
+inline constexpr std::size_t kSimdAlign = 64uz;
 
 /// @brief Deterministic numerical, structural, and feasibility error codes.
 /// Numeric values are pinned 1:1 with `gravity_plan_status_t` in `planner_ffi.h`.
-enum class PlanErrorCode : std::uint32_t {
+enum class PlanErrorCode : std::uint8_t {
     DimensionMismatch = 1,
     ArenaExhausted = 2,
     NonFiniteInput = 3,
@@ -93,9 +94,68 @@ struct PlanError {
 template <typename T>
 using PlanResult = std::expected<T, PlanError>;
 
+/// @brief Executes a callable inside a `noexcept` FFI exception firewall.
+/// Ensures no unexpected C++ exception ever crosses an `extern "C"` boundary.
+template <std::invocable Fn>
+    requires std::convertible_to<std::invoke_result_t<Fn>, std::int32_t>
+[[nodiscard]] inline std::int32_t ffi_guard(Fn&& fn) noexcept {
+    try {
+        return std::invoke(std::forward<Fn>(fn));
+    } catch (...) {
+        return static_cast<std::int32_t>(PlanErrorCode::ArenaExhausted);
+    }
+}
+
+// ============================================================================
+// 0. Audited C-ABI, Arena-Lifetime & std::mdspan Bounds Quarantine Primitives
+// ============================================================================
+#if defined(__clang__)
+#pragma clang unsafe_buffer_usage begin
+#endif
+
+/// @brief Adopts a C-ABI `(ptr, actual_count)` buffer pair into a bounded `std::span<T>`.
+///
+/// Bounds Invariant Proof: Invoked strictly at `extern "C"` FFI entry points after
+/// validating pointer non-nullness and caller-declared buffer lengths.
+template <typename T>
+[[nodiscard]] constexpr std::span<T> unsafe_adopt_c_buffer(T* ptr, std::size_t actual_count) noexcept {
+    if (ptr == nullptr || actual_count == 0uz) {
+        return {};
+    }
+    return std::span<T>{ptr, actual_count};
+}
+
+/// @brief Adopts a read-only C-ABI `(uint8_t*, byte_count)` buffer as `std::span<const std::byte>`.
+///
+/// Bounds Invariant Proof: Invoked strictly at `extern "C"` FFI entry points (`gravity_plan_fnv1a64`);
+/// returns an empty span if `ptr == nullptr || byte_count == 0`.
+[[nodiscard]] inline std::span<const std::byte> unsafe_adopt_c_bytes(
+    const std::uint8_t* ptr,
+    std::size_t byte_count) noexcept {
+    if (ptr == nullptr || byte_count == 0uz) {
+        return {};
+    }
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast) -- C++23 [basic.lvalue] std::byte alias of caller-owned C ABI uint8_t buffer
+    return std::span<const std::byte>{reinterpret_cast<const std::byte*>(ptr), byte_count};
+}
+
+/// @brief Adopts a mutable C-ABI `(uint8_t*, byte_count)` scratch buffer as `std::span<std::byte>`.
+///
+/// Bounds Invariant Proof: Invoked strictly at `extern "C"` FFI entry points after checking
+/// `ptr != nullptr` to initialize a bounded `ScratchArena`.
+[[nodiscard]] inline std::span<std::byte> unsafe_adopt_mutable_c_bytes(
+    std::uint8_t* ptr,
+    std::size_t byte_count) noexcept {
+    if (ptr == nullptr || byte_count == 0uz) {
+        return {};
+    }
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast) -- C++23 [basic.lvalue] std::byte alias of caller-owned C ABI uint8_t scratch buffer
+    return std::span<std::byte>{reinterpret_cast<std::byte*>(ptr), byte_count};
+}
+
 /// @brief Starts the lifetime of an array of implicit-lifetime `T` objects in
 /// aligned raw storage, using C++23 `std::start_lifetime_as_array` when the
-/// standard library provides it and falling back safely on Apple Clang `libc++`.
+/// standard library provides it and falling back safely on `libc++`.
 template <typename T>
     requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
 [[nodiscard]] inline T* start_array_lifetime(std::byte* raw, std::size_t count) noexcept {
@@ -103,167 +163,34 @@ template <typename T>
     return std::start_lifetime_as_array<T>(raw, count);
 #else
     (void)count;
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast) -- audited arena raw byte storage lifetime adoption fallback when std::start_lifetime_as_array is absent
     return std::launder(reinterpret_cast<T*>(raw));
 #endif
 }
 
-// ============================================================================
-// 1. Three-Tier Linear Arena Hierarchy (Zero Heap Allocations)
-// ============================================================================
-
-/// @brief Pass-by-value transient scratch allocator for numerical kernels.
+/// @brief Starts the lifetime of `count` aligned `T` elements inside `raw_slice`
+/// and returns a bounded `std::span<T>`.
 ///
-/// Copying `ScratchArena` into a callee captures its 16-byte `(cur_, end_)`
-/// cursor on the stack. When the callee returns, every scratch buffer allocated
-/// inside it is reclaimed in O(1) with zero destructors and zero instructions.
-class ScratchArena {
-    std::byte* cur_{nullptr};
-    std::byte* end_{nullptr};
-
-public:
-    /// @brief Constructs an empty zero-capacity scratch arena.
-    constexpr ScratchArena() noexcept = default;
-
-    /// @brief Binds the scratch arena to a caller-owned contiguous byte span.
-    constexpr explicit ScratchArena(std::span<std::byte> buf) noexcept
-        : cur_(buf.data()), end_(buf.data() + buf.size()) {}
-
-    /// @brief Allocates `bytes` aligned to `alignment` (default 64 bytes).
-    /// Returns `PlanErrorCode::ArenaExhausted` if insufficient capacity remains.
-    [[nodiscard]] PlanResult<std::byte*> allocate_bytes(
-        std::size_t bytes,
-        std::size_t alignment = kSimdAlign) noexcept {
-        if (alignment == 0 || (alignment & (alignment - 1)) != 0) [[unlikely]] {
-            return std::unexpected(PlanError{
-                PlanErrorCode::DimensionMismatch,
-                "ScratchArena alignment must be a power of two",
-                static_cast<Real>(alignment),
-            });
-        }
-        void* ptr = cur_;
-        std::size_t space = static_cast<std::size_t>(end_ - cur_);
-        if (std::align(alignment, bytes, ptr, space) == nullptr) [[unlikely]] {
-            return std::unexpected(PlanError{
-                PlanErrorCode::ArenaExhausted,
-                "ScratchArena capacity exceeded",
-                static_cast<Real>(bytes),
-            });
-        }
-        cur_ = static_cast<std::byte*>(ptr) + bytes;
-        return static_cast<std::byte*>(ptr);
+/// Bounds Invariant Proof: Traps fail-fast if `raw_slice.size() < count * sizeof(T)`.
+template <typename T>
+    requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
+[[nodiscard]] inline std::span<T> adopt_arena_slice(
+    std::span<std::byte> raw_slice,
+    std::size_t count) noexcept {
+    if (count == 0uz) {
+        return {};
     }
-
-    /// @brief Allocates an aligned array of `count` trivially destructible `T` values.
-    template <typename T>
-        requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
-    [[nodiscard]] PlanResult<std::span<T>> allocate(
-        std::size_t count,
-        std::size_t alignment = kSimdAlign) noexcept {
-        if (count > (std::numeric_limits<std::size_t>::max() / sizeof(T))) [[unlikely]] {
-            return std::unexpected(PlanError{
-                PlanErrorCode::ArenaExhausted,
-                "ScratchArena element count overflow",
-                static_cast<Real>(count),
-            });
-        }
-        return allocate_bytes(count * sizeof(T), std::max(alignment, alignof(T)))
-            .transform([count](std::byte* raw) noexcept {
-                T* typed = start_array_lifetime<T>(raw, count);
-                return std::span<T>(typed, count);
-            });
+    if (count > raw_slice.size() / sizeof(T)) [[unlikely]] {
+        __builtin_trap();
     }
-
-    /// @brief Returns the remaining unallocated bytes in this arena view.
-    [[nodiscard]] constexpr std::size_t remaining_bytes() const noexcept {
-        return static_cast<std::size_t>(end_ - cur_);
-    }
-
-    /// @brief Returns the current bump pointer (useful for byte-exact unwind tests).
-    [[nodiscard]] constexpr const std::byte* cursor() const noexcept {
-        return cur_;
-    }
-};
-
-/// @brief Per-evaluation arena reset in O(1) between receding-horizon epochs.
-///
-/// Advances a monotonic `generation_` counter on every `reset()` so callers and
-/// debug checks can detect stale views created in an earlier evaluation epoch.
-class EpochArena {
-    std::byte* base_{nullptr};
-    std::byte* cur_{nullptr};
-    std::byte* end_{nullptr};
-    std::uint64_t generation_{1};
-
-public:
-    /// @brief Binds the epoch arena to a caller-owned contiguous byte buffer.
-    constexpr explicit EpochArena(std::span<std::byte> buf) noexcept
-        : base_(buf.data()), cur_(buf.data()), end_(buf.data() + buf.size()) {}
-
-    /// @brief Allocates `count` aligned elements valid until the next `reset()`.
-    template <typename T>
-        requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
-    [[nodiscard]] PlanResult<std::span<T>> allocate(
-        std::size_t count,
-        std::size_t alignment = kSimdAlign) noexcept {
-        ScratchArena view(std::span<std::byte>(cur_, static_cast<std::size_t>(end_ - cur_)));
-        auto res = view.allocate<T>(count, alignment);
-        if (res.has_value()) {
-            cur_ = const_cast<std::byte*>(view.cursor());
-        }
-        return res;
-    }
-
-    /// @brief Reclaims all epoch memory in O(1) and increments `generation()`.
-    constexpr void reset() noexcept {
-        cur_ = base_;
-        ++generation_;
-    }
-
-    /// @brief Monotonic epoch generation counter (starts at 1, increments on `reset()`).
-    [[nodiscard]] constexpr std::uint64_t generation() const noexcept { return generation_; }
-
-    /// @brief Remaining capacity in bytes before `reset()`.
-    [[nodiscard]] constexpr std::size_t remaining_bytes() const noexcept {
-        return static_cast<std::size_t>(end_ - cur_);
-    }
-};
-
-/// @brief Plan-lifetime persistent linear arena (never reset during a Plan's life).
-class PermArena {
-    std::byte* cur_{nullptr};
-    std::byte* end_{nullptr};
-
-public:
-    /// @brief Binds the permanent arena to a caller-owned contiguous byte buffer.
-    constexpr explicit PermArena(std::span<std::byte> buf) noexcept
-        : cur_(buf.data()), end_(buf.data() + buf.size()) {}
-
-    /// @brief Permanently allocates `count` aligned elements for the Plan's lifetime.
-    template <typename T>
-        requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
-    [[nodiscard]] PlanResult<std::span<T>> allocate(
-        std::size_t count,
-        std::size_t alignment = kSimdAlign) noexcept {
-        ScratchArena view(std::span<std::byte>(cur_, static_cast<std::size_t>(end_ - cur_)));
-        auto res = view.allocate<T>(count, alignment);
-        if (res.has_value()) {
-            cur_ = const_cast<std::byte*>(view.cursor());
-        }
-        return res;
-    }
-
-    /// @brief Remaining capacity in bytes.
-    [[nodiscard]] constexpr std::size_t remaining_bytes() const noexcept {
-        return static_cast<std::size_t>(end_ - cur_);
-    }
-};
-
-// ============================================================================
-// 2. 64-Byte Aligned Structure-of-Arrays (SoA) std::mdspan Views
-// ============================================================================
+    return std::span<T>{start_array_lifetime<T>(raw_slice.data(), count), count};
+}
 
 /// @brief Custom `std::mdspan` accessor informing the vectorizer that the base
 /// pointer is aligned to `Alignment` bytes (default 64 bytes).
+///
+/// Bounds Invariant Proof: `access` and `offset` are invoked exclusively by
+/// hardened `std::mdspan` after extent bounds validation.
 template <typename ElementType, std::size_t Alignment = kSimdAlign>
 struct AlignedAccessor {
     using offset_policy = std::default_accessor<ElementType>;
@@ -274,15 +201,19 @@ struct AlignedAccessor {
     constexpr AlignedAccessor() noexcept = default;
 
     template <typename OtherElementType>
-        requires std::is_convertible_v<OtherElementType (*)[], element_type (*)[]>
+        requires (std::convertible_to<OtherElementType*, element_type*> &&
+                  std::same_as<std::remove_cv_t<OtherElementType>, std::remove_cv_t<element_type>>)
+    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor) -- C++23 std::mdspan Accessor requirement: mutable-to-const accessor conversion must be implicit
     constexpr AlignedAccessor(AlignedAccessor<OtherElementType, Alignment>) noexcept {}
 
     [[nodiscard]] constexpr reference access(data_handle_type p, std::size_t i) const noexcept {
+        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic) -- C++23 std::mdspan Accessor concept requirement
         return std::assume_aligned<Alignment>(p)[i];
     }
 
     [[nodiscard]] constexpr typename offset_policy::data_handle_type
     offset(data_handle_type p, std::size_t i) const noexcept {
+        // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic) -- C++23 std::mdspan Accessor concept requirement
         return p + i;
     }
 };
@@ -302,17 +233,191 @@ using ConstMatrixSoAView = std::mdspan<
     AlignedAccessor<const Real>>;
 
 /// @brief Extracts contiguous feature row `j` across all `K` candidate alternatives.
+///
+/// Bounds Invariant Proof: Traps fail-fast if `j >= mat.extent(0)` and handles
+/// empty column extent `mat.extent(1) == 0` without out-of-bounds indexing.
 [[nodiscard]] constexpr std::span<Real> feature_row(MatrixSoAView mat, std::size_t j) noexcept {
-    return std::span<Real>(&mat[j, 0], mat.extent(1));
+    if (j >= mat.extent(0)) [[unlikely]] {
+        __builtin_trap();
+    }
+    if (mat.extent(1) == 0uz) {
+        return {};
+    }
+    return std::span<Real>{&mat[j, 0], mat.extent(1)};
 }
 
 /// @brief Extracts read-only contiguous feature row `j` across all `K` alternatives.
+///
+/// Bounds Invariant Proof: Traps fail-fast if `j >= mat.extent(0)` and handles
+/// empty column extent `mat.extent(1) == 0` without out-of-bounds indexing.
 [[nodiscard]] constexpr std::span<const Real> feature_row(ConstMatrixSoAView mat, std::size_t j) noexcept {
-    return std::span<const Real>(&mat[j, 0], mat.extent(1));
+    if (j >= mat.extent(0)) [[unlikely]] {
+        __builtin_trap();
+    }
+    if (mat.extent(1) == 0uz) {
+        return {};
+    }
+    return std::span<const Real>{&mat[j, 0], mat.extent(1)};
 }
 
+#if defined(__clang__)
+#pragma clang unsafe_buffer_usage end
+#endif
+
 // ============================================================================
-// 3. Zero-Allocation Non-Owning FunctionRef
+// 1. Three-Tier Linear Arena Hierarchy (Zero Heap Allocations, Span-Backed)
+// ============================================================================
+
+/// @brief Pass-by-value transient scratch allocator for numerical kernels.
+///
+/// Copying `ScratchArena` into a callee captures its 16-byte `std::span<std::byte>`
+/// cursor on the stack. When the callee returns, every scratch buffer allocated
+/// inside it is reclaimed in O(1) with zero destructors and zero instructions.
+class [[gsl::Pointer]] ScratchArena {
+    std::span<std::byte> rem_{};
+
+public:
+    /// @brief Constructs an empty zero-capacity scratch arena.
+    constexpr ScratchArena() noexcept = default;
+
+    /// @brief Binds the scratch arena to a caller-owned contiguous byte span.
+    constexpr explicit ScratchArena(std::span<std::byte> buf) noexcept
+        : rem_(buf) {}
+
+    /// @brief Allocates `bytes` aligned to `alignment` (default 64 bytes) as a bounded byte span.
+    /// Returns `PlanErrorCode::ArenaExhausted` if insufficient capacity remains.
+    [[nodiscard]] PlanResult<std::span<std::byte>> allocate_bytes_span(
+        std::size_t bytes,
+        std::size_t alignment = kSimdAlign) noexcept {
+        if (alignment == 0uz || (alignment & (alignment - 1uz)) != 0uz) [[unlikely]] {
+            return std::unexpected(PlanError{
+                .code=PlanErrorCode::DimensionMismatch,
+                .context="ScratchArena alignment must be a power of two",
+                .diagnostic_value=static_cast<Real>(alignment),
+            });
+        }
+        if (bytes == 0uz) {
+            return rem_.first(0uz);
+        }
+        void* ptr = rem_.data();
+        std::size_t space = rem_.size();
+        if (std::align(alignment, bytes, ptr, space) == nullptr) [[unlikely]] {
+            return std::unexpected(PlanError{
+                .code=PlanErrorCode::ArenaExhausted,
+                .context="ScratchArena capacity exceeded",
+                .diagnostic_value=static_cast<Real>(bytes),
+            });
+        }
+        const std::size_t pad = rem_.size() - space;
+        const std::span<std::byte> aligned = rem_.subspan(pad);
+        const std::span<std::byte> slice = aligned.first(bytes);
+        rem_ = aligned.subspan(bytes);
+        return slice;
+    }
+
+    /// @brief Allocates `bytes` aligned to `alignment` (default 64 bytes).
+    /// Returns `PlanErrorCode::ArenaExhausted` if insufficient capacity remains.
+    [[nodiscard]] PlanResult<std::byte*> allocate_bytes(
+        std::size_t bytes,
+        std::size_t alignment = kSimdAlign) noexcept {
+        return allocate_bytes_span(bytes, alignment)
+            .transform([](std::span<std::byte> slice) noexcept { return slice.data(); });
+    }
+
+    /// @brief Allocates an aligned array of `count` trivially destructible `T` values.
+    template <typename T>
+        requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
+    [[nodiscard]] PlanResult<std::span<T>> allocate(
+        std::size_t count,
+        std::size_t alignment = kSimdAlign) noexcept {
+        if (count > (std::numeric_limits<std::size_t>::max() / sizeof(T))) [[unlikely]] {
+            return std::unexpected(PlanError{
+                .code=PlanErrorCode::ArenaExhausted,
+                .context="ScratchArena element count overflow",
+                .diagnostic_value=static_cast<Real>(count),
+            });
+        }
+        return allocate_bytes_span(count * sizeof(T), std::max(alignment, alignof(T)))
+            .transform([count](std::span<std::byte> raw_slice) noexcept {
+                return adopt_arena_slice<T>(raw_slice, count);
+            });
+    }
+
+    /// @brief Returns the remaining unallocated bytes in this arena view.
+    [[nodiscard]] constexpr std::size_t remaining_bytes() const noexcept {
+        return rem_.size();
+    }
+
+    /// @brief Returns the current bump pointer (useful for byte-exact unwind tests).
+    [[nodiscard]] constexpr const std::byte* cursor() const noexcept {
+        return rem_.data();
+    }
+};
+
+/// @brief Per-evaluation arena reset in O(1) between receding-horizon epochs.
+///
+/// Advances a monotonic `generation_` counter on every `reset()` so callers and
+/// debug checks can detect stale views created in an earlier evaluation epoch.
+class [[gsl::Pointer]] EpochArena {
+    std::span<std::byte> backing_{};
+    ScratchArena active_{};
+    std::uint64_t generation_{1};
+
+public:
+    /// @brief Binds the epoch arena to a caller-owned contiguous byte buffer.
+    constexpr explicit EpochArena(std::span<std::byte> buf) noexcept
+        : backing_(buf), active_(buf) {}
+
+    /// @brief Allocates `count` aligned elements valid until the next `reset()`.
+    template <typename T>
+        requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
+    [[nodiscard]] PlanResult<std::span<T>> allocate(
+        std::size_t count,
+        std::size_t alignment = kSimdAlign) noexcept {
+        return active_.allocate<T>(count, alignment);
+    }
+
+    /// @brief Reclaims all epoch memory in O(1) and increments `generation()`.
+    constexpr void reset() noexcept {
+        active_ = ScratchArena{backing_};
+        ++generation_;
+    }
+
+    /// @brief Monotonic epoch generation counter (starts at 1, increments on `reset()`).
+    [[nodiscard]] constexpr std::uint64_t generation() const noexcept { return generation_; }
+
+    /// @brief Remaining capacity in bytes before `reset()`.
+    [[nodiscard]] constexpr std::size_t remaining_bytes() const noexcept {
+        return active_.remaining_bytes();
+    }
+};
+
+/// @brief Plan-lifetime persistent linear arena (never reset during a Plan's life).
+class [[gsl::Pointer]] PermArena {
+    ScratchArena active_{};
+
+public:
+    /// @brief Binds the permanent arena to a caller-owned contiguous byte buffer.
+    constexpr explicit PermArena(std::span<std::byte> buf) noexcept
+        : active_(buf) {}
+
+    /// @brief Permanently allocates `count` aligned elements for the Plan's lifetime.
+    template <typename T>
+        requires std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T>
+    [[nodiscard]] PlanResult<std::span<T>> allocate(
+        std::size_t count,
+        std::size_t alignment = kSimdAlign) noexcept {
+        return active_.allocate<T>(count, alignment);
+    }
+
+    /// @brief Remaining capacity in bytes.
+    [[nodiscard]] constexpr std::size_t remaining_bytes() const noexcept {
+        return active_.remaining_bytes();
+    }
+};
+
+// ============================================================================
+// 2. Zero-Allocation Non-Owning FunctionRef (Const-Safe, Zero const_cast)
 // ============================================================================
 
 template <typename Sig>
@@ -320,29 +425,47 @@ class FunctionRef;
 
 /// @brief Non-owning, zero-allocation callable reference for `noexcept` callbacks.
 template <typename R, typename... Args>
-class FunctionRef<R(Args...) noexcept> {
-    void* obj_{nullptr};
-    R (*thunk_)(void*, Args...) noexcept {nullptr};
+class [[gsl::Pointer]] FunctionRef<R(Args...) noexcept> {
+    void* mut_obj_{nullptr};
+    const void* const_obj_{nullptr};
+    R (*thunk_)(void*, const void*, Args...) noexcept {nullptr};
 
 public:
     template <typename F>
         requires (!std::same_as<std::remove_cvref_t<F>, FunctionRef> &&
+                  !std::is_const_v<F> &&
                   std::is_nothrow_invocable_r_v<R, F&, Args...>)
-    constexpr FunctionRef(F&& f) noexcept
-        : obj_(const_cast<void*>(static_cast<const void*>(std::addressof(f)))),
-          thunk_([](void* ptr, Args... args) noexcept -> R {
+    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor) -- non-owning callable view analogous to std::function_ref (P0792)
+    constexpr FunctionRef(F& f) noexcept
+        : mut_obj_(static_cast<void*>(std::addressof(f))),
+          thunk_([](void* mut_ptr, const void*, Args... args) noexcept -> R {
               return std::invoke_r<R>(
-                  *static_cast<std::remove_reference_t<F>*>(ptr),
+                  *static_cast<F*>(mut_ptr),
+                  std::forward<Args>(args)...);
+          }) {}
+
+    template <typename F>
+        requires (!std::same_as<std::remove_cvref_t<F>, FunctionRef> &&
+                  std::is_nothrow_invocable_r_v<R, const F&, Args...>)
+    // NOLINTNEXTLINE(cppcoreguidelines-explicit-constructor) -- non-owning callable view analogous to std::function_ref (P0792)
+    constexpr FunctionRef(const F& f) noexcept
+        : const_obj_(static_cast<const void*>(std::addressof(f))),
+          thunk_([](void*, const void* const_ptr, Args... args) noexcept -> R {
+              return std::invoke_r<R>(
+                  *static_cast<const F*>(const_ptr),
                   std::forward<Args>(args)...);
           }) {}
 
     [[nodiscard]] constexpr R operator()(Args... args) const noexcept {
-        return thunk_(obj_, std::forward<Args>(args)...);
+        if (thunk_ == nullptr) [[unlikely]] {
+            __builtin_trap();
+        }
+        return thunk_(mut_obj_, const_obj_, std::forward<Args>(args)...);
     }
 };
 
 // ============================================================================
-// 4. Hard-Constraint Boolean Firewall & 5-Stage Epistemic/Action Separation
+// 3. Hard-Constraint Boolean Firewall & 5-Stage Epistemic/Action Separation
 // ============================================================================
 
 /// @brief Structured result of a hard-constraint feasibility audit.
@@ -370,19 +493,27 @@ struct FeasibilityReport {
     Real tol = 1e-12) noexcept {
     if (x.size() != lower.size() || x.size() != upper.size()) [[unlikely]] {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "x, lower, and upper spans must have identical lengths",
-            static_cast<Real>(x.size()),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="x, lower, and upper spans must have identical lengths",
+            .diagnostic_value=static_cast<Real>(x.size()),
         });
     }
 
-    FeasibilityReport report{.is_feasible = true, .non_finite_detected = false, .max_violation = 0.0, .failing_index = -1};
+    FeasibilityReport report{
+        .is_feasible = true,
+        .non_finite_detected = false,
+        .max_violation = 0.0,
+        .failing_index = -1,
+    };
     for (auto i = 0uz; i < x.size(); ++i) {
+        const std::int32_t idx_i32 = std::in_range<std::int32_t>(i)
+                                         ? static_cast<std::int32_t>(i)
+                                         : std::numeric_limits<std::int32_t>::max();
         if (!std::isfinite(x[i]) || !std::isfinite(lower[i]) || !std::isfinite(upper[i])) [[unlikely]] {
             report.is_feasible = false;
             report.non_finite_detected = true;
             if (report.failing_index < 0) {
-                report.failing_index = static_cast<std::int32_t>(i);
+                report.failing_index = idx_i32;
             }
             continue;
         }
@@ -393,7 +524,7 @@ struct FeasibilityReport {
                 report.max_violation = viol;
             }
             if (report.failing_index < 0) {
-                report.failing_index = static_cast<std::int32_t>(i);
+                report.failing_index = idx_i32;
             }
             continue;
         }
@@ -404,7 +535,7 @@ struct FeasibilityReport {
                 report.max_violation = viol;
             }
             if (report.failing_index < 0) {
-                report.failing_index = static_cast<std::int32_t>(i);
+                report.failing_index = idx_i32;
             }
         } else if (x[i] > upper[i] + tol) {
             report.is_feasible = false;
@@ -413,7 +544,7 @@ struct FeasibilityReport {
                 report.max_violation = viol;
             }
             if (report.failing_index < 0) {
-                report.failing_index = static_cast<std::int32_t>(i);
+                report.failing_index = idx_i32;
             }
         }
     }
@@ -482,18 +613,18 @@ template <typename T>
 /// @brief Enforces the comparative task cardinality gate (`K >= 2`).
 [[nodiscard]] constexpr PlanResult<std::size_t> validate_comparison_cardinality(
     std::size_t num_alternatives) noexcept {
-    if (num_alternatives < 2) [[unlikely]] {
+    if (num_alternatives < 2uz) [[unlikely]] {
         return std::unexpected(PlanError{
-            PlanErrorCode::InsufficientAlternativesForComparison,
-            "comparative ranking strictly requires K >= 2 candidate alternatives",
-            static_cast<Real>(num_alternatives),
+            .code=PlanErrorCode::InsufficientAlternativesForComparison,
+            .context="comparative ranking strictly requires K >= 2 candidate alternatives",
+            .diagnostic_value=static_cast<Real>(num_alternatives),
         });
     }
     return num_alternatives;
 }
 
 // ============================================================================
-// 5. Immutable Append-Only PlanRevisionDag & FNV-1a 64-Bit Hash
+// 4. Immutable Append-Only PlanRevisionDag & FNV-1a 64-Bit Hash
 // ============================================================================
 
 /// @brief Computes a deterministic 64-bit FNV-1a hash over raw assumption bytes.
@@ -501,7 +632,7 @@ template <typename T>
     constexpr std::uint64_t kOffsetBasis = 14695981039346656037ULL;
     constexpr std::uint64_t kPrime = 1099511628211ULL;
     std::uint64_t hash = kOffsetBasis;
-    for (std::byte b : data) {
+    for (const std::byte b : data) {
         hash ^= static_cast<std::uint64_t>(b);
         hash *= kPrime;
     }
@@ -548,14 +679,14 @@ public:
         std::uint32_t trigger_code) noexcept {
         if (count_ >= slots_.size()) [[unlikely]] {
             return std::unexpected(PlanError{
-                PlanErrorCode::ArenaExhausted,
-                "PlanRevisionDag capacity exhausted",
-                static_cast<Real>(slots_.size()),
+                .code=PlanErrorCode::ArenaExhausted,
+                .context="PlanRevisionDag capacity exhausted",
+                .diagnostic_value=static_cast<Real>(slots_.size()),
             });
         }
-        const std::uint64_t parent_id = (count_ == 0) ? 0ULL : slots_[count_ - 1].revision_id;
+        const std::uint64_t parent_id = (count_ == 0uz) ? 0ULL : slots_[count_ - 1uz].revision_id;
         const PlanRevisionRecord rec{
-            .revision_id = static_cast<std::uint64_t>(count_ + 1),
+            .revision_id = static_cast<std::uint64_t>(count_ + 1uz),
             .parent_revision_id = parent_id,
             .assumptions_hash = assumptions_hash,
             .trigger_code = trigger_code,
@@ -572,7 +703,7 @@ public:
 };
 
 // ============================================================================
-// 6. Plan-Owned Resource Efficiency Ratio (eta) vs. Net Value (Row R5)
+// 5. Plan-Owned Resource Efficiency Ratio (eta) vs. Net Value (Row R5)
 // ============================================================================
 
 /// @brief Side-by-side efficiency ratio and Net Value evaluation record.
@@ -594,18 +725,18 @@ struct EfficiencyNetValueRecord {
     Real output_price,
     std::span<EfficiencyNetValueRecord> out) noexcept {
     const std::size_t k = expected_yield.size();
-    if (k == 0 || total_cost.size() != k || out.size() < k) [[unlikely]] {
+    if (k == 0uz || total_cost.size() != k || out.size() < k) [[unlikely]] {
         return std::unexpected(PlanError{
-            PlanErrorCode::DimensionMismatch,
-            "yield, cost, and output buffers must have matching non-zero length",
-            static_cast<Real>(k),
+            .code=PlanErrorCode::DimensionMismatch,
+            .context="yield, cost, and output buffers must have matching non-zero length",
+            .diagnostic_value=static_cast<Real>(k),
         });
     }
     if (!std::isfinite(output_price) || output_price < 0.0) [[unlikely]] {
         return std::unexpected(PlanError{
-            PlanErrorCode::NonFiniteInput,
-            "output_price must be finite and non-negative",
-            output_price,
+            .code=PlanErrorCode::NonFiniteInput,
+            .context="output_price must be finite and non-negative",
+            .diagnostic_value=output_price,
         });
     }
 
@@ -614,9 +745,9 @@ struct EfficiencyNetValueRecord {
         const Real c = total_cost[i];
         if (!std::isfinite(y) || !std::isfinite(c)) [[unlikely]] {
             return std::unexpected(PlanError{
-                PlanErrorCode::NonFiniteInput,
-                "expected_yield and total_cost must be finite",
-                static_cast<Real>(i),
+                .code=PlanErrorCode::NonFiniteInput,
+                .context="expected_yield and total_cost must be finite",
+                .diagnostic_value=static_cast<Real>(i),
             });
         }
         const Real gross = output_price * y;

@@ -100,7 +100,7 @@ struct RiskSummary {
 /// satisfying $U(0) = 0$ and $U(1) = 1$ (TEST_MAP U3).
 [[nodiscard]] PlanResult<Real> eval_keeney_raiffa_utility(
     std::span<const Real> k_weights,
-    Real K,
+    Real k_scale,
     std::span<const Real> single_attr_utils) noexcept;
 
 // ============================================================================

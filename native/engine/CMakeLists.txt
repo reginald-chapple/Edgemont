@@ -14,11 +14,16 @@ target_compile_features(gravity_planner_warnings INTERFACE cxx_std_23)
 
 if (MSVC)
     target_compile_options(gravity_planner_warnings INTERFACE
-        /W4 /WX /permissive- /Zc:__cplusplus /Zc:preprocessor /EHsc /utf-8 /fp:precise
+        /W4 /WX /sdl /permissive- /Zc:__cplusplus /Zc:preprocessor /Zc:inline
+        /EHsc /utf-8 /fp:precise /DNOMINMAX /DWIN32_LEAN_AND_MEAN
     )
 else()
     target_compile_options(gravity_planner_warnings INTERFACE
-        -Wall -Wextra -Wpedantic -Werror
+        -Wall -Wextra -Wpedantic
+        -Wconversion -Wsign-conversion -Wshadow
+        -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual
+        -Woverloaded-virtual -Wnull-dereference -Wformat=2
+        -Werror
         -fno-fast-math -ffp-contract=fast
     )
 endif()

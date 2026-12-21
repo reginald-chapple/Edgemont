@@ -29,11 +29,16 @@
  *   `__declspec(dllexport)` on Windows so only `WHEEL_API` symbols are exported.
  */
 
-#ifndef WHEEL_MATH_ABI_H
-#define WHEEL_MATH_ABI_H
+#pragma once
 
 #include <stddef.h>
 #include <stdint.h>
+
+#ifdef __cplusplus
+#  define WHEEL_NOEXCEPT noexcept
+#else
+#  define WHEEL_NOEXCEPT
+#endif
 
 #if defined(_WIN32) || defined(__CYGWIN__)
 #  if defined(WHEEL_MATH_EXPORTS)
@@ -68,6 +73,7 @@ typedef int32_t wheel_status_t;
 /**
  * @brief Named status code constants for `wheel_status_t`.
  */
+// NOLINTNEXTLINE(cppcoreguidelines-use-enum-class,performance-enum-size) -- C99 extern "C" ABI status constants paired with int32_t typedef
 enum wheel_status_code {
     /** Operation completed successfully and all output buffers are valid. */
     WHEEL_OK = 0,
@@ -113,7 +119,7 @@ typedef struct wheel_abi_version_t {
  *                         Must not be NULL.
  * @return `WHEEL_OK` on success, or `WHEEL_ERR_NULL_POINTER` if `out_version` is NULL.
  */
-WHEEL_API wheel_status_t WHEEL_CALL wheel_math_get_abi_version(wheel_abi_version_t* out_version);
+WHEEL_API wheel_status_t WHEEL_CALL wheel_math_get_abi_version(wheel_abi_version_t* out_version) WHEEL_NOEXCEPT;
 
 /**
  * @brief Returns a static, null-terminated UTF-8 diagnostic description for a status code.
@@ -121,10 +127,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_get_abi_version(wheel_abi_version
  * @param[in] status A `wheel_status_t` value returned by a Wheel Math function.
  * @return Pointer to a static read-only string literal (never NULL, never freed by caller).
  */
-WHEEL_API const char* WHEEL_CALL wheel_math_status_message(wheel_status_t status);
+WHEEL_API const char* WHEEL_CALL wheel_math_status_message(wheel_status_t status) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_ABI_H */

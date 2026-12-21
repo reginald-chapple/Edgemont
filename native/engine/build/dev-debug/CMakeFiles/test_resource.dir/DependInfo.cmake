@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/Users/reginaldchapple/Developer/Edgemont/native/engine/tests/test_resource.cpp" "CMakeFiles/test_resource.dir/tests/test_resource.cpp.o" "gcc" "CMakeFiles/test_resource.dir/tests/test_resource.cpp.o.d"
+  "/Users/reginaldchapple/Developer/cpp-skills/src/engine/tests/test_resource.cpp" "CMakeFiles/test_resource.dir/tests/test_resource.cpp.o" "gcc" "CMakeFiles/test_resource.dir/tests/test_resource.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -39,7 +39,7 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/
+cmake_ninja_workdir = /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan/
 
 #############################################
 # Utility command for Experimental
@@ -217,94 +217,112 @@ build ContinuousSubmit: phony CMakeFiles/ContinuousSubmit
 
 build cmake_object_order_depends_target_wheel_math: phony || .
 
-build CMakeFiles/wheel_math.dir/src/abi.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/abi.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/abi.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/abi.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/abi.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/coherence.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/coherence.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/coherence.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/coherence.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/coherence.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_ratings.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/sports_ratings.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_scores.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/sports_scores.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/elections.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/elections.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/elections.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/elections.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/elections.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/macro.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/macro.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/macro.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/macro.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/macro.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/assets.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/assets.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/assets.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/assets.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/assets.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/weather_counts.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/weather_counts.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
-build CMakeFiles/wheel_math.dir/src/odds.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/odds.cpp || cmake_object_order_depends_target_wheel_math
+build CMakeFiles/wheel_math.dir/src/odds.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/src/odds.cpp || cmake_object_order_depends_target_wheel_math
   CONFIG = Debug
   DEFINES = -DWHEEL_MATH_EXPORTS -DWHEEL_MATH_VERSION_MAJOR=0 -DWHEEL_MATH_VERSION_MINOR=1 -DWHEEL_MATH_VERSION_PATCH=0 -Dwheel_math_EXPORTS
   DEP_FILE = CMakeFiles/wheel_math.dir/src/odds.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 
@@ -326,8 +344,9 @@ build libwheel_math.0.1.0.dylib: CXX_SHARED_LIBRARY_LINKER__wheel_math_Debug CMa
   PRE_LINK = :
   SONAME = libwheel_math.0.dylib
   SONAME_FLAG = -install_name
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
   TARGET_FILE = libwheel_math.0.1.0.dylib
-  TARGET_PDB = wheel_math.dylib.dbg
+  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 
@@ -346,13 +365,15 @@ build libwheel_math.0.dylib libwheel_math.dylib: CMAKE_SYMLINK_LIBRARY libwheel_
 
 build cmake_object_order_depends_target_wheel_math_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_tests.dir/tests/test_abi.cpp.o: CXX_COMPILER__wheel_math_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_abi.cpp || cmake_object_order_depends_target_wheel_math_tests
+build CMakeFiles/wheel_math_tests.dir/tests/test_abi.cpp.o: CXX_COMPILER__wheel_math_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_abi.cpp || cmake_object_order_depends_target_wheel_math_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_tests.dir/tests/test_abi.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_tests.dir/
+  TARGET_PDB = wheel_math_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_tests.dir
 
 
@@ -367,12 +388,13 @@ build wheel_math_tests: CXX_EXECUTABLE_LINKER__wheel_math_tests_Debug CMakeFiles
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_tests.dir/
   TARGET_FILE = wheel_math_tests
-  TARGET_PDB = wheel_math_tests.dbg
+  TARGET_PDB = wheel_math_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_tests.dir
 
 # =============================================================================
@@ -384,13 +406,15 @@ build wheel_math_tests: CXX_EXECUTABLE_LINKER__wheel_math_tests_Debug CMakeFiles
 
 build cmake_object_order_depends_target_wheel_math_coherence_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_coherence_tests.dir/tests/test_coherence.cpp.o: CXX_COMPILER__wheel_math_coherence_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_coherence.cpp || cmake_object_order_depends_target_wheel_math_coherence_tests
+build CMakeFiles/wheel_math_coherence_tests.dir/tests/test_coherence.cpp.o: CXX_COMPILER__wheel_math_coherence_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_coherence.cpp || cmake_object_order_depends_target_wheel_math_coherence_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_coherence_tests.dir/tests/test_coherence.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_coherence_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_coherence_tests.dir/
+  TARGET_PDB = wheel_math_coherence_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
 
 
@@ -405,12 +429,13 @@ build wheel_math_coherence_tests: CXX_EXECUTABLE_LINKER__wheel_math_coherence_te
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_coherence_tests.dir/
   TARGET_FILE = wheel_math_coherence_tests
-  TARGET_PDB = wheel_math_coherence_tests.dbg
+  TARGET_PDB = wheel_math_coherence_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
 
 # =============================================================================
@@ -422,13 +447,15 @@ build wheel_math_coherence_tests: CXX_EXECUTABLE_LINKER__wheel_math_coherence_te
 
 build cmake_object_order_depends_target_wheel_math_sports_ratings_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_sports_ratings_tests.dir/tests/test_sports_ratings.cpp.o: CXX_COMPILER__wheel_math_sports_ratings_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_sports_ratings.cpp || cmake_object_order_depends_target_wheel_math_sports_ratings_tests
+build CMakeFiles/wheel_math_sports_ratings_tests.dir/tests/test_sports_ratings.cpp.o: CXX_COMPILER__wheel_math_sports_ratings_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_sports_ratings.cpp || cmake_object_order_depends_target_wheel_math_sports_ratings_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_sports_ratings_tests.dir/tests/test_sports_ratings.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_ratings_tests.dir/
+  TARGET_PDB = wheel_math_sports_ratings_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
 
 
@@ -443,12 +470,13 @@ build wheel_math_sports_ratings_tests: CXX_EXECUTABLE_LINKER__wheel_math_sports_
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_ratings_tests.dir/
   TARGET_FILE = wheel_math_sports_ratings_tests
-  TARGET_PDB = wheel_math_sports_ratings_tests.dbg
+  TARGET_PDB = wheel_math_sports_ratings_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
 
 # =============================================================================
@@ -460,13 +488,15 @@ build wheel_math_sports_ratings_tests: CXX_EXECUTABLE_LINKER__wheel_math_sports_
 
 build cmake_object_order_depends_target_wheel_math_sports_scores_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_sports_scores_tests.dir/tests/test_sports_scores.cpp.o: CXX_COMPILER__wheel_math_sports_scores_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_sports_scores.cpp || cmake_object_order_depends_target_wheel_math_sports_scores_tests
+build CMakeFiles/wheel_math_sports_scores_tests.dir/tests/test_sports_scores.cpp.o: CXX_COMPILER__wheel_math_sports_scores_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_sports_scores.cpp || cmake_object_order_depends_target_wheel_math_sports_scores_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_sports_scores_tests.dir/tests/test_sports_scores.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_scores_tests.dir/
+  TARGET_PDB = wheel_math_sports_scores_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
 
 
@@ -481,12 +511,13 @@ build wheel_math_sports_scores_tests: CXX_EXECUTABLE_LINKER__wheel_math_sports_s
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_scores_tests.dir/
   TARGET_FILE = wheel_math_sports_scores_tests
-  TARGET_PDB = wheel_math_sports_scores_tests.dbg
+  TARGET_PDB = wheel_math_sports_scores_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
 
 # =============================================================================
@@ -498,13 +529,15 @@ build wheel_math_sports_scores_tests: CXX_EXECUTABLE_LINKER__wheel_math_sports_s
 
 build cmake_object_order_depends_target_wheel_math_elections_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_elections_tests.dir/tests/test_elections.cpp.o: CXX_COMPILER__wheel_math_elections_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_elections.cpp || cmake_object_order_depends_target_wheel_math_elections_tests
+build CMakeFiles/wheel_math_elections_tests.dir/tests/test_elections.cpp.o: CXX_COMPILER__wheel_math_elections_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_elections.cpp || cmake_object_order_depends_target_wheel_math_elections_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_elections_tests.dir/tests/test_elections.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_elections_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_elections_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_elections_tests.dir/
+  TARGET_PDB = wheel_math_elections_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_elections_tests.dir
 
 
@@ -519,12 +552,13 @@ build wheel_math_elections_tests: CXX_EXECUTABLE_LINKER__wheel_math_elections_te
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_elections_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_elections_tests.dir/
   TARGET_FILE = wheel_math_elections_tests
-  TARGET_PDB = wheel_math_elections_tests.dbg
+  TARGET_PDB = wheel_math_elections_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_elections_tests.dir
 
 # =============================================================================
@@ -536,13 +570,15 @@ build wheel_math_elections_tests: CXX_EXECUTABLE_LINKER__wheel_math_elections_te
 
 build cmake_object_order_depends_target_wheel_math_macro_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_macro_tests.dir/tests/test_macro.cpp.o: CXX_COMPILER__wheel_math_macro_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_macro.cpp || cmake_object_order_depends_target_wheel_math_macro_tests
+build CMakeFiles/wheel_math_macro_tests.dir/tests/test_macro.cpp.o: CXX_COMPILER__wheel_math_macro_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_macro.cpp || cmake_object_order_depends_target_wheel_math_macro_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_macro_tests.dir/tests/test_macro.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_macro_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_macro_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_macro_tests.dir/
+  TARGET_PDB = wheel_math_macro_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_macro_tests.dir
 
 
@@ -557,12 +593,13 @@ build wheel_math_macro_tests: CXX_EXECUTABLE_LINKER__wheel_math_macro_tests_Debu
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_macro_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_macro_tests.dir/
   TARGET_FILE = wheel_math_macro_tests
-  TARGET_PDB = wheel_math_macro_tests.dbg
+  TARGET_PDB = wheel_math_macro_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_macro_tests.dir
 
 # =============================================================================
@@ -574,13 +611,15 @@ build wheel_math_macro_tests: CXX_EXECUTABLE_LINKER__wheel_math_macro_tests_Debu
 
 build cmake_object_order_depends_target_wheel_math_assets_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_assets_tests.dir/tests/test_assets.cpp.o: CXX_COMPILER__wheel_math_assets_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_assets.cpp || cmake_object_order_depends_target_wheel_math_assets_tests
+build CMakeFiles/wheel_math_assets_tests.dir/tests/test_assets.cpp.o: CXX_COMPILER__wheel_math_assets_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_assets.cpp || cmake_object_order_depends_target_wheel_math_assets_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_assets_tests.dir/tests/test_assets.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_assets_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_assets_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_assets_tests.dir/
+  TARGET_PDB = wheel_math_assets_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_assets_tests.dir
 
 
@@ -595,12 +634,13 @@ build wheel_math_assets_tests: CXX_EXECUTABLE_LINKER__wheel_math_assets_tests_De
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_assets_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_assets_tests.dir/
   TARGET_FILE = wheel_math_assets_tests
-  TARGET_PDB = wheel_math_assets_tests.dbg
+  TARGET_PDB = wheel_math_assets_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_assets_tests.dir
 
 # =============================================================================
@@ -612,13 +652,15 @@ build wheel_math_assets_tests: CXX_EXECUTABLE_LINKER__wheel_math_assets_tests_De
 
 build cmake_object_order_depends_target_wheel_math_weather_counts_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_weather_counts_tests.dir/tests/test_weather_counts.cpp.o: CXX_COMPILER__wheel_math_weather_counts_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_weather_counts.cpp || cmake_object_order_depends_target_wheel_math_weather_counts_tests
+build CMakeFiles/wheel_math_weather_counts_tests.dir/tests/test_weather_counts.cpp.o: CXX_COMPILER__wheel_math_weather_counts_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_weather_counts.cpp || cmake_object_order_depends_target_wheel_math_weather_counts_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_weather_counts_tests.dir/tests/test_weather_counts.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_weather_counts_tests.dir/
+  TARGET_PDB = wheel_math_weather_counts_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
 
 
@@ -633,12 +675,13 @@ build wheel_math_weather_counts_tests: CXX_EXECUTABLE_LINKER__wheel_math_weather
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_weather_counts_tests.dir/
   TARGET_FILE = wheel_math_weather_counts_tests
-  TARGET_PDB = wheel_math_weather_counts_tests.dbg
+  TARGET_PDB = wheel_math_weather_counts_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
 
 # =============================================================================
@@ -650,13 +693,15 @@ build wheel_math_weather_counts_tests: CXX_EXECUTABLE_LINKER__wheel_math_weather
 
 build cmake_object_order_depends_target_wheel_math_hardening_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_hardening_tests.dir/tests/test_hardening_and_concurrency.cpp.o: CXX_COMPILER__wheel_math_hardening_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_hardening_and_concurrency.cpp || cmake_object_order_depends_target_wheel_math_hardening_tests
+build CMakeFiles/wheel_math_hardening_tests.dir/tests/test_hardening_and_concurrency.cpp.o: CXX_COMPILER__wheel_math_hardening_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_hardening_and_concurrency.cpp || cmake_object_order_depends_target_wheel_math_hardening_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_hardening_tests.dir/tests/test_hardening_and_concurrency.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_hardening_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_hardening_tests.dir/
+  TARGET_PDB = wheel_math_hardening_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
 
 
@@ -671,12 +716,13 @@ build wheel_math_hardening_tests: CXX_EXECUTABLE_LINKER__wheel_math_hardening_te
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_hardening_tests.dir/
   TARGET_FILE = wheel_math_hardening_tests
-  TARGET_PDB = wheel_math_hardening_tests.dbg
+  TARGET_PDB = wheel_math_hardening_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
 
 # =============================================================================
@@ -688,13 +734,15 @@ build wheel_math_hardening_tests: CXX_EXECUTABLE_LINKER__wheel_math_hardening_te
 
 build cmake_object_order_depends_target_wheel_math_odds_tests: phony || cmake_object_order_depends_target_wheel_math
 
-build CMakeFiles/wheel_math_odds_tests.dir/tests/test_odds.cpp.o: CXX_COMPILER__wheel_math_odds_tests_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/tests/test_odds.cpp || cmake_object_order_depends_target_wheel_math_odds_tests
+build CMakeFiles/wheel_math_odds_tests.dir/tests/test_odds.cpp.o: CXX_COMPILER__wheel_math_odds_tests_unscanned_Debug /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/tests/test_odds.cpp || cmake_object_order_depends_target_wheel_math_odds_tests
   CONFIG = Debug
   DEP_FILE = CMakeFiles/wheel_math_odds_tests.dir/tests/test_odds.cpp.o.d
-  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
-  INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
+  FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -std=c++23 -arch arm64 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Wcast-qual -Woverloaded-virtual -Wnull-dereference -Wformat=2 -fno-fast-math -Werror
+  INCLUDES = -I/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_odds_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_odds_tests.dir/tests
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_odds_tests.dir/
+  TARGET_PDB = wheel_math_odds_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_odds_tests.dir
 
 
@@ -709,12 +757,13 @@ build wheel_math_odds_tests: CXX_EXECUTABLE_LINKER__wheel_math_odds_tests_Debug 
   CONFIG = Debug
   FLAGS = -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -g -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined
-  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
+  LINK_LIBRARIES = -Wl,-rpath,/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan  libwheel_math.0.1.0.dylib
   OBJECT_DIR = CMakeFiles/wheel_math_odds_tests.dir
   POST_BUILD = :
   PRE_LINK = :
+  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_odds_tests.dir/
   TARGET_FILE = wheel_math_odds_tests
-  TARGET_PDB = wheel_math_odds_tests.dbg
+  TARGET_PDB = wheel_math_odds_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_odds_tests.dir
 
 
@@ -722,7 +771,7 @@ build wheel_math_odds_tests: CXX_EXECUTABLE_LINKER__wheel_math_odds_tests_Debug 
 # Utility command for test
 
 build CMakeFiles/test.util: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest
   DESC = Running tests...
   pool = console
   restat = 1
@@ -734,7 +783,7 @@ build test: phony CMakeFiles/test.util
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ccmake -S/Users/reginaldchapple/Developer/Edgemont/native/wheel_math -B/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ccmake -S/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math -B/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -746,7 +795,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/cmake --regenerate-during-build -S/Users/reginaldchapple/Developer/Edgemont/native/wheel_math -B/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/cmake --regenerate-during-build -S/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math -B/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -758,7 +807,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 # Custom command for CMakeFiles/Experimental
 
 build CMakeFiles/Experimental | ${cmake_ninja_workdir}CMakeFiles/Experimental: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -766,7 +815,7 @@ build CMakeFiles/Experimental | ${cmake_ninja_workdir}CMakeFiles/Experimental: C
 # Custom command for CMakeFiles/Nightly
 
 build CMakeFiles/Nightly | ${cmake_ninja_workdir}CMakeFiles/Nightly: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -774,7 +823,7 @@ build CMakeFiles/Nightly | ${cmake_ninja_workdir}CMakeFiles/Nightly: CUSTOM_COMM
 # Custom command for CMakeFiles/Continuous
 
 build CMakeFiles/Continuous | ${cmake_ninja_workdir}CMakeFiles/Continuous: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -782,7 +831,7 @@ build CMakeFiles/Continuous | ${cmake_ninja_workdir}CMakeFiles/Continuous: CUSTO
 # Custom command for CMakeFiles/NightlyMemoryCheck
 
 build CMakeFiles/NightlyMemoryCheck | ${cmake_ninja_workdir}CMakeFiles/NightlyMemoryCheck: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=NightlyMemoryCheck -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=NightlyMemoryCheck -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -790,7 +839,7 @@ build CMakeFiles/NightlyMemoryCheck | ${cmake_ninja_workdir}CMakeFiles/NightlyMe
 # Custom command for CMakeFiles/NightlyStart
 
 build CMakeFiles/NightlyStart | ${cmake_ninja_workdir}CMakeFiles/NightlyStart: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Start -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Start -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -798,7 +847,7 @@ build CMakeFiles/NightlyStart | ${cmake_ninja_workdir}CMakeFiles/NightlyStart: C
 # Custom command for CMakeFiles/NightlyUpdate
 
 build CMakeFiles/NightlyUpdate | ${cmake_ninja_workdir}CMakeFiles/NightlyUpdate: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Update -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Update -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -806,7 +855,7 @@ build CMakeFiles/NightlyUpdate | ${cmake_ninja_workdir}CMakeFiles/NightlyUpdate:
 # Custom command for CMakeFiles/NightlyConfigure
 
 build CMakeFiles/NightlyConfigure | ${cmake_ninja_workdir}CMakeFiles/NightlyConfigure: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Configure -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Configure -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -814,7 +863,7 @@ build CMakeFiles/NightlyConfigure | ${cmake_ninja_workdir}CMakeFiles/NightlyConf
 # Custom command for CMakeFiles/NightlyBuild
 
 build CMakeFiles/NightlyBuild | ${cmake_ninja_workdir}CMakeFiles/NightlyBuild: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Build -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Build -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -822,7 +871,7 @@ build CMakeFiles/NightlyBuild | ${cmake_ninja_workdir}CMakeFiles/NightlyBuild: C
 # Custom command for CMakeFiles/NightlyTest
 
 build CMakeFiles/NightlyTest | ${cmake_ninja_workdir}CMakeFiles/NightlyTest: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Test -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Test -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -830,7 +879,7 @@ build CMakeFiles/NightlyTest | ${cmake_ninja_workdir}CMakeFiles/NightlyTest: CUS
 # Custom command for CMakeFiles/NightlyCoverage
 
 build CMakeFiles/NightlyCoverage | ${cmake_ninja_workdir}CMakeFiles/NightlyCoverage: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Coverage -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Coverage -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -838,7 +887,7 @@ build CMakeFiles/NightlyCoverage | ${cmake_ninja_workdir}CMakeFiles/NightlyCover
 # Custom command for CMakeFiles/NightlyMemCheck
 
 build CMakeFiles/NightlyMemCheck | ${cmake_ninja_workdir}CMakeFiles/NightlyMemCheck: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=MemCheck -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=MemCheck -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -846,7 +895,7 @@ build CMakeFiles/NightlyMemCheck | ${cmake_ninja_workdir}CMakeFiles/NightlyMemCh
 # Custom command for CMakeFiles/NightlySubmit
 
 build CMakeFiles/NightlySubmit | ${cmake_ninja_workdir}CMakeFiles/NightlySubmit: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Submit -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Nightly -DACTIONS=Submit -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -854,7 +903,7 @@ build CMakeFiles/NightlySubmit | ${cmake_ninja_workdir}CMakeFiles/NightlySubmit:
 # Custom command for CMakeFiles/ExperimentalStart
 
 build CMakeFiles/ExperimentalStart | ${cmake_ninja_workdir}CMakeFiles/ExperimentalStart: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Start -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Start -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -862,7 +911,7 @@ build CMakeFiles/ExperimentalStart | ${cmake_ninja_workdir}CMakeFiles/Experiment
 # Custom command for CMakeFiles/ExperimentalUpdate
 
 build CMakeFiles/ExperimentalUpdate | ${cmake_ninja_workdir}CMakeFiles/ExperimentalUpdate: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Update -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Update -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -870,7 +919,7 @@ build CMakeFiles/ExperimentalUpdate | ${cmake_ninja_workdir}CMakeFiles/Experimen
 # Custom command for CMakeFiles/ExperimentalConfigure
 
 build CMakeFiles/ExperimentalConfigure | ${cmake_ninja_workdir}CMakeFiles/ExperimentalConfigure: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Configure -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Configure -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -878,7 +927,7 @@ build CMakeFiles/ExperimentalConfigure | ${cmake_ninja_workdir}CMakeFiles/Experi
 # Custom command for CMakeFiles/ExperimentalBuild
 
 build CMakeFiles/ExperimentalBuild | ${cmake_ninja_workdir}CMakeFiles/ExperimentalBuild: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Build -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Build -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -886,7 +935,7 @@ build CMakeFiles/ExperimentalBuild | ${cmake_ninja_workdir}CMakeFiles/Experiment
 # Custom command for CMakeFiles/ExperimentalTest
 
 build CMakeFiles/ExperimentalTest | ${cmake_ninja_workdir}CMakeFiles/ExperimentalTest: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Test -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Test -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -894,7 +943,7 @@ build CMakeFiles/ExperimentalTest | ${cmake_ninja_workdir}CMakeFiles/Experimenta
 # Custom command for CMakeFiles/ExperimentalCoverage
 
 build CMakeFiles/ExperimentalCoverage | ${cmake_ninja_workdir}CMakeFiles/ExperimentalCoverage: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Coverage -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Coverage -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -902,7 +951,7 @@ build CMakeFiles/ExperimentalCoverage | ${cmake_ninja_workdir}CMakeFiles/Experim
 # Custom command for CMakeFiles/ExperimentalMemCheck
 
 build CMakeFiles/ExperimentalMemCheck | ${cmake_ninja_workdir}CMakeFiles/ExperimentalMemCheck: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=MemCheck -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=MemCheck -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -910,7 +959,7 @@ build CMakeFiles/ExperimentalMemCheck | ${cmake_ninja_workdir}CMakeFiles/Experim
 # Custom command for CMakeFiles/ExperimentalSubmit
 
 build CMakeFiles/ExperimentalSubmit | ${cmake_ninja_workdir}CMakeFiles/ExperimentalSubmit: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Submit -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Experimental -DACTIONS=Submit -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -918,7 +967,7 @@ build CMakeFiles/ExperimentalSubmit | ${cmake_ninja_workdir}CMakeFiles/Experimen
 # Custom command for CMakeFiles/ContinuousStart
 
 build CMakeFiles/ContinuousStart | ${cmake_ninja_workdir}CMakeFiles/ContinuousStart: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Start -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Start -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -926,7 +975,7 @@ build CMakeFiles/ContinuousStart | ${cmake_ninja_workdir}CMakeFiles/ContinuousSt
 # Custom command for CMakeFiles/ContinuousUpdate
 
 build CMakeFiles/ContinuousUpdate | ${cmake_ninja_workdir}CMakeFiles/ContinuousUpdate: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Update -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Update -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -934,7 +983,7 @@ build CMakeFiles/ContinuousUpdate | ${cmake_ninja_workdir}CMakeFiles/ContinuousU
 # Custom command for CMakeFiles/ContinuousConfigure
 
 build CMakeFiles/ContinuousConfigure | ${cmake_ninja_workdir}CMakeFiles/ContinuousConfigure: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Configure -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Configure -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -942,7 +991,7 @@ build CMakeFiles/ContinuousConfigure | ${cmake_ninja_workdir}CMakeFiles/Continuo
 # Custom command for CMakeFiles/ContinuousBuild
 
 build CMakeFiles/ContinuousBuild | ${cmake_ninja_workdir}CMakeFiles/ContinuousBuild: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Build -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Build -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -950,7 +999,7 @@ build CMakeFiles/ContinuousBuild | ${cmake_ninja_workdir}CMakeFiles/ContinuousBu
 # Custom command for CMakeFiles/ContinuousTest
 
 build CMakeFiles/ContinuousTest | ${cmake_ninja_workdir}CMakeFiles/ContinuousTest: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Test -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Test -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -958,7 +1007,7 @@ build CMakeFiles/ContinuousTest | ${cmake_ninja_workdir}CMakeFiles/ContinuousTes
 # Custom command for CMakeFiles/ContinuousCoverage
 
 build CMakeFiles/ContinuousCoverage | ${cmake_ninja_workdir}CMakeFiles/ContinuousCoverage: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Coverage -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Coverage -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -966,7 +1015,7 @@ build CMakeFiles/ContinuousCoverage | ${cmake_ninja_workdir}CMakeFiles/Continuou
 # Custom command for CMakeFiles/ContinuousMemCheck
 
 build CMakeFiles/ContinuousMemCheck | ${cmake_ninja_workdir}CMakeFiles/ContinuousMemCheck: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=MemCheck -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=MemCheck -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 
@@ -974,7 +1023,7 @@ build CMakeFiles/ContinuousMemCheck | ${cmake_ninja_workdir}CMakeFiles/Continuou
 # Custom command for CMakeFiles/ContinuousSubmit
 
 build CMakeFiles/ContinuousSubmit | ${cmake_ninja_workdir}CMakeFiles/ContinuousSubmit: CUSTOM_COMMAND
-  COMMAND = cd /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Submit -S CMakeFiles/CTestScript.cmake -V
+  COMMAND = cd /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan && /opt/homebrew/bin/ctest -DMODEL=Continuous -DACTIONS=Submit -S CMakeFiles/CTestScript.cmake -V
   pool = console
 
 # =============================================================================
@@ -988,7 +1037,7 @@ build wheel_math: phony libwheel_math.dylib
 # =============================================================================
 
 #############################################
-# Folder: /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan
+# Folder: /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan
 
 build all: phony libwheel_math.dylib wheel_math_tests wheel_math_coherence_tests wheel_math_sports_ratings_tests wheel_math_sports_scores_tests wheel_math_elections_tests wheel_math_macro_tests wheel_math_assets_tests wheel_math_weather_counts_tests wheel_math_hardening_tests wheel_math_odds_tests
 
@@ -999,14 +1048,14 @@ build all: phony libwheel_math.dylib wheel_math_tests wheel_math_coherence_tests
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/cmake_install.cmake /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CTestTestfile.cmake: RERUN_CMAKE | /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake
+build build.ninja /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan/cmake_install.cmake /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan/CTestTestfile.cmake: RERUN_CMAKE | /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXCompiler.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeCompilerIdDetection.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake /opt/homebrew/share/cmake/Modules/CMakeSystem.cmake.in /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCompilerCommon.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake /opt/homebrew/share/cmake/Modules/Internal/FeatureTesting.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Determine-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake: phony
+build /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXCompiler.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeCompilerIdDetection.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake /opt/homebrew/share/cmake/Modules/CMakeSystem.cmake.in /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCompilerCommon.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake /opt/homebrew/share/cmake/Modules/Internal/FeatureTesting.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Determine-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake: phony
 
 
 #############################################

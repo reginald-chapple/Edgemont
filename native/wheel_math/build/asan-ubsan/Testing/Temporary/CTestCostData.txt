@@ -1,11 +1,11 @@
-wheel_math_abi_tests 2 0.00668652
-wheel_math_coherence_tests 2 0.00622154
-wheel_math_sports_ratings_tests 2 0.00621625
-wheel_math_sports_scores_tests 2 0.0062059
-wheel_math_elections_tests 2 0.0123266
-wheel_math_macro_tests 2 0.00609915
-wheel_math_assets_tests 2 0.00570365
-wheel_math_weather_counts_tests 2 0.00609308
-wheel_math_hardening_tests 2 0.0108734
-wheel_math_odds_tests 2 0.00604546
+wheel_math_abi_tests 4 0.00269051
+wheel_math_coherence_tests 4 0.00275118
+wheel_math_sports_ratings_tests 4 0.00269019
+wheel_math_sports_scores_tests 4 0.00274749
+wheel_math_elections_tests 4 0.00569285
+wheel_math_macro_tests 4 0.00267316
+wheel_math_assets_tests 4 0.00261276
+wheel_math_weather_counts_tests 4 0.00258815
+wheel_math_hardening_tests 4 0.00486404
+wheel_math_odds_tests 4 0.00276473
 ---

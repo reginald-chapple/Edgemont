@@ -1,0 +1,19 @@
+{
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--function-arg-placeholders=true",
+    "--compile-commands-dir=${workspaceFolder}/build/debug-strict"
+  ],
+  "cmake.exportCompileCommandsFile": true,
+  "cmake.useCMakePresets": "always",
+  "editor.formatOnSave": true,
+  "files.associations": {
+    "*.hpp": "cpp",
+    "*.ixx": "cpp",
+    "*.cppm": "cpp"
+  }
+}

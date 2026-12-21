@@ -22,25 +22,43 @@ namespace {
 // Compile-time guard verifying Boost.Math headers are genuinely linked into the build.
 static_assert(BOOST_VERSION >= 107500, "Wheel Math requires Boost >= 1.75.0");
 
+#if defined(WHEEL_MATH_VERSION_MAJOR)
+constexpr std::uint32_t abi_version_major = static_cast<std::uint32_t>(WHEEL_MATH_VERSION_MAJOR);
+#else
+constexpr std::uint32_t abi_version_major = 0U;
+#endif
+
+#if defined(WHEEL_MATH_VERSION_MINOR)
+constexpr std::uint32_t abi_version_minor = static_cast<std::uint32_t>(WHEEL_MATH_VERSION_MINOR);
+#else
+constexpr std::uint32_t abi_version_minor = 1U;
+#endif
+
+#if defined(WHEEL_MATH_VERSION_PATCH)
+constexpr std::uint32_t abi_version_patch = static_cast<std::uint32_t>(WHEEL_MATH_VERSION_PATCH);
+#else
+constexpr std::uint32_t abi_version_patch = 0U;
+#endif
+
 } // namespace
 
 extern "C" {
 
-WHEEL_API wheel_status_t WHEEL_CALL wheel_math_get_abi_version(wheel_abi_version_t* out_version) {
+WHEEL_API wheel_status_t WHEEL_CALL wheel_math_get_abi_version(wheel_abi_version_t* out_version) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([out_version]() -> wheel_status_t {
         if (out_version == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
 
-        out_version->major = static_cast<uint32_t>(WHEEL_MATH_VERSION_MAJOR);
-        out_version->minor = static_cast<uint32_t>(WHEEL_MATH_VERSION_MINOR);
-        out_version->patch = static_cast<uint32_t>(WHEEL_MATH_VERSION_PATCH);
-        out_version->boost_version = static_cast<uint32_t>(BOOST_VERSION);
+        out_version->major = abi_version_major;
+        out_version->minor = abi_version_minor;
+        out_version->patch = abi_version_patch;
+        out_version->boost_version = static_cast<std::uint32_t>(BOOST_VERSION);
         return WHEEL_OK;
     });
 }
 
-WHEEL_API const char* WHEEL_CALL wheel_math_status_message(wheel_status_t status) {
+WHEEL_API const char* WHEEL_CALL wheel_math_status_message(wheel_status_t status) WHEEL_NOEXCEPT {
     switch (status) {
         case WHEEL_OK:
             return "Success";

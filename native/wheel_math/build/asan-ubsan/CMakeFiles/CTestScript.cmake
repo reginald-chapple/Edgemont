@@ -5,8 +5,8 @@
 cmake_minimum_required(VERSION 4.4.5)
 
 # CTest Start Step
-set(CTEST_SOURCE_DIRECTORY "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math")
-set(CTEST_BINARY_DIRECTORY "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan")
+set(CTEST_SOURCE_DIRECTORY "/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math")
+set(CTEST_BINARY_DIRECTORY "/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan")
 
 # CTest Update Step
 set(CTEST_UPDATE_COMMAND "")

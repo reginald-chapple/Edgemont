@@ -17,8 +17,10 @@
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <limits>
 #include <span>
+#include <utility>
 
 namespace {
 
@@ -27,6 +29,9 @@ using wheel::math::detail::is_finite;
 using wheel::math::detail::is_non_negative_finite;
 using wheel::math::detail::is_positive_finite;
 using wheel::math::detail::is_probability_closed;
+using wheel::math::detail::NeumaierSum;
+using wheel::math::detail::neumaier_sum;
+using wheel::math::detail::unsafe_adopt_c_buffer;
 
 // Compile-time ABI layout proofs for blittable .NET [LibraryImport] structs.
 static_assert(std::is_standard_layout_v<wheel_effective_quote_t>);
@@ -37,35 +42,6 @@ static_assert(std::is_standard_layout_v<wheel_kelly_config_t>);
 static_assert(std::is_trivially_copyable_v<wheel_kelly_config_t>);
 static_assert(std::is_standard_layout_v<wheel_kelly_report_t>);
 static_assert(std::is_trivially_copyable_v<wheel_kelly_report_t>);
-
-/// @brief Neumaier compensated floating-point accumulator (zero-overhead).
-struct NeumaierSum {
-    double sum{0.0};
-    double comp{0.0};
-
-    constexpr void add(double x) noexcept {
-        const double t = sum + x;
-        if (std::abs(sum) >= std::abs(x)) {
-            comp += (sum - t) + x;
-        } else {
-            comp += (x - t) + sum;
-        }
-        sum = t;
-    }
-
-    [[nodiscard]] constexpr double finish() const noexcept {
-        return sum + comp;
-    }
-};
-
-/// @brief Computes Neumaier compensated sum over a contiguous span.
-[[nodiscard]] double neumaier_sum(std::span<const double> values) noexcept {
-    NeumaierSum acc;
-    for (const double v : values) {
-        acc.add(v);
-    }
-    return acc.finish();
-}
 
 /// @brief Internal fee-adjusted effective bid/ask kernel without FFI wrapper overhead.
 [[nodiscard]] wheel_status_t compute_effective_bid_ask(
@@ -115,35 +91,33 @@ struct NeumaierSum {
     std::span<double> scratch,
     double eps) noexcept {
     const size_t n = buf.size();
-    if (n < 2) {
+    if (n < 2uz) {
         return WHEEL_ERR_INVALID_ARGUMENT;
     }
     if (scratch.size() < n) {
         return WHEEL_ERR_BUFFER_TOO_SMALL;
     }
-    const double n_dbl = static_cast<double>(n);
+    const auto n_dbl = static_cast<double>(n);
     if (!is_non_negative_finite(eps) || n_dbl * eps >= 1.0) {
         return WHEEL_ERR_DOMAIN;
     }
 
-    auto u_sorted = scratch.subspan(0, n);
-    for (size_t i = 0; i < n; ++i) {
+    auto u_sorted = scratch.subspan(0uz, n);
+    for (size_t i = 0uz; i < n; ++i) {
         if (!is_finite(buf[i])) {
             return WHEEL_ERR_DOMAIN;
         }
         u_sorted[i] = buf[i] - eps;
     }
 
-    std::sort(u_sorted.begin(), u_sorted.end(), [](double a, double b) noexcept {
-        return a > b;
-    });
+    std::ranges::sort(u_sorted, std::ranges::greater{});
 
     const double target_sum = 1.0 - n_dbl * eps;
     NeumaierSum acc;
     double theta = 0.0;
-    for (size_t j = 0; j < n; ++j) {
+    for (size_t j = 0uz; j < n; ++j) {
         acc.add(u_sorted[j]);
-        const double cand_theta = (acc.finish() - target_sum) / static_cast<double>(j + 1);
+        const double cand_theta = (acc.total() - target_sum) / static_cast<double>(j + 1uz);
         if (u_sorted[j] - cand_theta > 0.0) {
             theta = cand_theta;
         }
@@ -172,13 +146,13 @@ struct NeumaierSum {
     std::span<double> scratch,
     double eps) noexcept {
     const size_t n = buf.size();
-    if (n < 2) {
+    if (n < 2uz) {
         return WHEEL_ERR_INVALID_ARGUMENT;
     }
     if (scratch.size() < n) {
         return WHEEL_ERR_BUFFER_TOO_SMALL;
     }
-    const double n_dbl = static_cast<double>(n);
+    const auto n_dbl = static_cast<double>(n);
     if (!is_non_negative_finite(eps) || n_dbl * eps >= 1.0) {
         return WHEEL_ERR_DOMAIN;
     }
@@ -192,7 +166,7 @@ struct NeumaierSum {
         val = std::max(val, floor_val);
         acc.add(val);
     }
-    const double total = acc.finish();
+    const double total = acc.total();
     if (!is_positive_finite(total)) {
         return WHEEL_ERR_DOMAIN;
     }
@@ -237,7 +211,7 @@ struct NeumaierSum {
         return WHEEL_ERR_DOMAIN;
     }
     if (cap == 0.0) {
-        std::fill(buf.begin(), buf.end(), 0.0);
+        std::ranges::fill(buf, 0.0);
         return WHEEL_OK;
     }
 
@@ -250,24 +224,22 @@ struct NeumaierSum {
             pos_acc.add(v);
         }
     }
-    if (pos_acc.finish() <= cap) {
+    if (pos_acc.total() <= cap) {
         for (double& v : buf) {
             v = std::max(0.0, v);
         }
         return WHEEL_OK;
     }
 
-    auto u_sorted = scratch.subspan(0, n);
-    std::copy(buf.begin(), buf.end(), u_sorted.begin());
-    std::sort(u_sorted.begin(), u_sorted.end(), [](double a, double b) noexcept {
-        return a > b;
-    });
+    auto u_sorted = scratch.subspan(0uz, n);
+    std::ranges::copy(buf, u_sorted.begin());
+    std::ranges::sort(u_sorted, std::ranges::greater{});
 
     NeumaierSum acc;
     double theta = 0.0;
-    for (size_t j = 0; j < n; ++j) {
+    for (size_t j = 0uz; j < n; ++j) {
         acc.add(u_sorted[j]);
-        const double cand_theta = (acc.finish() - cap) / static_cast<double>(j + 1);
+        const double cand_theta = (acc.total() - cap) / static_cast<double>(j + 1uz);
         if (u_sorted[j] - cand_theta > 0.0) {
             theta = cand_theta;
         }
@@ -324,13 +296,13 @@ struct NeumaierSum {
         inv_w_acc.add(p_residual / reserve);
     }
 
-    const double common_drain = inv_w_acc.finish();
-    for (size_t i = 0; i < f.size(); ++i) {
+    const double common_drain = inv_w_acc.total();
+    for (size_t i = 0uz; i < f.size(); ++i) {
         const double w_i = reserve + f[i] * odds[i];
         grad_out[i] = (p_check[i] * odds[i]) / w_i - common_drain;
     }
 
-    obj_out = obj_acc.finish();
+    obj_out = obj_acc.total();
     return true;
 }
 
@@ -343,7 +315,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_effective_bid_ask(
     double ask,
     double fee_rate,
     wheel_fee_model_t fee_model,
-    wheel_effective_quote_t* out_quote) {
+    wheel_effective_quote_t* out_quote) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (out_quote == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
@@ -366,19 +338,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_implied_probabilities(
     double* out_implied_p,
     double* out_overround,
     double* scratch,
-    size_t scratch_len) {
+    size_t scratch_len) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (bids == nullptr || asks == nullptr || fee_rates == nullptr ||
             out_implied_p == nullptr || scratch == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (n < 2) {
+        if (n < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
-        if (n > std::numeric_limits<size_t>::max() / 2) {
+        if (n > std::numeric_limits<size_t>::max() / 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
-        const size_t required = 2 * n;
+        const size_t required = 2uz * n;
         if (scratch_len < required) {
             return WHEEL_ERR_BUFFER_TOO_SMALL;
         }
@@ -386,15 +358,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_implied_probabilities(
             return WHEEL_ERR_DOMAIN;
         }
 
-        std::span<double> raw_q(scratch, n);
-        std::span<double> proj_scratch(scratch + n, n);
-        std::span<double> implied(out_implied_p, n);
+        const auto bids_span = unsafe_adopt_c_buffer(bids, n);
+        const auto asks_span = unsafe_adopt_c_buffer(asks, n);
+        const auto fees_span = unsafe_adopt_c_buffer(fee_rates, n);
+        const auto scratch_span = unsafe_adopt_c_buffer(scratch, required);
+        const auto raw_q = scratch_span.subspan(0uz, n);
+        const auto proj_scratch = scratch_span.subspan(n, n);
+        const auto implied = unsafe_adopt_c_buffer(out_implied_p, n);
 
-        for (size_t i = 0; i < n; ++i) {
+        for (size_t i = 0uz; i < n; ++i) {
             double nb = 0.0;
             double na = 0.0;
             const wheel_status_t st = compute_effective_bid_ask(
-                bids[i], asks[i], fee_rates[i], fee_model, nb, na);
+                bids_span[i], asks_span[i], fees_span[i], fee_model, nb, na);
             if (st != WHEEL_OK) {
                 return st;
             }
@@ -427,7 +403,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_implied_probabilities(
         wheel_status_t proj_status = WHEEL_OK;
         switch (method) {
             case WHEEL_OVERROUND_MULTIPLICATIVE:
-                std::copy(raw_q.begin(), raw_q.end(), implied.begin());
+                std::ranges::copy(raw_q, implied.begin());
                 proj_status = project_simplex_multiplicative_in_place(implied, proj_scratch, eps);
                 break;
 
@@ -455,7 +431,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_implied_probabilities(
                     for (const double q : raw_q) {
                         acc.add(std::pow(q, alpha));
                     }
-                    return acc.finish() - 1.0;
+                    return acc.total() - 1.0;
                 };
 
                 double lo = 1.0;
@@ -523,7 +499,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_implied_probabilities(
                         for (const double q : raw_q) {
                             acc.add(shin_single_prob(q, booksum_q, z));
                         }
-                        return acc.finish() - 1.0;
+                        return acc.total() - 1.0;
                     };
 
                     double lo = 0.0;
@@ -589,34 +565,34 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_extract_cumulative_bracket_probab
     double eps,
     double* out_bucket_p,
     double* scratch,
-    size_t scratch_len) {
+    size_t scratch_len) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (threshold_probs == nullptr || out_bucket_p == nullptr || scratch == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (m < 1 || m == std::numeric_limits<size_t>::max()) {
+        if (m < 1uz || m == std::numeric_limits<size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
-        const size_t n_buckets = m + 1;
+        const size_t n_buckets = m + 1uz;
         if (scratch_len < n_buckets) {
             return WHEEL_ERR_BUFFER_TOO_SMALL;
         }
-        for (size_t k = 0; k < m; ++k) {
-            if (!is_probability_closed(threshold_probs[k])) {
+        const auto thresholds = unsafe_adopt_c_buffer(threshold_probs, m);
+        const auto buckets = unsafe_adopt_c_buffer(out_bucket_p, n_buckets);
+        const auto scratch_span = unsafe_adopt_c_buffer(scratch, n_buckets);
+        for (size_t k = 0uz; k < m; ++k) {
+            if (!is_probability_closed(thresholds[k])) {
                 return WHEEL_ERR_DOMAIN;
             }
         }
 
-        out_bucket_p[0] = 1.0 - threshold_probs[0];
-        for (size_t k = 1; k < m; ++k) {
-            out_bucket_p[k] = threshold_probs[k - 1] - threshold_probs[k];
+        buckets[0uz] = 1.0 - thresholds[0uz];
+        for (size_t k = 1uz; k < m; ++k) {
+            buckets[k] = thresholds[k - 1uz] - thresholds[k];
         }
-        out_bucket_p[m] = threshold_probs[m - 1];
+        buckets[m] = thresholds[m - 1uz];
 
-        return project_simplex_euclidean_in_place(
-            std::span<double>(out_bucket_p, n_buckets),
-            std::span<double>(scratch, n_buckets),
-            eps);
+        return project_simplex_euclidean_in_place(buckets, scratch_span, eps);
     });
 }
 
@@ -627,18 +603,22 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_check_coherence(
     size_t n,
     wheel_fee_model_t fee_model,
     wheel_coherence_topology_t topology,
-    wheel_coherence_report_t* out_report) {
+    wheel_coherence_report_t* out_report) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (bids == nullptr || asks == nullptr || fee_rates == nullptr || out_report == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (n < 2) {
+        if (n < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (topology != WHEEL_TOPOLOGY_MECE_PARTITION &&
             topology != WHEEL_TOPOLOGY_ASCENDING_STRIKES) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
+
+        const auto bids_span = unsafe_adopt_c_buffer(bids, n);
+        const auto asks_span = unsafe_adopt_c_buffer(asks, n);
+        const auto fees_span = unsafe_adopt_c_buffer(fee_rates, n);
 
         NeumaierSum ask_acc;
         NeumaierSum bid_acc;
@@ -652,11 +632,11 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_check_coherence(
         uint32_t min_prev_idx = 0;
         double prev_adj_ask = std::numeric_limits<double>::infinity();
 
-        for (size_t i = 0; i < n; ++i) {
+        for (size_t i = 0uz; i < n; ++i) {
             double nb = 0.0;
             double na = 0.0;
             const wheel_status_t st = compute_effective_bid_ask(
-                bids[i], asks[i], fee_rates[i], fee_model, nb, na);
+                bids_span[i], asks_span[i], fees_span[i], fee_model, nb, na);
             if (st != WHEEL_OK) {
                 return st;
             }
@@ -688,8 +668,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_check_coherence(
             }
         }
 
-        const double sum_net_ask = ask_acc.finish();
-        const double sum_net_bid = bid_acc.finish();
+        const double sum_net_ask = ask_acc.total();
+        const double sum_net_bid = bid_acc.total();
 
         double long_partition_arb = 0.0;
         double short_partition_arb = 0.0;
@@ -732,7 +712,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_discounted_break_even_probability
     double risk_free_rate,
     double venue_collateral_apy,
     double horizon_years,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (out_prob == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
@@ -762,7 +742,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_baker_mchale_shrinkage(
     double posterior_mean,
     double posterior_var,
     double net_ask,
-    double* out_shrinkage) {
+    double* out_shrinkage) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (out_shrinkage == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
@@ -790,40 +770,44 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_smoczynski_tomkins_exact_kelly(
     double* out_kelly,
     double* out_reserve_rate,
     double* scratch,
-    size_t scratch_len) {
+    size_t scratch_len) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (posterior_p == nullptr || net_ask == nullptr || out_kelly == nullptr || scratch == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (n < 2) {
+        if (n < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (scratch_len < n) {
             return WHEEL_ERR_BUFFER_TOO_SMALL;
         }
 
-        const double sum_ask = neumaier_sum(std::span<const double>(net_ask, n));
+        const auto post_span = unsafe_adopt_c_buffer(posterior_p, n);
+        const auto ask_span = unsafe_adopt_c_buffer(net_ask, n);
+        const auto kelly_span = unsafe_adopt_c_buffer(out_kelly, n);
+        const auto in_active = unsafe_adopt_c_buffer(scratch, n);
+
+        const double sum_ask = neumaier_sum(ask_span);
         if (!is_finite(sum_ask) || sum_ask <= 1.0) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        std::span<double> in_active(scratch, n);
-        std::fill(in_active.begin(), in_active.end(), 0.0);
-        std::fill(out_kelly, out_kelly + n, 0.0);
+        std::ranges::fill(in_active, 0.0);
+        std::ranges::fill(kelly_span, 0.0);
 
         double sum_p_s = 0.0;
         double sum_a_s = 0.0;
         double reserve_rate = 1.0;
 
-        for (size_t step = 0; step < n; ++step) {
+        for (size_t step = 0uz; step < n; ++step) {
             size_t best_idx = n;
             double best_rev = reserve_rate;
-            for (size_t i = 0; i < n; ++i) {
+            for (size_t i = 0uz; i < n; ++i) {
                 if (in_active[i] > 0.5) {
                     continue;
                 }
-                const double p = posterior_p[i];
-                const double a = net_ask[i];
+                const double p = post_span[i];
+                const double a = ask_span[i];
                 if (!is_non_negative_finite(p) || !is_positive_finite(a)) {
                     return WHEEL_ERR_DOMAIN;
                 }
@@ -836,8 +820,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_smoczynski_tomkins_exact_kelly(
 
             if (best_idx < n) {
                 in_active[best_idx] = 1.0;
-                sum_p_s += posterior_p[best_idx];
-                sum_a_s += net_ask[best_idx];
+                sum_p_s += post_span[best_idx];
+                sum_a_s += ask_span[best_idx];
                 if (sum_a_s >= 1.0 - 1.0e-14) {
                     break;
                 }
@@ -847,9 +831,9 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_smoczynski_tomkins_exact_kelly(
             }
         }
 
-        for (size_t i = 0; i < n; ++i) {
+        for (size_t i = 0uz; i < n; ++i) {
             if (in_active[i] > 0.5) {
-                out_kelly[i] = std::max(0.0, posterior_p[i] - reserve_rate * net_ask[i]);
+                kelly_span[i] = std::max(0.0, post_span[i] - reserve_rate * ask_span[i]);
             }
         }
         if (out_reserve_rate != nullptr) {
@@ -873,7 +857,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
     double* out_penalized_edge,
     wheel_kelly_report_t* out_report,
     double* scratch,
-    size_t scratch_len) {
+    size_t scratch_len) WHEEL_NOEXCEPT {
     return ffi_guard([&]() -> wheel_status_t {
         if (bids == nullptr || asks == nullptr || fee_rates == nullptr ||
             posterior_p == nullptr || posterior_var == nullptr || config == nullptr ||
@@ -881,13 +865,13 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
             out_penalized_edge == nullptr || out_report == nullptr || scratch == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (n < 2) {
+        if (n < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
-        if (n > std::numeric_limits<size_t>::max() / 7) {
+        if (n > std::numeric_limits<size_t>::max() / 7uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
-        const size_t required = 7 * n;
+        const size_t required = 7uz * n;
         if (scratch_len < required) {
             return WHEEL_ERR_BUFFER_TOO_SMALL;
         }
@@ -898,25 +882,35 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
             return WHEEL_ERR_DOMAIN;
         }
 
-        std::span<double> odds(scratch, n);
-        std::span<double> p_check(scratch + n, n);
-        std::span<double> f_curr(scratch + 2 * n, n);
-        std::span<double> grad_curr(scratch + 3 * n, n);
-        std::span<double> f_cand(scratch + 4 * n, n);
-        std::span<double> grad_cand(scratch + 5 * n, n);
-        std::span<double> proj_scratch(scratch + 6 * n, n);
+        const auto bids_span = unsafe_adopt_c_buffer(bids, n);
+        const auto asks_span = unsafe_adopt_c_buffer(asks, n);
+        const auto fees_span = unsafe_adopt_c_buffer(fee_rates, n);
+        const auto post_p_span = unsafe_adopt_c_buffer(posterior_p, n);
+        const auto post_var_span = unsafe_adopt_c_buffer(posterior_var, n);
+        const auto kelly_span = unsafe_adopt_c_buffer(out_kelly, n);
+        const auto ev_span = unsafe_adopt_c_buffer(out_ev_per_dollar, n);
+        const auto edge_span = unsafe_adopt_c_buffer(out_penalized_edge, n);
+        const auto scratch_span = unsafe_adopt_c_buffer(scratch, required);
+
+        const auto odds = scratch_span.subspan(0uz * n, n);
+        const auto p_check = scratch_span.subspan(1uz * n, n);
+        const auto f_curr = scratch_span.subspan(2uz * n, n);
+        const auto grad_curr = scratch_span.subspan(3uz * n, n);
+        const auto f_cand = scratch_span.subspan(4uz * n, n);
+        const auto grad_cand = scratch_span.subspan(5uz * n, n);
+        const auto proj_scratch = scratch_span.subspan(6uz * n, n);
 
         NeumaierSum p_check_acc;
-        for (size_t i = 0; i < n; ++i) {
-            const double mu = posterior_p[i];
-            const double var = posterior_var[i];
+        for (size_t i = 0uz; i < n; ++i) {
+            const double mu = post_p_span[i];
+            const double var = post_var_span[i];
             if (!is_probability_closed(mu) || !is_non_negative_finite(var)) {
                 return WHEEL_ERR_DOMAIN;
             }
             double unused_bid = 0.0;
             double net_ask = 0.0;
             const wheel_status_t st = compute_effective_bid_ask(
-                bids[i], asks[i], fee_rates[i], fee_model, unused_bid, net_ask);
+                bids_span[i], asks_span[i], fees_span[i], fee_model, unused_bid, net_ask);
             if (st != WHEEL_OK) {
                 return st;
             }
@@ -924,19 +918,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
                 return WHEEL_ERR_DOMAIN;
             }
             odds[i] = 1.0 / net_ask;
-            out_ev_per_dollar[i] = mu * odds[i] - 1.0;
+            ev_span[i] = mu * odds[i] - 1.0;
 
             const double sigma = std::sqrt(var);
             const double pc = std::max(0.0, mu - config->uncertainty_aversion * sigma);
             p_check[i] = pc;
             p_check_acc.add(pc);
-            out_penalized_edge[i] = pc - net_ask;
+            edge_span[i] = pc - net_ask;
         }
 
-        const double p_residual = std::max(0.0, 1.0 - p_check_acc.finish());
+        const double p_residual = std::max(0.0, 1.0 - p_check_acc.total());
         const double eff_cap = std::min(config->f_max / config->kelly_fraction, 0.999);
 
-        std::fill(f_curr.begin(), f_curr.end(), 0.0);
+        std::ranges::fill(f_curr, 0.0);
         double obj_curr = 0.0;
         if (!evaluate_robust_kelly_obj_grad(f_curr, p_check, p_residual, odds, grad_curr, obj_curr)) {
             return WHEEL_ERR_DOMAIN;
@@ -950,7 +944,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
             }
         }
         if (!any_positive_grad) {
-            std::fill(out_kelly, out_kelly + n, 0.0);
+            std::ranges::fill(kelly_span, 0.0);
             *out_report = wheel_kelly_report_t{
                 .total_allocated_fraction = 0.0,
                 .expected_robust_log_growth = 0.0,
@@ -971,7 +965,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
             double obj_next = obj_curr;
 
             for (int ls = 0; ls < 50; ++ls) {
-                for (size_t i = 0; i < n; ++i) {
+                for (size_t i = 0uz; i < n; ++i) {
                     f_cand[i] = f_curr[i] + alpha * grad_curr[i];
                 }
                 const wheel_status_t pst = project_capped_simplex_in_place(f_cand, proj_scratch, eff_cap);
@@ -980,10 +974,10 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
                 }
 
                 NeumaierSum dir_acc;
-                for (size_t i = 0; i < n; ++i) {
+                for (size_t i = 0uz; i < n; ++i) {
                     dir_acc.add(grad_curr[i] * (f_cand[i] - f_curr[i]));
                 }
-                const double dir_deriv = dir_acc.finish();
+                const double dir_deriv = dir_acc.total();
 
                 double cand_val = 0.0;
                 if (evaluate_robust_kelly_obj_grad(f_cand, p_check, p_residual, odds, grad_cand, cand_val) &&
@@ -1002,7 +996,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
             NeumaierSum ss_acc;
             NeumaierSum sy_acc;
             NeumaierSum yy_acc;
-            for (size_t i = 0; i < n; ++i) {
+            for (size_t i = 0uz; i < n; ++i) {
                 if (f_cand[i] > 1.0e-15 || grad_cand[i] > 0.0) {
                     const double s_i = f_cand[i] - f_curr[i];
                     const double y_i = grad_curr[i] - grad_cand[i];
@@ -1012,12 +1006,12 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
                 }
             }
 
-            std::copy(f_cand.begin(), f_cand.end(), f_curr.begin());
-            std::copy(grad_cand.begin(), grad_cand.end(), grad_curr.begin());
+            std::ranges::copy(f_cand, f_curr.begin());
+            std::ranges::copy(grad_cand, grad_curr.begin());
             obj_curr = obj_next;
 
             constexpr double kAlphaRef = 0.1;
-            for (size_t i = 0; i < n; ++i) {
+            for (size_t i = 0uz; i < n; ++i) {
                 f_cand[i] = f_curr[i] + kAlphaRef * grad_curr[i];
             }
             const wheel_status_t kkt_pst = project_capped_simplex_in_place(f_cand, proj_scratch, eff_cap);
@@ -1025,7 +1019,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
                 return kkt_pst;
             }
             double max_kkt_res = 0.0;
-            for (size_t i = 0; i < n; ++i) {
+            for (size_t i = 0uz; i < n; ++i) {
                 const double res = std::abs(f_cand[i] - f_curr[i]) / kAlphaRef;
                 if (res > max_kkt_res) {
                     max_kkt_res = res;
@@ -1035,18 +1029,17 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
                 break;
             }
 
-            const double sy = sy_acc.finish();
-            const double yy = yy_acc.finish();
+            const double sy = sy_acc.total();
+            const double yy = yy_acc.total();
             if (sy > 1.0e-18 && yy > 1.0e-18) {
-                const double bb = (it % 2 == 1) ? (ss_acc.finish() / sy) : (sy / yy);
+                const double bb = (it % 2 == 1) ? (ss_acc.total() / sy) : (sy / yy);
                 step = std::clamp(bb, 1.0e-5, 10.0);
             } else {
                 step = std::min(alpha * 1.5, 1.0);
             }
         }
 
-        std::span<double> kelly_span(out_kelly, n);
-        for (size_t i = 0; i < n; ++i) {
+        for (size_t i = 0uz; i < n; ++i) {
             kelly_span[i] = config->kelly_fraction * f_curr[i];
         }
         const wheel_status_t final_pst = project_capped_simplex_in_place(kelly_span, proj_scratch, config->f_max);
@@ -1072,17 +1065,17 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_optimize_multi_outcome_kelly(
 
         NeumaierSum mean_growth_acc;
         const double reserve_final = 1.0 - total_alloc;
-        for (size_t i = 0; i < n; ++i) {
+        for (size_t i = 0uz; i < n; ++i) {
             const double w_i = reserve_final + kelly_span[i] * odds[i];
-            if (posterior_p[i] > 0.0 && w_i > 0.0) {
-                mean_growth_acc.add(posterior_p[i] * std::log(w_i));
+            if (post_p_span[i] > 0.0 && w_i > 0.0) {
+                mean_growth_acc.add(post_p_span[i] * std::log(w_i));
             }
         }
 
         *out_report = wheel_kelly_report_t{
             .total_allocated_fraction = total_alloc,
             .expected_robust_log_growth = robust_growth,
-            .expected_mean_log_growth = mean_growth_acc.finish(),
+            .expected_mean_log_growth = mean_growth_acc.total(),
             .iterations = iter_used,
             .reserved = 0,
         };

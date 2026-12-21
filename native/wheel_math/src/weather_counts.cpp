@@ -74,11 +74,6 @@ template <typename T>
 
 } // namespace wheel::math::detail
 
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
-#endif
-
 extern "C" {
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_emos_temperature_brackets(
@@ -92,22 +87,23 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_emos_temperature_brackets(
     size_t num_upper_bounds,
     double* out_probs,
     double* out_emos_mean,
-    double* out_emos_stddev) {
+    double* out_emos_stddev) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (ensemble_forecasts == nullptr || upper_bounds_inclusive == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_members < 1UZ || num_upper_bounds < 1UZ || !is_finite(bias_a)) {
+        if (num_members < 1uz || num_upper_bounds < 1uz ||
+            num_upper_bounds == std::numeric_limits<std::size_t>::max() || !is_finite(bias_a)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_non_negative_finite(spread_c) || !is_non_negative_finite(spread_d)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> x(ensemble_forecasts, num_members);
-        const std::span<const std::int32_t> uppers(upper_bounds_inclusive, num_upper_bounds);
+        const auto x = unsafe_adopt_c_buffer(ensemble_forecasts, num_members);
+        const auto uppers = unsafe_adopt_c_buffer(upper_bounds_inclusive, num_upper_bounds);
         if (!is_strictly_increasing(uppers)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
@@ -129,8 +125,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_emos_temperature_brackets(
         if (member_weights == nullptr) {
             mu_e += raw_mean;
         } else {
-            const std::span<const double> b(member_weights, num_members);
-            for (std::size_t r = 0UZ; r < num_members; ++r) {
+            const auto b = unsafe_adopt_c_buffer(member_weights, num_members);
+            for (std::size_t r = 0uz; r < num_members; ++r) {
                 if (!is_non_negative_finite(b[r])) {
                     return WHEEL_ERR_DOMAIN;
                 }
@@ -144,7 +140,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_emos_temperature_brackets(
         }
         const double sigma_e = std::sqrt(var_e);
 
-        const std::span<double> probs(out_probs, num_upper_bounds + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_upper_bounds + 1uz);
         const boost::math::normal_distribution<double> dist(mu_e, sigma_e);
         double prev_cdf = 0.0;
         for (std::size_t j = 0UZ; j < num_upper_bounds; ++j) {
@@ -174,7 +170,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bma_normal_mixture_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -182,16 +178,17 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bma_normal_mixture_brackets(
             out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_components < 1UZ || num_boundaries < 1UZ || !is_finite(boundary_shift)) {
+        if (num_components < 1uz || num_boundaries < 1uz ||
+            num_boundaries == std::numeric_limits<std::size_t>::max() || !is_finite(boundary_shift)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(common_stddev)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> means(component_means, num_components);
-        const std::span<const double> weights(component_weights, num_components);
-        const std::span<const double> bounds(boundaries, num_boundaries);
+        const auto means = unsafe_adopt_c_buffer(component_means, num_components);
+        const auto weights = unsafe_adopt_c_buffer(component_weights, num_components);
+        const auto bounds = unsafe_adopt_c_buffer(boundaries, num_boundaries);
 
         double weight_sum = 0.0;
         for (std::size_t r = 0UZ; r < num_components; ++r) {
@@ -209,7 +206,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bma_normal_mixture_brackets(
             }
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         const boost::math::normal_distribution<double> standard_normal(0.0, 1.0);
         double prev_cdf = 0.0;
         for (std::size_t j = 0UZ; j < num_boundaries; ++j) {
@@ -232,7 +229,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_zig_cdf(
     double dry_mass_q0,
     double shape_alpha,
     double scale_beta,
-    double* out_cdf) {
+    double* out_cdf) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -267,7 +264,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_csg_cdf(
     double shape_kappa,
     double scale_theta,
     double shift_delta,
-    double* out_cdf) {
+    double* out_cdf) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -298,7 +295,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gev_cdf(
     double location_mu,
     double scale_sigma,
     double shape_xi,
-    double* out_cdf) {
+    double* out_cdf) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -323,28 +320,29 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gev_brackets(
     double shape_xi,
     const double* boundaries,
     size_t num_boundaries,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (boundaries == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_boundaries < 1UZ || !is_finite(location_mu) || !is_finite(shape_xi)) {
+        if (num_boundaries < 1uz || num_boundaries == std::numeric_limits<std::size_t>::max() ||
+            !is_finite(location_mu) || !is_finite(shape_xi)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(scale_sigma)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> b(boundaries, num_boundaries);
+        const auto b = unsafe_adopt_c_buffer(boundaries, num_boundaries);
         for (std::size_t j = 0UZ; j < num_boundaries; ++j) {
             if (!is_finite(b[j]) || (j > 0UZ && b[j] <= b[j - 1UZ])) {
                 return WHEEL_ERR_INVALID_ARGUMENT;
             }
         }
 
-        const std::span<double> probs(out_probs, num_boundaries + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_boundaries + 1uz);
         double prev_cdf = 0.0;
         for (std::size_t j = 0UZ; j < num_boundaries; ++j) {
             const double cur_cdf = std::clamp(eval_gev_cdf(b[j], location_mu, scale_sigma, shape_xi), prev_cdf, 1.0);
@@ -360,26 +358,26 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_poisson_count_brackets(
     double integrated_rate,
     const uint32_t* upper_bounds_inclusive,
     size_t num_upper_bounds,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (upper_bounds_inclusive == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_upper_bounds < 1UZ) {
+        if (num_upper_bounds < 1uz || num_upper_bounds == std::numeric_limits<std::size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(integrated_rate)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const std::uint32_t> uppers(upper_bounds_inclusive, num_upper_bounds);
+        const auto uppers = unsafe_adopt_c_buffer(upper_bounds_inclusive, num_upper_bounds);
         if (!is_strictly_increasing(uppers)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_upper_bounds + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_upper_bounds + 1uz);
         double prev_cdf = 0.0;
         for (std::size_t j = 0UZ; j < num_upper_bounds; ++j) {
             // Exact Poisson CDF P(N <= d) = Q(d + 1, Lambda) = gamma_q(d + 1, Lambda).
@@ -398,26 +396,26 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_count_brackets(
     double dispersion_r,
     const uint32_t* upper_bounds_inclusive,
     size_t num_upper_bounds,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (upper_bounds_inclusive == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_upper_bounds < 1UZ) {
+        if (num_upper_bounds < 1uz || num_upper_bounds == std::numeric_limits<std::size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(mean) || !is_positive_finite(dispersion_r)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const std::uint32_t> uppers(upper_bounds_inclusive, num_upper_bounds);
+        const auto uppers = unsafe_adopt_c_buffer(upper_bounds_inclusive, num_upper_bounds);
         if (!is_strictly_increasing(uppers)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<double> probs(out_probs, num_upper_bounds + 1UZ);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_upper_bounds + 1uz);
         const double p_success = dispersion_r / (dispersion_r + mean);
         double prev_cdf = 0.0;
         for (std::size_t j = 0UZ; j < num_upper_bounds; ++j) {
@@ -440,14 +438,14 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_cmp_count_brackets(
     const uint32_t* upper_bounds_inclusive,
     size_t num_upper_bounds,
     double* out_probs,
-    double* out_log_z) {
+    double* out_log_z) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (upper_bounds_inclusive == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_upper_bounds < 1UZ) {
+        if (num_upper_bounds < 1uz || num_upper_bounds == std::numeric_limits<std::size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(theta) || !is_non_negative_finite(dispersion_eta)) {
@@ -458,7 +456,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_cmp_count_brackets(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const std::uint32_t> uppers(upper_bounds_inclusive, num_upper_bounds);
+        const auto uppers = unsafe_adopt_c_buffer(upper_bounds_inclusive, num_upper_bounds);
         if (!is_strictly_increasing(uppers)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
@@ -481,9 +479,9 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_cmp_count_brackets(
             std::max<std::size_t>(static_cast<std::size_t>(uppers.back()) + 1UZ,
                                   static_cast<std::size_t>(std::ceil(mode_est)) + 16UZ);
 
-        for (std::size_t m = 0UZ; m < kMaxCmpTerms; ++m) {
-            const double md = static_cast<double>(m);
-            const double lt = md * log_theta - dispersion_eta * std::lgamma(md + 1.0);
+        for (std::size_t m = 0uz; m < kMaxCmpTerms; ++m) {
+            const auto md = static_cast<double>(m);
+            const double lt = md * log_theta - dispersion_eta * ln_gamma_positive(md + 1.0);
             if (!is_finite(lt)) {
                 return WHEEL_ERR_NUMERICAL_OVERFLOW;
             }
@@ -507,8 +505,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_cmp_count_brackets(
         }
         const double log_z = max_log + std::log(scaled_z);
 
-        const std::span<double> probs(out_probs, num_upper_bounds + 1UZ);
-        std::fill(probs.begin(), probs.end(), 0.0);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_upper_bounds + 1uz);
+        std::ranges::fill(probs, 0.0);
 
         std::size_t bracket = 0UZ;
         for (std::size_t m = 0UZ; m < log_terms.size(); ++m) {
@@ -539,7 +537,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_weibull_conditional_completion(
     double shape_k,
     double elapsed_t0,
     double deadline_t,
-    double* out_prob_occur) {
+    double* out_prob_occur) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -565,23 +563,23 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_competing_risks_cif(
     const double* shapes_k,
     size_t num_milestones,
     double deadline_t,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (scales_lambda == nullptr || shapes_k == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_milestones < 1UZ) {
+        if (num_milestones < 1uz || num_milestones == std::numeric_limits<std::size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(deadline_t)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> lambdas(scales_lambda, num_milestones);
-        const std::span<const double> ks(shapes_k, num_milestones);
-        const std::span<double> probs(out_probs, num_milestones + 1UZ);
+        const auto lambdas = unsafe_adopt_c_buffer(scales_lambda, num_milestones);
+        const auto ks = unsafe_adopt_c_buffer(shapes_k, num_milestones);
+        const auto probs = unsafe_adopt_c_buffer(out_probs, num_milestones + 1uz);
 
         bool all_exponential = true;
         double k_min = 1.0;
@@ -658,7 +656,3 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_competing_risks_cif(
 }
 
 } // extern "C"
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
-#endif

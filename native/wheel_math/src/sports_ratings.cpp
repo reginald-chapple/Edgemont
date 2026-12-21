@@ -9,13 +9,12 @@
 #include "wheel_math/coherence.h"
 #include "wheel_math/validation.hpp"
 
-#include <boost/math/constants/constants.hpp>
-
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <numbers>
 #include <span>
 #include <vector>
 
@@ -51,16 +50,10 @@ inline constexpr double kPythagenportIntercept = 0.45;
 }
 
 /**
- * @brief Computes max-shifted log-sum-exp over a small fixed-size array of log weights.
+ * @brief Computes max-shifted log-sum-exp over a small non-empty span of log weights.
  */
-template <std::size_t N>
-[[nodiscard]] double small_lse(const std::array<double, N>& log_weights) noexcept {
-    double max_val = log_weights[0UZ];
-    for (std::size_t i = 1UZ; i < N; ++i) {
-        if (log_weights[i] > max_val) {
-            max_val = log_weights[i];
-        }
-    }
+[[nodiscard]] double small_lse(std::span<const double> log_weights) noexcept {
+    const double max_val = std::ranges::max(log_weights);
     double sum = 0.0;
     for (const double w : log_weights) {
         sum += std::exp(w - max_val);
@@ -72,11 +65,6 @@ template <std::size_t N>
 
 } // namespace wheel::math::detail
 
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
-#endif
-
 extern "C" {
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagorean_expectation(
@@ -84,7 +72,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagorean_expectation(
     double points_against,
     double exponent,
     double weibull_shift,
-    double* out_win_prob) {
+    double* out_win_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -116,7 +104,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagenpat_exponent(
     double points_for,
     double points_against,
     double games_played,
-    double* out_exponent) {
+    double* out_exponent) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -150,7 +138,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_pythagenport_exponent(
     double points_for,
     double points_against,
     double games_played,
-    double* out_exponent) {
+    double* out_exponent) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -185,7 +173,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_log5(
     double prob_a,
     double prob_b,
     double home_win_rate,
-    double* out_prob_a_wins) {
+    double* out_prob_a_wins) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -212,7 +200,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_elo_win_probability(
     double rating_a,
     double rating_b,
     double scale,
-    double* out_prob_a_wins) {
+    double* out_prob_a_wins) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -226,8 +214,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_elo_win_probability(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const double ln10 = boost::math::constants::ln_ten<double>();
-        const double logit = ln10 * (rating_a - rating_b) / scale;
+        const double logit = std::numbers::ln10 * (rating_a - rating_b) / scale;
         *out_prob_a_wins = stable_sigmoid(logit);
         return WHEEL_OK;
     });
@@ -238,7 +225,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko1_win_probability(
     double rd_a,
     double rating_b,
     double rd_b,
-    double* out_prob_a_wins) {
+    double* out_prob_a_wins) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -252,12 +239,12 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko1_win_probability(
             return WHEEL_ERR_DOMAIN;
         }
 
-        const double ln10 = boost::math::constants::ln_ten<double>();
-        const double pi = boost::math::constants::pi<double>();
-        const double q = ln10 / 400.0;
+        constexpr double q = std::numbers::ln10 / 400.0;
         const double combined_rd = std::hypot(rd_a, rd_b);
-        const double g_val = 1.0 / std::sqrt(1.0 + (3.0 * q * q * combined_rd * combined_rd) / (pi * pi));
-        const double logit = ln10 * g_val * (rating_a - rating_b) / 400.0;
+        const double g_val =
+            1.0 / std::sqrt(1.0 + (3.0 * q * q * combined_rd * combined_rd) /
+                                      (std::numbers::pi * std::numbers::pi));
+        const double logit = std::numbers::ln10 * g_val * (rating_a - rating_b) / 400.0;
 
         *out_prob_a_wins = stable_sigmoid(logit);
         return WHEEL_OK;
@@ -271,7 +258,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko2_win_probability(
     double rating_b,
     double rd_b,
     double volatility_b,
-    double* out_prob_a_wins) {
+    double* out_prob_a_wins) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -292,8 +279,9 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko2_win_probability(
         const double phi_b_star = std::hypot(rd_b / kGlicko2Scale, volatility_b);
         const double combined_phi = std::hypot(phi_a_star, phi_b_star);
 
-        const double pi = boost::math::constants::pi<double>();
-        const double g_val = 1.0 / std::sqrt(1.0 + (3.0 * combined_phi * combined_phi) / (pi * pi));
+        const double g_val =
+            1.0 / std::sqrt(1.0 + (3.0 * combined_phi * combined_phi) /
+                                      (std::numbers::pi * std::numbers::pi));
         const double logit = g_val * (mu_a - mu_b);
 
         *out_prob_a_wins = stable_sigmoid(logit);
@@ -304,7 +292,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_glicko2_win_probability(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_plackett_luce_win_probs(
     const double* log_abilities,
     size_t count,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     // Outright field win probability under Plackett-Luce / Bradley-Terry is exact
     // temperature-1 shifted Softmax over competitor log-abilities (PDF Section 2.1).
     return wheel_math_softmax(log_abilities, count, 1.0, out_probs, nullptr);
@@ -314,19 +302,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_plackett_luce_ranking_prob(
     const double* log_abilities,
     size_t count,
     const size_t* rank_order,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (log_abilities == nullptr || rank_order == nullptr || out_prob == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> beta(log_abilities, count);
-        const std::span<const std::size_t> order(rank_order, count);
+        const auto beta = unsafe_adopt_c_buffer(log_abilities, count);
+        const auto order = unsafe_adopt_c_buffer(rank_order, count);
 
         for (const double b : beta) {
             if (!is_finite(b)) {
@@ -370,7 +358,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bradley_terry_davidson(
     double log_strength_away,
     double home_advantage,
     double tie_parameter,
-    wheel_btd_result_t* out_result) {
+    wheel_btd_result_t* out_result) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -426,7 +414,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_davidson_four_way(
     double log_strength_away,
     double home_advantage,
     double tie_parameter,
-    wheel_davidson4_result_t* out_result) {
+    wheel_davidson4_result_t* out_result) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -473,7 +461,3 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_davidson_four_way(
 }
 
 } // extern "C"
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
-#endif

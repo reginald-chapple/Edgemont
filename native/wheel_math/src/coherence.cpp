@@ -42,31 +42,6 @@ static_assert(std::is_trivially_copyable_v<wheel_fair_odds_t>,
 namespace {
 
 /**
- * @brief Neumaier improved Kahan-Babuška compensated summation accumulator.
- *
- * Handles both small-to-large and large-to-small term orderings without losing
- * low-order mantissa bits during simplex and scoring accumulations.
- */
-struct NeumaierSum {
-    double sum = 0.0;
-    double compensation = 0.0;
-
-    void add(double value) noexcept {
-        const double t = sum + value;
-        if (std::abs(sum) >= std::abs(value)) {
-            compensation += (sum - t) + value;
-        } else {
-            compensation += (value - t) + sum;
-        }
-        sum = t;
-    }
-
-    [[nodiscard]] double total() const noexcept {
-        return sum + compensation;
-    }
-};
-
-/**
  * @brief Computes Blanchard-Higham-Higham Algorithm 4.1 shifted `log1p` Softmax.
  *
  * Precondition: `scaled_logits` is non-empty and all elements are finite.
@@ -172,31 +147,24 @@ struct NeumaierSum {
 
 } // namespace wheel::math::detail
 
-// Suppress clang unsafe-buffer-usage strictly at the C ABI span-forging entry points,
-// where raw (ptr, count) pairs from extern "C" are immediately wrapped into bounded std::span.
-#if defined(__clang__)
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
-#endif
-
 extern "C" {
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_luce_normalize(
     const double* worths,
     size_t count,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (worths == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> v(worths, count);
-        const std::span<double> p(out_probs, count);
+        const auto v = unsafe_adopt_c_buffer(worths, count);
+        const auto p = unsafe_adopt_c_buffer(out_probs, count);
 
         // Scale by maximum worth first to avoid sum overflow on very large worths (e.g., 1e305).
         double max_worth = 0.0;
@@ -232,20 +200,20 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_luce_condition_subset(
     const double* probs,
     size_t count,
     const uint8_t* include_mask,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs == nullptr || include_mask == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> in(probs, count);
-        const std::span<const uint8_t> mask(include_mask, count);
-        const std::span<double> out(out_probs, count);
+        const auto in = unsafe_adopt_c_buffer(probs, count);
+        const auto mask = unsafe_adopt_c_buffer(include_mask, count);
+        const auto out = unsafe_adopt_c_buffer(out_probs, count);
 
         NeumaierSum subset_sum;
         std::size_t included_count = 0UZ;
@@ -276,22 +244,22 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_softmax(
     size_t count,
     double inverse_temperature,
     double* out_probs,
-    double* out_lse) {
+    double* out_lse) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (logits == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_positive_finite(inverse_temperature)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> u(logits, count);
-        const std::span<double> p(out_probs, count);
+        const auto u = unsafe_adopt_c_buffer(logits, count);
+        const auto p = unsafe_adopt_c_buffer(out_probs, count);
 
         std::vector<double> scaled(count);
         for (std::size_t i = 0UZ; i < count; ++i) {
@@ -320,25 +288,25 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_alr_forward(
     const double* probs,
     size_t count,
     double smoothing_epsilon,
-    double* out_alr) {
+    double* out_alr) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs == nullptr || out_alr == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
         std::vector<double> log_p;
         const wheel_status_t st =
-            validate_and_log_probs(std::span<const double>(probs, count), smoothing_epsilon, log_p);
+            validate_and_log_probs(unsafe_adopt_c_buffer(probs, count), smoothing_epsilon, log_p);
         if (st != WHEEL_OK) {
             return st;
         }
 
-        const std::span<double> y(out_alr, count - 1UZ);
+        const auto y = unsafe_adopt_c_buffer(out_alr, count - 1uz);
         const double log_ref = log_p[count - 1UZ];
         for (std::size_t i = 0UZ; i < count - 1UZ; ++i) {
             y[i] = log_p[i] - log_ref;
@@ -350,19 +318,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_alr_forward(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_alr_inverse(
     const double* alr,
     size_t alr_count,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (alr == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (alr_count < 1UZ) {
+        if (alr_count < 1uz || alr_count == std::numeric_limits<std::size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> y(alr, alr_count);
-        const std::span<double> p(out_probs, alr_count + 1UZ);
+        const auto y = unsafe_adopt_c_buffer(alr, alr_count);
+        const auto p = unsafe_adopt_c_buffer(out_probs, alr_count + 1uz);
 
         std::vector<double> logits(alr_count + 1UZ, 0.0);
         for (std::size_t i = 0UZ; i < alr_count; ++i) {
@@ -382,33 +350,33 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_forward(
     const double* probs,
     size_t count,
     double smoothing_epsilon,
-    double* out_ilr) {
+    double* out_ilr) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs == nullptr || out_ilr == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
         std::vector<double> log_p;
         const wheel_status_t st =
-            validate_and_log_probs(std::span<const double>(probs, count), smoothing_epsilon, log_p);
+            validate_and_log_probs(unsafe_adopt_c_buffer(probs, count), smoothing_epsilon, log_p);
         if (st != WHEEL_OK) {
             return st;
         }
 
         // Standard orthonormal Helmert sub-matrix basis (Egozcue et al. 2003):
         // z_i = sqrt((n - 1 - i) / (n - i)) * (ln(p_i) - mean_{j=i+1..n-1}(ln(p_j)))
-        const std::span<double> z(out_ilr, count - 1UZ);
+        const auto z = unsafe_adopt_c_buffer(out_ilr, count - 1uz);
         NeumaierSum suffix_sum;
-        suffix_sum.add(log_p[count - 1UZ]);
+        suffix_sum.add(log_p[count - 1uz]);
 
-        for (std::size_t rev = 1UZ; rev < count; ++rev) {
-            const std::size_t i = count - 1UZ - rev;
-            const double remaining = static_cast<double>(rev);
+        for (std::size_t rev = 1uz; rev < count; ++rev) {
+            const std::size_t i = count - 1uz - rev;
+            const auto remaining = static_cast<double>(rev);
             const double mean_tail = suffix_sum.total() / remaining;
             const double scale = std::sqrt(remaining / (remaining + 1.0));
             z[i] = scale * (log_p[i] - mean_tail);
@@ -421,20 +389,20 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_forward(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_inverse(
     const double* ilr,
     size_t ilr_count,
-    double* out_probs) {
+    double* out_probs) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (ilr == nullptr || out_probs == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (ilr_count < 1UZ) {
+        if (ilr_count < 1uz || ilr_count == std::numeric_limits<std::size_t>::max()) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::size_t n = ilr_count + 1UZ;
-        const std::span<const double> z(ilr, ilr_count);
-        const std::span<double> p(out_probs, n);
+        const std::size_t n = ilr_count + 1uz;
+        const auto z = unsafe_adopt_c_buffer(ilr, ilr_count);
+        const auto p = unsafe_adopt_c_buffer(out_probs, n);
 
         for (const double coord : z) {
             if (!is_finite(coord)) {
@@ -446,8 +414,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_inverse(
         // then shifted LSE softmax projects exp(clr) onto int(Delta^(n-1)).
         std::vector<double> clr(n, 0.0);
         double running_neg_sum = 0.0;
-        for (std::size_t i = 0UZ; i < ilr_count; ++i) {
-            const double remaining = static_cast<double>(n - 1UZ - i);
+        for (std::size_t i = 0uz; i < ilr_count; ++i) {
+            const auto remaining = static_cast<double>(n - 1uz - i);
             const double scale = std::sqrt(remaining / (remaining + 1.0));
             clr[i] = running_neg_sum + scale * z[i];
             running_neg_sum -= (scale / remaining) * z[i];
@@ -461,7 +429,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_ilr_inverse(
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_probability_to_odds(
     double probability,
-    wheel_fair_odds_t* out_odds) {
+    wheel_fair_odds_t* out_odds) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -493,7 +461,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_probability_to_odds(
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_decimal_odds_to_probability(
     double decimal_odds,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -511,7 +479,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_decimal_odds_to_probability(
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_fractional_odds_to_probability(
     double fractional_odds,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -529,7 +497,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_fractional_odds_to_probability(
 
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_american_odds_to_probability(
     double american_odds,
-    double* out_prob) {
+    double* out_prob) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -559,22 +527,22 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simplex_to_odds(
     double tolerance,
     wheel_fair_odds_t* out_odds,
     double* out_prob_sum,
-    double* out_implied_sum) {
+    double* out_implied_sum) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs == nullptr || out_odds == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (count < 2UZ) {
+        if (count < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_non_negative_finite(tolerance)) {
             return WHEEL_ERR_DOMAIN;
         }
 
-        const std::span<const double> p(probs, count);
-        const std::span<wheel_fair_odds_t> odds(out_odds, count);
+        const auto p = unsafe_adopt_c_buffer(probs, count);
+        const auto odds = unsafe_adopt_c_buffer(out_odds, count);
 
         NeumaierSum prob_sum;
         for (const double pi : p) {
@@ -613,14 +581,14 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_brier_multi(
     const double* outcomes_flat,
     size_t num_events,
     size_t num_classes,
-    double* out_brier) {
+    double* out_brier) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs_flat == nullptr || outcomes_flat == nullptr || out_brier == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_events < 1UZ || num_classes < 2UZ) {
+        if (num_events < 1uz || num_classes < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (num_events > (std::numeric_limits<std::size_t>::max() / num_classes)) {
@@ -628,8 +596,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_brier_multi(
         }
 
         const std::size_t total_elems = num_events * num_classes;
-        const std::span<const double> probs(probs_flat, total_elems);
-        const std::span<const double> outcomes(outcomes_flat, total_elems);
+        const auto probs = unsafe_adopt_c_buffer(probs_flat, total_elems);
+        const auto outcomes = unsafe_adopt_c_buffer(outcomes_flat, total_elems);
 
         NeumaierSum total_sq_err;
         for (std::size_t t = 0UZ; t < num_events; ++t) {
@@ -658,19 +626,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_brier_binary(
     const double* probs,
     const double* outcomes,
     size_t num_events,
-    double* out_brier) {
+    double* out_brier) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs == nullptr || outcomes == nullptr || out_brier == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_events < 1UZ) {
+        if (num_events < 1uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> p(probs, num_events);
-        const std::span<const double> o(outcomes, num_events);
+        const auto p = unsafe_adopt_c_buffer(probs, num_events);
+        const auto o = unsafe_adopt_c_buffer(outcomes, num_events);
 
         NeumaierSum total_sq_err;
         for (std::size_t t = 0UZ; t < num_events; ++t) {
@@ -692,14 +660,14 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_log_loss(
     size_t num_events,
     size_t num_classes,
     double min_prob_clamp,
-    double* out_log_loss) {
+    double* out_log_loss) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (probs_flat == nullptr || outcomes_flat == nullptr || out_log_loss == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (num_events < 1UZ || num_classes < 2UZ) {
+        if (num_events < 1uz || num_classes < 2uz) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
         if (!is_non_negative_finite(min_prob_clamp) || min_prob_clamp >= 0.5) {
@@ -710,8 +678,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_log_loss(
         }
 
         const std::size_t total_elems = num_events * num_classes;
-        const std::span<const double> probs(probs_flat, total_elems);
-        const std::span<const double> outcomes(outcomes_flat, total_elems);
+        const auto probs = unsafe_adopt_c_buffer(probs_flat, total_elems);
+        const auto outcomes = unsafe_adopt_c_buffer(outcomes_flat, total_elems);
 
         NeumaierSum total_nll;
         for (std::size_t t = 0UZ; t < num_events; ++t) {
@@ -745,7 +713,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_crps_gaussian(
     double mean,
     double stddev,
     double observation,
-    double* out_crps) {
+    double* out_crps) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
@@ -777,19 +745,19 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_crps_from_cdf_grid(
     const double* cdf_values,
     size_t grid_count,
     double observation,
-    double* out_crps) {
+    double* out_crps) WHEEL_NOEXCEPT {
     return wheel::math::detail::ffi_guard([=]() -> wheel_status_t {
         using namespace wheel::math::detail;
 
         if (grid_z == nullptr || cdf_values == nullptr || out_crps == nullptr) {
             return WHEEL_ERR_NULL_POINTER;
         }
-        if (grid_count < 2UZ || !is_finite(observation)) {
+        if (grid_count < 2uz || !is_finite(observation)) {
             return WHEEL_ERR_INVALID_ARGUMENT;
         }
 
-        const std::span<const double> z(grid_z, grid_count);
-        const std::span<const double> f(cdf_values, grid_count);
+        const auto z = unsafe_adopt_c_buffer(grid_z, grid_count);
+        const auto f = unsafe_adopt_c_buffer(cdf_values, grid_count);
 
         for (std::size_t k = 0UZ; k < grid_count; ++k) {
             if (!is_finite(z[k]) || !is_probability_closed(f[k])) {
@@ -840,7 +808,3 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_crps_from_cdf_grid(
 }
 
 } // extern "C"
-
-#if defined(__clang__)
-#pragma clang diagnostic pop
-#endif

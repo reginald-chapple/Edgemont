@@ -35,8 +35,7 @@
  * - All functions are pure, stateless, thread-safe, and `noexcept` at the C ABI.
  */
 
-#ifndef WHEEL_MATH_WEATHER_COUNTS_H
-#define WHEEL_MATH_WEATHER_COUNTS_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -84,7 +83,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_emos_temperature_brackets(
     size_t num_upper_bounds,
     double* out_probs,
     double* out_emos_mean,
-    double* out_emos_stddev);
+    double* out_emos_stddev) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes Raftery et al.'s Bayesian Model Averaging (BMA) normal mixture bracket
@@ -108,7 +107,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_bma_normal_mixture_brackets(
     const double* boundaries,
     size_t num_boundaries,
     double boundary_shift,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates the Zero-Inflated Gamma (ZIG) precipitation CDF (PDF p. 29):
@@ -126,7 +125,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_zig_cdf(
     double dry_mass_q0,
     double shape_alpha,
     double scale_beta,
-    double* out_cdf);
+    double* out_cdf) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates Scheuerer & Hamill's (2015) Censored Shifted Gamma (CSG) EMOS
@@ -144,7 +143,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_csg_cdf(
     double shape_kappa,
     double scale_theta,
     double shift_delta,
-    double* out_cdf);
+    double* out_cdf) WHEEL_NOEXCEPT;
 
 /**
  * @brief Evaluates the Fisher-Tippett Generalized Extreme Value (GEV) CDF for block maxima
@@ -162,7 +161,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gev_cdf(
     double location_mu,
     double scale_sigma,
     double shape_xi,
-    double* out_cdf);
+    double* out_cdf) WHEEL_NOEXCEPT;
 
 /**
  * @brief Partitions a GEV distribution into `num_boundaries + 1` contiguous brackets.
@@ -181,7 +180,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_gev_brackets(
     double shape_xi,
     const double* boundaries,
     size_t num_boundaries,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Discrete Event Count Brackets (PDF Section 2.5, pp. 30-31)                 */
@@ -201,7 +200,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_poisson_count_brackets(
     double integrated_rate,
     const uint32_t* upper_bounds_inclusive,
     size_t num_upper_bounds,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Partitions an overdispersed Negative Binomial count N_T ~ NB(mean, dispersion_r) into
@@ -219,7 +218,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_negbin_count_brackets(
     double dispersion_r,
     const uint32_t* upper_bounds_inclusive,
     size_t num_upper_bounds,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 /**
  * @brief Partitions a Conway-Maxwell-Poisson (CMP) count N_T ~ CMP(theta, dispersion_eta) into
@@ -243,7 +242,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_cmp_count_brackets(
     const uint32_t* upper_bounds_inclusive,
     size_t num_upper_bounds,
     double* out_probs,
-    double* out_log_z);
+    double* out_log_z) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Milestone Survival & Competing-Risks Deadlines (PDF Section 2.5, pp. 30-32)*/
@@ -265,7 +264,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_weibull_conditional_completion(
     double shape_k,
     double elapsed_t0,
     double deadline_t,
-    double* out_prob_occur);
+    double* out_prob_occur) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes exact K-way Competing-Risks Cumulative Incidence Functions (CIF_1 .. CIF_K)
@@ -288,10 +287,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_competing_risks_cif(
     const double* shapes_k,
     size_t num_milestones,
     double deadline_t,
-    double* out_probs);
+    double* out_probs) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_WEATHER_COUNTS_H */

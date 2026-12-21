@@ -4,8 +4,8 @@
 
 
 # Configuration directories and files
-SourceDirectory: /Users/reginaldchapple/Developer/Edgemont/native/wheel_math
-BuildDirectory: /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan
+SourceDirectory: /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math
+BuildDirectory: /Users/reginaldchapple/Developer/cpp-skills/src/wheel_math/build/asan-ubsan
 
 # Where to place the cost data store
 CostDataFile: 
@@ -27,7 +27,7 @@ SubmitInactivityTimeout:
 NightlyStartTime: 00:00:00 EDT
 
 # Commands for the build/test/submit cycle
-ConfigureCommand: "/opt/homebrew/bin/cmake" "/Users/reginaldchapple/Developer/Edgemont/native/wheel_math"
+ConfigureCommand: "/opt/homebrew/bin/cmake" "/Users/reginaldchapple/Developer/cpp-skills/src/wheel_math"
 MakeCommand: /opt/homebrew/bin/cmake --build . --config "${CTEST_CONFIGURATION_TYPE}"
 DefaultCTestConfigurationType: Release
 

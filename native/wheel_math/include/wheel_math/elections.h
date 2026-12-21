@@ -32,8 +32,7 @@
  * - Simulation draw counts and state counts are bounded to prevent accidental OOM/DoS.
  */
 
-#ifndef WHEEL_MATH_ELECTIONS_H
-#define WHEEL_MATH_ELECTIONS_H
+#pragma once
 
 #include "wheel_math/abi.h"
 
@@ -95,7 +94,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_mnl_aggregate_shares(
     const double* voter_weights,
     size_t num_voters,
     size_t num_candidates,
-    double* out_shares);
+    double* out_shares) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Dirichlet-Multinomial Conjugate Polling & Plurality Win (PDF §§2.2 & 3.3)  */
@@ -113,7 +112,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_mnl_aggregate_shares(
 WHEEL_API wheel_status_t WHEEL_CALL wheel_math_kish_design_effect(
     const double* weights,
     size_t count,
-    double* out_deff_k);
+    double* out_deff_k) WHEEL_NOEXCEPT;
 
 /**
  * @brief Performs a conjugate Dirichlet-Multinomial poll update with Kish + non-sampling
@@ -141,7 +140,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_poll_posterior(
     wheel_dirichlet_poll_summary_t* out_summary,
     double* out_posterior_alphas,
     double* out_expected_shares,
-    double* out_marginal_sds);
+    double* out_marginal_sds) WHEEL_NOEXCEPT;
 
 /**
  * @brief Computes mutually exclusive plurality win probabilities p_j = P(theta_j > max_{k != j} theta_k)
@@ -164,7 +163,7 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_dirichlet_plurality_win_probs(
     size_t num_candidates,
     uint64_t mc_samples,
     uint64_t seed,
-    double* out_win_probs);
+    double* out_win_probs) WHEEL_NOEXCEPT;
 
 /* -------------------------------------------------------------------------- */
 /* Correlated Multi-Race Hierarchical Simulator (PDF Section 2.2, pp. 17-18)  */
@@ -198,10 +197,8 @@ WHEEL_API wheel_status_t WHEEL_CALL wheel_math_simulate_correlated_election(
     uint64_t num_simulations,
     uint64_t seed,
     wheel_multi_race_sim_result_t* out_result,
-    double* out_state_win_probs);
+    double* out_state_win_probs) WHEEL_NOEXCEPT;
 
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* WHEEL_MATH_ELECTIONS_H */
