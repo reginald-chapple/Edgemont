@@ -1,6 +1,10 @@
-# C++20/23 Safe Coding Constitution & Workspace Rules (`cpp-skills`)
+---
+description: Mandatory C++20/23 memory-safety constitution, C++/.NET interop discipline, and .NET 10 / C# 14 safe coding & verification rules for Edgemont.
+---
 
-These rules govern **how agents write, refactor, and verify every line of C++ and C++/.NET interop code**. They are mandatory on every turn.
+# C++20/23 & .NET 10 Safe Coding Constitution (`Edgemont`)
+
+These rules govern **how agents write, refactor, and verify every line of C++, C++/.NET interop, and C# code**. They are mandatory on every turn.
 
 ---
 
@@ -70,16 +74,37 @@ Always choose the **lowest-numbered tier** that satisfies the object's lifetime:
 
 ## 6. VS Code Live Diagnostics, Verification Gate & Skill Routing
 
-1. **VS Code Problems-Pane Discipline:** Keep code clean under live `clangd` + `clang-tidy` diagnostics (`.clangd` / `.clang-tidy` from `cpp-contracts-hardening-and-vscode-diagnostics`). Never write bare `// NOLINT` or `NOLINT(*)`; suppressions require an exact check name and inline proof.
+1. **VS Code Problems-Pane Discipline:** Keep code clean under live `clangd` + `clang-tidy` diagnostics (`native/engine/.clangd`, `native/wheel_math/.clangd`, and `.clang-tidy` from `.agents/skills/cpp-contracts-hardening-and-vscode-diagnostics/SKILL.md`). Never write bare `// NOLINT` or `NOLINT(*)`; suppressions require an exact check name and inline proof.
 2. **Mandatory End-of-Slice Memory & Safety Gate:** Before declaring any modified `.h`, `.hpp`, `.hh`, `.hxx`, `.cpp`, `.cc`, `.cxx`, `.cs`, or `.csproj` slice complete, run:
    ```sh
-   ./skills/cpp-verification-and-static-analysis/scripts/check_slice_memory.sh --changed
+   ./.agents/skills/cpp-verification-and-static-analysis/scripts/check_slice_memory.sh --changed
    ```
-   A slice is **not complete** until `check_slice_memory.sh` exits `0`. For uncompilable snippets, run the Handle-to-Owner Provenance Table in `skills/cpp-code-review/references/memory-safety-audit.md`.
-3. **Large Reference PDF Protocol (`refs/**/*.pdf`):** Never invoke `read_file` directly on multi-megabyte PDFs; inspect incrementally via `./apps/pdfcraft/pdfcraft-cli` (`info`, `text <file.pdf> --page N`, or `run --script`).
-4. **On-Demand Skill Routing:**
+   A slice is **not complete** until `check_slice_memory.sh` exits `0`. For uncompilable snippets, run the Handle-to-Owner Provenance Table in `.agents/skills/cpp-code-review/references/memory-safety-audit.md`.
+3. **On-Demand C++ Skill Routing (`.agents/skills/`):**
    - Enforcing `init`/`type`/`bounds`/`lifetime`/`arithmetic` profiles, `zstring_view`, or `#pragma clang unsafe_buffer_usage` quarantines -> **`cpp-safe-coding-profiles`**
    - Choosing storage/ownership tiers, breaking cycle topologies, alignment, or `std::pmr` arenas -> **`cpp-memory-allocation-playbook`**
    - Contract trap macros, `P3471` stdlib hardening, or bootstrapping VS Code `.clangd`/`.clang-tidy`/`CMakePresets.json` -> **`cpp-contracts-hardening-and-vscode-diagnostics`**
    - OpenSSF release binary/linker exploit mitigations, secrets, fuzzing, SBOMs -> **`cpp-secure-coding-and-hardening`**
    - Multi-pass Clang Sema/Static-Analyzer/`constexpr` oracle/sanitizer proofs -> **`cpp-verification-and-static-analysis`**
+
+---
+
+## 7. `.NET 10` / `C# 14` Mandatory Safe Coding & Verification Rules
+
+1. **Compiler, Analyzer & Documentation Hygiene (`modern-csharp`, `code-analysis`, `analyzer-config`, `format`):**
+   - Keep `TreatWarningsAsErrors=true`, `AnalysisLevel=latest-recommended`, security rules at `error`, nullable reference types enabled, and `CS1591` XML documentation clean on every non-test project. Never silence warnings with broad `#pragma warning disable` without an exact diagnostic ID and inline justification.
+   - Keep production NuGet dependencies minimal (`Directory.Packages.props`); prefer BCL primitives (`ReadOnlySpan<T>`, `TensorPrimitives`, `NpgsqlDataReader`, `System.Text.Json`) over unnecessary packages.
+2. **Native Interop & Resource Lifetime Safety (`cpp-dotnet-interop-and-cli`):**
+   - All native P/Invoke declarations live in `Edgemont.Planning.Native` with `[assembly: DisableRuntimeMarshalling]` and source-generated `[LibraryImport]` (`CallConvCdecl`).
+   - Always dispose `AlignedScratchBuffer` (`NativeMemory.AlignedAlloc(..., 64)` / `AlignedFree`), `NpgsqlConnection`, `NpgsqlCommand`, and `NpgsqlDataReader` deterministically via `using` / `await using`. Validate every span length, finiteness (`double.IsFinite`), and domain bound in C# before pinning (`fixed`) and crossing the C ABI.
+3. **Domain, Concurrency & Data Integrity (`architecture`, `aspnet-core`, `postgresql-queries-and-dml`):**
+   - **Modular Monolith Isolation:** Modules under `src/Modules/<Module>/` may only reference `Edgemont.SharedKernel`, `Edgemont.Planning.Native`, and sibling `*.Contracts` projects—never sibling implementations or foreign module SQL tables.
+   - **Exact Money & Domain Errors:** Persist monetary amounts as exact `long` (`BIGINT`) minor units via `Edgemont.SharedKernel.Money`; convert to `double` only at the math-solver boundary. Return `Result` / `Result<T>` for expected domain/validation failures rather than throwing exceptions for control flow.
+   - **Async & SQL Safety:** Propagate `CancellationToken` end-to-end on all async I/O and test methods (`TestContext.Current.CancellationToken` in xUnit v3). Never use `.Result` / `.Wait()` on async tasks, and never interpolate user input into SQL identifiers or values—use parameterized `Npgsql` commands exclusively.
+4. **Mandatory `.NET` End-of-Slice Verification & Code Review Gate (`xunit`, `run-tests`, `test-anti-patterns`, `code-review`):**
+   ```sh
+   dotnet build Edgemont.slnx
+   dotnet test --solution Edgemont.slnx
+   dotnet format Edgemont.slnx --verify-no-changes
+   ```
+   A C# slice is **not complete** until all three commands exit `0` and a `.agents/skills/code-review/SKILL.md` review has verified zero regressions, boundary drift, or missing tests.
