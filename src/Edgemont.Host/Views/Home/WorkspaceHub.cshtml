@@ -1,0 +1,119 @@
+@*
+  View DOM Contract:
+  - Workspace-level sidebar hub rendered inside `#workspace-main` for `/plans`, `/events`, `/track-record`, and `/ledger`.
+  - Lists every Strategy with live metrics and a direct link into the selected Strategy workspace section.
+  - All user-authored Strategy names are Razor-encoded and marked `hx-ignore`.
+*@
+@model Edgemont.Host.Models.WorkspaceHubViewModel
+@using Edgemont.Modules.Planning.Contracts
+@using Edgemont.Modules.Strategies.Contracts
+@{
+  ViewData["Title"] = Model.PageTitle;
+}
+
+<section class="container-fluid px-0">
+  <header class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 fw-semibold mb-1">@Model.PageTitle</h1>
+      <p class="text-muted mb-0">@Model.Subtitle</p>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/strategies/new">New Strategy</a>
+  </header>
+
+  @if (Model.Strategies.Count == 0)
+  {
+    <div class="card edgemont-card">
+      <div class="card-body py-4">
+        <h2 class="h6 fw-semibold mb-1">No Strategies Yet</h2>
+        <p class="text-muted mb-3">Create your first Strategy to unlock plans, scoped events, trading registers, and forecast tracking.</p>
+        <a class="btn btn-primary btn-sm" href="/strategies/new">Create Strategy</a>
+      </div>
+    </div>
+  }
+  else
+  {
+    <div class="row g-3">
+      @foreach (var card in Model.Strategies)
+      {
+        var s = card.Strategy;
+        string targetUrl = Model.SectionKey switch
+        {
+          "plans" => $"/strategies/{s.StrategyId}/plan",
+          "events" => $"/strategies/{s.StrategyId}/events",
+          "track-record" => $"/strategies/{s.StrategyId}/track-record",
+          _ => $"/strategies/{s.StrategyId}/ledger",
+        };
+        string buttonText = Model.SectionKey switch
+        {
+          "plans" => "Open Goal Plan",
+          "events" => "Browse Scoped Events",
+          "track-record" => "Open Track Record",
+          _ => "Open Trading Ledger",
+        };
+
+        <div class="col-md-6 col-xl-4">
+          <div class="card edgemont-card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h2 class="h6 fw-semibold mb-0" hx-ignore>@s.Name</h2>
+                <span class="badge text-bg-light border">@s.Status.ToDisplayLabel()</span>
+              </div>
+
+              @if (Model.SectionKey == "plans")
+              {
+                <div class="small text-muted mb-3">
+                  @if (card.ActivePlan is not null)
+                  {
+                    <div>Active: <strong>@card.ActivePlan.ChosenPosture.ToDisplayLabel()</strong></div>
+                    <div>@card.PendingPickCount pending picks · @card.ActivePlan.TotalAllocated.FormatPlain() allocated</div>
+                  }
+                  else if (card.DraftPlan is not null)
+                  {
+                    <div>Draft ready for review (@card.DraftPlan.Picks.Count picks)</div>
+                  }
+                  else
+                  {
+                    <div>No plan built yet · @s.Balances.AvailableCash.FormatPlain() free cash</div>
+                  }
+                </div>
+              }
+              else if (Model.SectionKey == "events")
+              {
+                <div class="small text-muted mb-3">
+                  <div>Target deadline: <strong>@s.TargetDate.ToString("yyyy-MM-dd")</strong></div>
+                  <div>@s.Categories.Count selected categories</div>
+                </div>
+              }
+              else if (Model.SectionKey == "track-record")
+              {
+                <div class="small text-muted mb-3">
+                  @if (card.TrackRecord.TotalScoredForecasts > 0)
+                  {
+                    <div>Average Skill: <strong>@card.TrackRecord.AverageAccuracyScore.ToString("0.0") / 100</strong></div>
+                    <div>Beat market: @card.TrackRecord.BeatMarketCount of @card.TrackRecord.TotalScoredForecasts</div>
+                  }
+                  else
+                  {
+                    <div>No settled forecasts scored yet</div>
+                  }
+                </div>
+              }
+              else
+              {
+                <div class="small text-muted mb-3">
+                  <div>Available Cash: <strong>@s.Balances.AvailableCash.FormatPlain()</strong></div>
+                  <div>Protected Reserve: <strong class="text-success">@s.Balances.ProtectedReserve.FormatPlain()</strong></div>
+                  <div>Locked in Trades: <strong>@s.Balances.LockedInTrades.FormatPlain()</strong></div>
+                </div>
+              }
+
+              <div class="mt-auto">
+                <a class="btn btn-outline-primary btn-sm" href="@targetUrl">@buttonText</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

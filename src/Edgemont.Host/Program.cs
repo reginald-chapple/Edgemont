@@ -1,4 +1,5 @@
 using Edgemont.Host.Middleware;
+using Edgemont.Host.Services;
 using Edgemont.Modules.Ledger;
 using Edgemont.Modules.MarketEvents;
 using Edgemont.Modules.Planning;
@@ -12,11 +13,14 @@ using Edgemont.SharedKernel;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddSingleton<IPlanningMathEngine, NativePlanningMathEngine>();
 builder.Services.AddSingleton<IWheelMathEngine, NativeWheelMathEngine>();
 builder.Services.AddSingleton<IArtifactObjectStore, InMemoryArtifactObjectStore>();
+builder.Services.AddScoped<WorkspaceDashboardAggregator>();
 
 string? postgresConnectionString = builder.Configuration.GetConnectionString("Edgemont");
 bool enableLiveVenues = builder.Configuration.GetValue<bool>("MarketEvents:EnableLiveVenues");

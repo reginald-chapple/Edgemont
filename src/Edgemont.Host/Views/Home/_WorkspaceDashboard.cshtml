@@ -1,0 +1,305 @@
+@*
+  Partial DOM Contract:
+  - Root element: `<section id="workspace-dashboard">`
+  - Targeted by `hx-get="/"` with `hx-target="#workspace-dashboard"`, `hx-swap="outerMorph"`, and `hx-disable` during flight.
+  - Response emits `Vary: HX-Request` so direct GET renders full layout while htmx requests swap only this region.
+  - All user-authored strategy names and event titles are Razor-encoded and marked `hx-ignore`.
+  - Uses native `<progress>` elements styled via `edgemont.css` (zero inline `style` attributes for strict CSP).
+*@
+@model Edgemont.Host.Models.WorkspaceHomeViewModel
+@using Edgemont.Modules.Planning.Contracts
+@using Edgemont.Modules.Strategies.Contracts
+@using Edgemont.SharedKernel
+
+<section id="workspace-dashboard" class="container-fluid px-0">
+  <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-semibold mb-1">Workspace Overview</h1>
+      <p class="text-muted mb-0">Track Goal Pace across every Strategy, act on prioritized picks, and compare forecast skill against dollar results.</p>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button"
+              class="btn btn-outline-secondary btn-sm"
+              hx-get="/"
+              hx-target="#workspace-dashboard"
+              hx-swap="outerMorph"
+              hx-disable>
+        Refresh Workspace
+      </button>
+      <a class="btn btn-primary" href="/strategies/new">New Strategy</a>
+    </div>
+  </header>
+
+  @* Top Workspace KPI Strip *@
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Available Cash</div>
+          <div class="h4 fw-bold mb-1">@Model.TotalAvailableCash.FormatPlain()</div>
+          <div class="small text-muted">Free to allocate across active plans</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Protected Reserve</div>
+          <div class="h4 fw-bold text-success mb-1">@Model.TotalProtectedReserve.FormatPlain()</div>
+          <div class="small text-muted">Safety floor kept out of trades</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Locked in Trades</div>
+          <div class="h4 fw-bold mb-1">@Model.TotalLockedInTrades.FormatPlain()</div>
+          <div class="small text-muted">@Model.ActiveStrategyCount active · @Model.GoalReachedCount goal reached</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card edgemont-card h-100">
+        <div class="card-body">
+          <div class="text-muted small mb-1">Net Realized Results</div>
+          <div class="h4 fw-bold @(Model.TotalNetRealizedPnL.AmountMinor >= 0 ? "text-success" : "text-danger") mb-1">
+            @Model.TotalNetRealizedPnL.FormatPlain()
+          </div>
+          <div class="small text-muted">
+            @if (Model.WorkspaceAverageAccuracyScore is double avgAcc)
+            {
+              <span>Skill: @avgAcc.ToString("0.0")/100 (@Model.TotalScoredForecasts scored)</span>
+            }
+            else
+            {
+              <span>No settled forecasts scored yet</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    @* Left Column: Active Strategies & Goal Pace *@
+    <div class="col-lg-7">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-semibold mb-0">Strategies &amp; Goal Pace</h2>
+        <a class="small text-decoration-none" href="/strategies">View all Strategies</a>
+      </div>
+
+      @if (Model.Strategies.Count == 0)
+      {
+        <div class="card edgemont-card">
+          <div class="card-body py-4">
+            <h3 class="h6 fw-semibold mb-1">Start your first Strategy</h3>
+            <p class="text-muted mb-3">
+              Pick one or more categories, set your starting cash, protected reserve, and financial goal.
+              Your trading register will be set up automatically.
+            </p>
+            <a class="btn btn-primary btn-sm" href="/strategies/new">Create Strategy</a>
+          </div>
+        </div>
+      }
+      else
+      {
+        <div class="d-flex flex-column gap-3">
+          @foreach (var card in Model.Strategies)
+          {
+            var s = card.Strategy;
+            string statusTone = s.Status switch
+            {
+              StrategyStatus.GoalReached => "text-bg-success",
+              StrategyStatus.Active => "text-bg-primary",
+              StrategyStatus.Paused => "text-bg-warning",
+              _ => "text-bg-secondary",
+            };
+            <div class="card edgemont-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <a class="h6 fw-semibold text-decoration-none text-reset" href="/strategies/@s.StrategyId" hx-ignore>@s.Name</a>
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                      @foreach (var cat in s.Categories)
+                      {
+                        <span class="badge text-bg-light border">@cat.ToDisplayLabel()</span>
+                      }
+                      <span class="badge text-bg-light border">@s.RiskPosture.ToDisplayLabel()</span>
+                    </div>
+                  </div>
+                  <span class="badge @statusTone">@s.Status.ToDisplayLabel()</span>
+                </div>
+
+                <div class="mb-2">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Goal Pace: <strong>@s.GoalProgress.CurrentEquity.FormatPlain()</strong> of @s.FinancialGoal.FormatPlain() (@s.GoalProgress.ProgressPercent%)</span>
+                    <span class="text-muted">
+                      @if (s.GoalProgress.IsGoalReached)
+                      {
+                        <span>Goal reached</span>
+                      }
+                      else if (s.GoalProgress.DaysRemaining >= 0)
+                      {
+                        <span>@s.GoalProgress.DaysRemaining days left · @s.GoalProgress.RemainingToGoal.FormatPlain() to go</span>
+                      }
+                      else
+                      {
+                        <span>Target date passed · @s.GoalProgress.RemainingToGoal.FormatPlain() to go</span>
+                      }
+                    </span>
+                  </div>
+                  <progress class="edgemont-progress w-100" value="@s.GoalProgress.ProgressPercent" max="100" aria-label="Goal progress"></progress>
+                </div>
+
+                <div class="row g-2 small text-muted mb-3">
+                  <div class="col-6 col-md-3">Cash: <strong class="text-body">@s.Balances.AvailableCash.FormatPlain()</strong></div>
+                  <div class="col-6 col-md-3">Reserve: <strong class="text-success">@s.Balances.ProtectedReserve.FormatPlain()</strong></div>
+                  <div class="col-6 col-md-3">Open Trades: <strong class="text-body">@card.OpenLotCount</strong></div>
+                  <div class="col-6 col-md-3">Pending Picks: <strong class="text-body">@card.PendingPickCount</strong></div>
+                </div>
+
+                @if (card.ActivePlan is not null)
+                {
+                  <div class="small text-muted mb-3">
+                    Active Plan: <strong>@card.ActivePlan.ChosenPosture.ToDisplayLabel()</strong> — @card.ActivePlan.GoalPaceStatus.ToDisplayLabel()
+                  </div>
+                }
+
+                <div class="d-flex flex-wrap gap-2">
+                  <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/plan">Goal Plan</a>
+                  <a class="btn btn-outline-secondary btn-sm" href="/strategies/@s.StrategyId/events">Events</a>
+                  <a class="btn btn-outline-secondary btn-sm" href="/strategies/@s.StrategyId/trades">Active Trades</a>
+                  <a class="btn btn-outline-secondary btn-sm" href="/strategies/@s.StrategyId/ledger">Ledger</a>
+                  <a class="btn btn-outline-secondary btn-sm" href="/strategies/@s.StrategyId/track-record">Track Record</a>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @* Right Column: Next Action Queue *@
+    <div class="col-lg-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-semibold mb-0">Next Action Queue</h2>
+        <span class="badge text-bg-light border">@Model.NextActions.Count queued</span>
+      </div>
+
+      @if (Model.NextActions.Count == 0)
+      {
+        <div class="card edgemont-card">
+          <div class="card-body py-4">
+            <p class="text-muted mb-0">
+              All caught up. Create a Strategy or refresh scoped events to surface your next prioritized picks and settlements.
+            </p>
+          </div>
+        </div>
+      }
+      else
+      {
+        <div class="list-group shadow-sm">
+          @foreach (var item in Model.NextActions)
+          {
+            <div class="list-group-item edgemont-action-item py-3">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <div>
+                  <span class="badge text-bg-@item.BadgeTone me-1">@item.BadgeText</span>
+                  <span class="small text-muted" hx-ignore>@item.StrategyName</span>
+                </div>
+                <a class="btn btn-sm btn-outline-primary flex-shrink-0" href="@item.ActionUrl">@item.ActionLabel</a>
+              </div>
+              <div class="fw-semibold" hx-ignore>@item.Title</div>
+              <div class="small text-muted">@item.Detail</div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @* Bottom Section: Skill vs. Results (Dollar P&L) Analytics *@
+  <div class="card edgemont-card">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+          <h2 class="h5 fw-semibold mb-0">Skill vs. Dollar Results</h2>
+          <p class="small text-muted mb-0">Compare your calibrated Playbook forecast accuracy against realized gains, losses, and fees.</p>
+        </div>
+        @if (Model.TotalScoredForecasts > 0 && Model.WorkspaceAverageAccuracyScore is double overallAcc)
+        {
+          <div class="d-flex gap-2 small">
+            <span class="badge text-bg-light border">Avg Skill: @overallAcc.ToString("0.0")/100</span>
+            @if (Model.WorkspaceAverageMarketScore is double mktAvg)
+            {
+              <span class="badge text-bg-light border">Market Avg: @mktAvg.ToString("0.0")/100</span>
+            }
+            <span class="badge text-bg-success">Beat Market: @Model.WorkspaceBeatMarketCount / @Model.TotalScoredForecasts</span>
+          </div>
+        }
+      </div>
+
+      @if (Model.SkillVsResults.Count == 0)
+      {
+        <p class="text-muted mb-0">Forecast skill and realized dollar results will appear here once you create a Strategy and settle trades.</p>
+      }
+      else
+      {
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th class="text-end">Scored Forecasts</th>
+                <th class="text-end">Forecast Skill</th>
+                <th class="text-end">Beat Market</th>
+                <th class="text-end">Trading Gains</th>
+                <th class="text-end">Trading Losses</th>
+                <th class="text-end">Fees</th>
+                <th class="text-end">Net Results</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var row in Model.SkillVsResults)
+              {
+                <tr>
+                  <td>
+                    <a class="text-decoration-none fw-semibold" href="/strategies/@row.StrategyId/track-record" hx-ignore>@row.StrategyName</a>
+                  </td>
+                  <td class="text-end">@row.ScoredForecasts</td>
+                  <td class="text-end">
+                    @if (row.AverageAccuracyScore is double acc)
+                    {
+                      <span>@acc.ToString("0.0") / 100</span>
+                    }
+                    else
+                    {
+                      <span class="text-muted">—</span>
+                    }
+                  </td>
+                  <td class="text-end">
+                    @if (row.ScoredForecasts > 0)
+                    {
+                      <span>@row.BeatMarketCount / @row.ScoredForecasts</span>
+                    }
+                    else
+                    {
+                      <span class="text-muted">—</span>
+                    }
+                  </td>
+                  <td class="text-end text-success">@row.TotalGains.FormatPlain()</td>
+                  <td class="text-end text-danger">@row.TotalLosses.FormatPlain()</td>
+                  <td class="text-end text-muted">@row.TotalFees.FormatPlain()</td>
+                  <td class="text-end fw-semibold @(row.NetRealizedPnL.AmountMinor >= 0 ? "text-success" : "text-danger")">
+                    @row.NetRealizedPnL.FormatPlain()
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

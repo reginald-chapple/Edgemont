@@ -203,4 +203,39 @@ public sealed class ArchitectureAndCopyTests
         using HttpResponseMessage health = await client.GetAsync("/health", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, health.StatusCode);
     }
+
+    [Fact]
+    public void HostControllersAndServicesDependOnlyOnModuleContractsNeverImplementations()
+    {
+        Assembly hostAsm = typeof(Program).Assembly;
+        Type[] hostTypes = hostAsm
+            .GetTypes()
+            .Where(t =>
+                t.Namespace is not null &&
+                (t.Namespace.StartsWith("Edgemont.Host.Controllers", StringComparison.Ordinal) ||
+                 t.Namespace.StartsWith("Edgemont.Host.Services", StringComparison.Ordinal)))
+            .ToArray();
+
+        Assert.NotEmpty(hostTypes);
+
+        foreach (Type type in hostTypes)
+        {
+            IEnumerable<Type> referencedTypes = type
+                .GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .SelectMany(c => c.GetParameters().Select(p => p.ParameterType))
+                .Concat(type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static).Select(f => f.FieldType));
+
+            foreach (Type dep in referencedTypes)
+            {
+                string asmName = dep.Assembly.GetName().Name ?? string.Empty;
+                bool isForbiddenModuleImpl =
+                    asmName.StartsWith("Edgemont.Modules.", StringComparison.OrdinalIgnoreCase) &&
+                    !asmName.EndsWith(".Contracts", StringComparison.OrdinalIgnoreCase);
+
+                Assert.False(
+                    isForbiddenModuleImpl,
+                    $"Host type {type.FullName} directly depends on module implementation assembly {asmName} via {dep.FullName}.");
+            }
+        }
+    }
 }

@@ -42,6 +42,18 @@
   border: 1px solid rgba(44, 45, 50, 0.1);
 }
 
+.edgemont-action-item {
+  background-color: var(--edgemont-surface);
+  border-color: rgba(44, 45, 50, 0.1);
+}
+
+.edgemont-progress {
+  height: 0.65rem;
+  border-radius: 999px;
+  overflow: hidden;
+  accent-color: var(--bs-primary);
+}
+
 .btn-primary {
   --bs-btn-bg: #FC5315;
   --bs-btn-border-color: #FC5315;

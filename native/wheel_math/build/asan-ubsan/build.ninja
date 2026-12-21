@@ -225,8 +225,6 @@ build CMakeFiles/wheel_math.dir/src/abi.cpp.o: CXX_COMPILER__wheel_math_unscanne
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/coherence.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/coherence.cpp || cmake_object_order_depends_target_wheel_math
@@ -237,8 +235,6 @@ build CMakeFiles/wheel_math.dir/src/coherence.cpp.o: CXX_COMPILER__wheel_math_un
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_ratings.cpp || cmake_object_order_depends_target_wheel_math
@@ -249,8 +245,6 @@ build CMakeFiles/wheel_math.dir/src/sports_ratings.cpp.o: CXX_COMPILER__wheel_ma
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/sports_scores.cpp || cmake_object_order_depends_target_wheel_math
@@ -261,8 +255,6 @@ build CMakeFiles/wheel_math.dir/src/sports_scores.cpp.o: CXX_COMPILER__wheel_mat
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/elections.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/elections.cpp || cmake_object_order_depends_target_wheel_math
@@ -273,8 +265,6 @@ build CMakeFiles/wheel_math.dir/src/elections.cpp.o: CXX_COMPILER__wheel_math_un
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/macro.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/macro.cpp || cmake_object_order_depends_target_wheel_math
@@ -285,8 +275,6 @@ build CMakeFiles/wheel_math.dir/src/macro.cpp.o: CXX_COMPILER__wheel_math_unscan
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/assets.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/assets.cpp || cmake_object_order_depends_target_wheel_math
@@ -297,8 +285,6 @@ build CMakeFiles/wheel_math.dir/src/assets.cpp.o: CXX_COMPILER__wheel_math_unsca
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/weather_counts.cpp || cmake_object_order_depends_target_wheel_math
@@ -309,8 +295,6 @@ build CMakeFiles/wheel_math.dir/src/weather_counts.cpp.o: CXX_COMPILER__wheel_ma
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 build CMakeFiles/wheel_math.dir/src/odds.cpp.o: CXX_COMPILER__wheel_math_unscanned_Debug /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/src/odds.cpp || cmake_object_order_depends_target_wheel_math
@@ -321,8 +305,6 @@ build CMakeFiles/wheel_math.dir/src/odds.cpp.o: CXX_COMPILER__wheel_math_unscann
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math.dir/src
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
-  TARGET_PDB = libwheel_math.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 
@@ -344,9 +326,8 @@ build libwheel_math.0.1.0.dylib: CXX_SHARED_LIBRARY_LINKER__wheel_math_Debug CMa
   PRE_LINK = :
   SONAME = libwheel_math.0.dylib
   SONAME_FLAG = -install_name
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math.dir/
   TARGET_FILE = libwheel_math.0.1.0.dylib
-  TARGET_PDB = libwheel_math.pdb
+  TARGET_PDB = wheel_math.dylib.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math.dir
 
 
@@ -372,8 +353,6 @@ build CMakeFiles/wheel_math_tests.dir/tests/test_abi.cpp.o: CXX_COMPILER__wheel_
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_tests.dir/
-  TARGET_PDB = wheel_math_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_tests.dir
 
 
@@ -392,9 +371,8 @@ build wheel_math_tests: CXX_EXECUTABLE_LINKER__wheel_math_tests_Debug CMakeFiles
   OBJECT_DIR = CMakeFiles/wheel_math_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_tests.dir/
   TARGET_FILE = wheel_math_tests
-  TARGET_PDB = wheel_math_tests.pdb
+  TARGET_PDB = wheel_math_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_tests.dir
 
 # =============================================================================
@@ -413,8 +391,6 @@ build CMakeFiles/wheel_math_coherence_tests.dir/tests/test_coherence.cpp.o: CXX_
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include -isystem /opt/homebrew/include
   OBJECT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_coherence_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_coherence_tests.dir/
-  TARGET_PDB = wheel_math_coherence_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
 
 
@@ -433,9 +409,8 @@ build wheel_math_coherence_tests: CXX_EXECUTABLE_LINKER__wheel_math_coherence_te
   OBJECT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_coherence_tests.dir/
   TARGET_FILE = wheel_math_coherence_tests
-  TARGET_PDB = wheel_math_coherence_tests.pdb
+  TARGET_PDB = wheel_math_coherence_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_coherence_tests.dir
 
 # =============================================================================
@@ -454,8 +429,6 @@ build CMakeFiles/wheel_math_sports_ratings_tests.dir/tests/test_sports_ratings.c
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_ratings_tests.dir/
-  TARGET_PDB = wheel_math_sports_ratings_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
 
 
@@ -474,9 +447,8 @@ build wheel_math_sports_ratings_tests: CXX_EXECUTABLE_LINKER__wheel_math_sports_
   OBJECT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_ratings_tests.dir/
   TARGET_FILE = wheel_math_sports_ratings_tests
-  TARGET_PDB = wheel_math_sports_ratings_tests.pdb
+  TARGET_PDB = wheel_math_sports_ratings_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_ratings_tests.dir
 
 # =============================================================================
@@ -495,8 +467,6 @@ build CMakeFiles/wheel_math_sports_scores_tests.dir/tests/test_sports_scores.cpp
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_scores_tests.dir/
-  TARGET_PDB = wheel_math_sports_scores_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
 
 
@@ -515,9 +485,8 @@ build wheel_math_sports_scores_tests: CXX_EXECUTABLE_LINKER__wheel_math_sports_s
   OBJECT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_sports_scores_tests.dir/
   TARGET_FILE = wheel_math_sports_scores_tests
-  TARGET_PDB = wheel_math_sports_scores_tests.pdb
+  TARGET_PDB = wheel_math_sports_scores_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_sports_scores_tests.dir
 
 # =============================================================================
@@ -536,8 +505,6 @@ build CMakeFiles/wheel_math_elections_tests.dir/tests/test_elections.cpp.o: CXX_
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_elections_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_elections_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_elections_tests.dir/
-  TARGET_PDB = wheel_math_elections_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_elections_tests.dir
 
 
@@ -556,9 +523,8 @@ build wheel_math_elections_tests: CXX_EXECUTABLE_LINKER__wheel_math_elections_te
   OBJECT_DIR = CMakeFiles/wheel_math_elections_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_elections_tests.dir/
   TARGET_FILE = wheel_math_elections_tests
-  TARGET_PDB = wheel_math_elections_tests.pdb
+  TARGET_PDB = wheel_math_elections_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_elections_tests.dir
 
 # =============================================================================
@@ -577,8 +543,6 @@ build CMakeFiles/wheel_math_macro_tests.dir/tests/test_macro.cpp.o: CXX_COMPILER
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_macro_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_macro_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_macro_tests.dir/
-  TARGET_PDB = wheel_math_macro_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_macro_tests.dir
 
 
@@ -597,9 +561,8 @@ build wheel_math_macro_tests: CXX_EXECUTABLE_LINKER__wheel_math_macro_tests_Debu
   OBJECT_DIR = CMakeFiles/wheel_math_macro_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_macro_tests.dir/
   TARGET_FILE = wheel_math_macro_tests
-  TARGET_PDB = wheel_math_macro_tests.pdb
+  TARGET_PDB = wheel_math_macro_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_macro_tests.dir
 
 # =============================================================================
@@ -618,8 +581,6 @@ build CMakeFiles/wheel_math_assets_tests.dir/tests/test_assets.cpp.o: CXX_COMPIL
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_assets_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_assets_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_assets_tests.dir/
-  TARGET_PDB = wheel_math_assets_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_assets_tests.dir
 
 
@@ -638,9 +599,8 @@ build wheel_math_assets_tests: CXX_EXECUTABLE_LINKER__wheel_math_assets_tests_De
   OBJECT_DIR = CMakeFiles/wheel_math_assets_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_assets_tests.dir/
   TARGET_FILE = wheel_math_assets_tests
-  TARGET_PDB = wheel_math_assets_tests.pdb
+  TARGET_PDB = wheel_math_assets_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_assets_tests.dir
 
 # =============================================================================
@@ -659,8 +619,6 @@ build CMakeFiles/wheel_math_weather_counts_tests.dir/tests/test_weather_counts.c
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_weather_counts_tests.dir/
-  TARGET_PDB = wheel_math_weather_counts_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
 
 
@@ -679,9 +637,8 @@ build wheel_math_weather_counts_tests: CXX_EXECUTABLE_LINKER__wheel_math_weather
   OBJECT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_weather_counts_tests.dir/
   TARGET_FILE = wheel_math_weather_counts_tests
-  TARGET_PDB = wheel_math_weather_counts_tests.pdb
+  TARGET_PDB = wheel_math_weather_counts_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_weather_counts_tests.dir
 
 # =============================================================================
@@ -700,8 +657,6 @@ build CMakeFiles/wheel_math_hardening_tests.dir/tests/test_hardening_and_concurr
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_hardening_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_hardening_tests.dir/
-  TARGET_PDB = wheel_math_hardening_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
 
 
@@ -720,9 +675,8 @@ build wheel_math_hardening_tests: CXX_EXECUTABLE_LINKER__wheel_math_hardening_te
   OBJECT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_hardening_tests.dir/
   TARGET_FILE = wheel_math_hardening_tests
-  TARGET_PDB = wheel_math_hardening_tests.pdb
+  TARGET_PDB = wheel_math_hardening_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_hardening_tests.dir
 
 # =============================================================================
@@ -741,8 +695,6 @@ build CMakeFiles/wheel_math_odds_tests.dir/tests/test_odds.cpp.o: CXX_COMPILER__
   INCLUDES = -I/Users/reginaldchapple/Developer/Edgemont/native/wheel_math/include
   OBJECT_DIR = CMakeFiles/wheel_math_odds_tests.dir
   OBJECT_FILE_DIR = CMakeFiles/wheel_math_odds_tests.dir/tests
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_odds_tests.dir/
-  TARGET_PDB = wheel_math_odds_tests.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_odds_tests.dir
 
 
@@ -761,9 +713,8 @@ build wheel_math_odds_tests: CXX_EXECUTABLE_LINKER__wheel_math_odds_tests_Debug 
   OBJECT_DIR = CMakeFiles/wheel_math_odds_tests.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/wheel_math_odds_tests.dir/
   TARGET_FILE = wheel_math_odds_tests
-  TARGET_PDB = wheel_math_odds_tests.pdb
+  TARGET_PDB = wheel_math_odds_tests.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/wheel_math_odds_tests.dir
 
 
@@ -1048,14 +999,14 @@ build all: phony libwheel_math.dylib wheel_math_tests wheel_math_coherence_tests
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/cmake_install.cmake /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CTestTestfile.cmake: RERUN_CMAKE | /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXCompiler.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeCompilerIdDetection.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake /opt/homebrew/share/cmake/Modules/CMakeSystem.cmake.in /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCompilerCommon.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake /opt/homebrew/share/cmake/Modules/Internal/FeatureTesting.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Determine-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake
+build build.ninja /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/cmake_install.cmake /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/build/asan-ubsan/CTestTestfile.cmake: RERUN_CMAKE | /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXCompiler.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeCompilerIdDetection.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake /opt/homebrew/share/cmake/Modules/CMakeSystem.cmake.in /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCompilerCommon.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PellesC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake /opt/homebrew/share/cmake/Modules/Internal/FeatureTesting.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Determine-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake: phony
+build /Users/reginaldchapple/Developer/Edgemont/native/wheel_math/CMakeLists.txt /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfig.cmake /opt/homebrew/lib/cmake/Boost-1.92.0/BoostConfigVersion.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config-version.cmake /opt/homebrew/lib/cmake/boost_headers-1.92.0/boost_headers-config.cmake /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CTest.cmake /opt/homebrew/share/cmake/Modules/CTestTargets.cmake /opt/homebrew/share/cmake/Modules/CTestUseLaunchers.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/DartConfiguration.tcl.in /opt/homebrew/share/cmake/Modules/GNUInstallDirs.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Templates/CTestScript.cmake.in CMakeCache.txt CMakeFiles/4.4.5/CMakeCXXCompiler.cmake CMakeFiles/4.4.5/CMakeSystem.cmake: phony
 
 
 #############################################

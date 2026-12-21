@@ -1,45 +1,12 @@
 @*
   View DOM Contract:
   - Workspace Home landing view rendered inside `#workspace-main`.
+  - Delegates live dashboard markup to `_WorkspaceDashboard` (`#workspace-dashboard`) for htmx 4 outerMorph refreshes.
   - Uses strictly plain-English copy with zero technical, solver, or accounting jargon.
 *@
+@model Edgemont.Host.Models.WorkspaceHomeViewModel
 @{
   ViewData["Title"] = "Dashboard";
 }
 
-<section class="container-fluid px-0">
-  <header class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h1 class="h3 fw-semibold mb-1">Workspace Overview</h1>
-      <p class="text-muted mb-0">Plan your goals, protect your reserve, and track every trade in one place.</p>
-    </div>
-    <a class="btn btn-primary" href="/strategies/new">New Strategy</a>
-  </header>
-
-  <div class="row g-3">
-    <div class="col-md-4">
-      <div class="card edgemont-card h-100">
-        <div class="card-body">
-          <div class="text-muted small mb-1">Available Cash</div>
-          <div class="h4 fw-bold mb-0">$0.00</div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card edgemont-card h-100">
-        <div class="card-body">
-          <div class="text-muted small mb-1">Protected Reserve</div>
-          <div class="h4 fw-bold mb-0 text-success">$0.00</div>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card edgemont-card h-100">
-        <div class="card-body">
-          <div class="text-muted small mb-1">Locked in Trades</div>
-          <div class="h4 fw-bold mb-0">$0.00</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+@await Html.PartialAsync("_WorkspaceDashboard", Model)

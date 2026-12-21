@@ -1,6 +1,6 @@
-core_substrate 2 0.0994028
-scheduling 2 0.0647613
-resource 2 0.0601589
-risk_mpc 2 0.0563472
-cvar_milp 1 0.113193
+core_substrate 3 0.039234
+scheduling 3 0.00228967
+resource 3 0.00231065
+risk_mpc 3 0.00221008
+cvar_milp 2 0.00155706
 ---

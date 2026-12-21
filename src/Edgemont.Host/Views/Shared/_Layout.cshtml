@@ -2,8 +2,23 @@
   Layout DOM Contract:
   - Root layout for all Edgemont MVC pages using Bootstrap 5.3 + htmx 4.0 + docs/PALETTE.md tokens.
   - Configures htmx 4 with explicit inheritance, same-origin mode, and morphIgnore for style attributes.
+  - Live sidebar navigation covers Dashboard, Strategies, Active Plans, Scoped Events, Track Record, and Ledger.
   - Main content container `#workspace-main` supports boosted/morph navigation without breaking focus.
 *@
+@{
+  string currentPath = ViewContext.HttpContext.Request.Path.Value ?? "/";
+  bool isDashboard = string.Equals(currentPath, "/", StringComparison.OrdinalIgnoreCase);
+  bool isPlans = currentPath.StartsWith("/plans", StringComparison.OrdinalIgnoreCase)
+                 || currentPath.Contains("/plan", StringComparison.OrdinalIgnoreCase);
+  bool isEvents = currentPath.StartsWith("/events", StringComparison.OrdinalIgnoreCase)
+                  || currentPath.Contains("/events", StringComparison.OrdinalIgnoreCase);
+  bool isTrackRecord = currentPath.StartsWith("/track-record", StringComparison.OrdinalIgnoreCase)
+                       || currentPath.Contains("/track-record", StringComparison.OrdinalIgnoreCase);
+  bool isLedger = currentPath.StartsWith("/ledger", StringComparison.OrdinalIgnoreCase)
+                  || currentPath.Contains("/ledger", StringComparison.OrdinalIgnoreCase);
+  bool isStrategies = !isDashboard && !isPlans && !isEvents && !isTrackRecord && !isLedger
+                      && currentPath.StartsWith("/strategies", StringComparison.OrdinalIgnoreCase);
+}
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 <head>
@@ -16,17 +31,29 @@
 </head>
 <body class="edgemont-body">
   <div class="d-flex min-vh-100">
-    <nav class="edgemont-sidebar d-flex flex-column p-3" aria-label="Primary navigation">
+    <nav class="edgemont-sidebar d-flex flex-column p-3 flex-shrink-0" aria-label="Primary navigation">
       <a class="edgemont-brand text-decoration-none fw-bold fs-5 mb-4" href="/">Edgemont</a>
       <ul class="nav nav-pills flex-column gap-1 mb-auto">
         <li class="nav-item">
-          <a class="nav-link active" href="/">Dashboard</a>
+          <a class="nav-link @(isDashboard ? "active" : "")" href="/">Dashboard</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/strategies">Strategies</a>
+          <a class="nav-link @(isStrategies ? "active" : "")" href="/strategies">Strategies</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link @(isPlans ? "active" : "")" href="/plans">Active Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link @(isEvents ? "active" : "")" href="/events">Scoped Events</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link @(isTrackRecord ? "active" : "")" href="/track-record">Track Record</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link @(isLedger ? "active" : "")" href="/ledger">Ledger</a>
         </li>
       </ul>
-      <div class="small text-muted pt-3 border-top">
+      <div class="small text-secondary pt-3 border-top border-secondary-subtle">
         Local Workspace
       </div>
     </nav>
