@@ -1,0 +1,50 @@
+/* Edgemont Back-Office Palette — sourced from docs/PALETTE.md */
+:root {
+  --bs-primary: #FC5315;
+  --bs-secondary: #FF9300;
+  --bs-success: #15574A;
+  --bs-danger: #DF0139;
+  --bs-warning: #EBAE29;
+  --bs-info: #0DC6FF;
+  --bs-light: #F1EFEA;
+  --bs-dark: #2C2D32;
+  --edgemont-surface: #FFFFFF;
+  --edgemont-bg: #F1EFEA;
+  --edgemont-ink: #2C2D32;
+}
+
+.edgemont-body {
+  background-color: var(--edgemont-bg);
+  color: var(--edgemont-ink);
+}
+
+.edgemont-sidebar {
+  width: 240px;
+  background-color: var(--bs-dark);
+  color: var(--bs-light);
+}
+
+.edgemont-brand {
+  color: var(--bs-primary);
+}
+
+.edgemont-sidebar .nav-link {
+  color: var(--bs-light);
+}
+
+.edgemont-sidebar .nav-link.active {
+  background-color: var(--bs-primary);
+  color: #FFFFFF;
+}
+
+.edgemont-card {
+  background-color: var(--edgemont-surface);
+  border: 1px solid rgba(44, 45, 50, 0.1);
+}
+
+.btn-primary {
+  --bs-btn-bg: #FC5315;
+  --bs-btn-border-color: #FC5315;
+  --bs-btn-hover-bg: #E0460E;
+  --bs-btn-hover-border-color: #E0460E;
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Planning.Native.Tests</AssemblyName>
+    <RootNamespace>Edgemont.Planning.Native.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="..\..\src\Edgemont.Planning.Native\Edgemont.Planning.Native.csproj" />
+  </ItemGroup>
+</Project>

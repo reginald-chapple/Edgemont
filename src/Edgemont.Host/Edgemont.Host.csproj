@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Host</AssemblyName>
+    <RootNamespace>Edgemont.Host</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\Edgemont.Planning.Native\Edgemont.Planning.Native.csproj" />
+    <ProjectReference Include="..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Planning.Native</AssemblyName>
+    <RootNamespace>Edgemont.Planning.Native</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

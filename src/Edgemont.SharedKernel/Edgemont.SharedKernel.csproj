@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.SharedKernel</AssemblyName>
+    <RootNamespace>Edgemont.SharedKernel</RootNamespace>
+  </PropertyGroup>
+</Project>

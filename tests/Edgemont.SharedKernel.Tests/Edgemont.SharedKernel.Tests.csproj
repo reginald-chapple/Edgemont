@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.SharedKernel.Tests</AssemblyName>
+    <RootNamespace>Edgemont.SharedKernel.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="..\..\src\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\src\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+  </ItemGroup>
+</Project>

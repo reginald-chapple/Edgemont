@@ -1,0 +1,56 @@
+using System.Net;
+using System.Reflection;
+using Edgemont.SharedKernel;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Xunit;
+
+namespace Edgemont.Architecture.Tests;
+
+public sealed class ArchitectureAndCopyTests
+{
+    private static readonly string[] ForbiddenUiTokens =
+    [
+        "CVaR",
+        "MILP",
+        "Sobol",
+        "EVPI",
+        "Kelly",
+        "PostgreSQL",
+        "RustFS",
+        "SearXNG",
+        "Debit",
+        "Credit",
+    ];
+
+    [Fact]
+    public void SharedKernelHasZeroFrameworkOrPersistenceDependencies()
+    {
+        Assembly asm = typeof(Money).Assembly;
+        string[] referenced = asm.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToArray();
+        Assert.DoesNotContain(referenced, r => r.StartsWith("Npgsql", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(referenced, r => r.StartsWith("Microsoft.AspNetCore", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task WorkspaceHomeRendersPlainEnglishWithSecurityHeaders()
+    {
+        await using WebApplicationFactory<Program> factory = new();
+        using HttpClient client = factory.CreateClient();
+
+        using HttpResponseMessage response = await client.GetAsync("/", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.Contains("X-Frame-Options"));
+        Assert.True(response.Headers.Contains("X-Content-Type-Options"));
+        Assert.True(response.Headers.Contains("Content-Security-Policy"));
+        Assert.Contains("HX-Request", response.Headers.Vary, StringComparer.OrdinalIgnoreCase);
+
+        string html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        foreach (string token in ForbiddenUiTokens)
+        {
+            Assert.DoesNotContain(token, html, StringComparison.OrdinalIgnoreCase);
+        }
+
+        using HttpResponseMessage health = await client.GetAsync("/health", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, health.StatusCode);
+    }
+}

@@ -1,0 +1,42 @@
+@*
+  Layout DOM Contract:
+  - Root layout for all Edgemont MVC pages using Bootstrap 5.3 + htmx 4.0 + docs/PALETTE.md tokens.
+  - Configures htmx 4 with explicit inheritance, same-origin mode, and morphIgnore for style attributes.
+  - Main content container `#workspace-main` supports boosted/morph navigation without breaking focus.
+*@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="htmx-config" content='{"mode":"same-origin","morphIgnore":["data-htmx-powered","style"]}' />
+  <title>@ViewData["Title"] — Edgemont</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="~/css/edgemont.css" asp-append-version="true" />
+</head>
+<body class="edgemont-body">
+  <div class="d-flex min-vh-100">
+    <nav class="edgemont-sidebar d-flex flex-column p-3" aria-label="Primary navigation">
+      <a class="edgemont-brand text-decoration-none fw-bold fs-5 mb-4" href="/">Edgemont</a>
+      <ul class="nav nav-pills flex-column gap-1 mb-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="/">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/strategies">Strategies</a>
+        </li>
+      </ul>
+      <div class="small text-muted pt-3 border-top">
+        Local Workspace
+      </div>
+    </nav>
+
+    <main id="workspace-main" class="flex-grow-1 p-4">
+      @RenderBody()
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0-alpha5/dist/htmx.min.js" defer></script>
+</body>
+</html>

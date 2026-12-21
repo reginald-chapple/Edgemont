@@ -1,3 +1,10 @@
 {
-    "cmake.sourceDirectory": "/Users/reginaldchapple/Developer/Edgemont/native"
+    "cmake.sourceDirectory": [
+        "${workspaceFolder}/native/engine",
+        "${workspaceFolder}/native/wheel_math"
+    ],
+    "cmake.useCMakePresets": "always",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.cppStandard": "c++23",
+    "C_Cpp.default.cStandard": "c99"
 }
