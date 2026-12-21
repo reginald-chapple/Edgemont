@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.MarketEvents.Tests</AssemblyName>
+    <RootNamespace>Edgemont.Modules.MarketEvents.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <ProjectReference Include="..\..\src\Edgemont.Host\Edgemont.Host.csproj" />
+    <ProjectReference Include="..\..\src\Modules\MarketEvents\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\MarketEvents\Edgemont.Modules.MarketEvents\Edgemont.Modules.MarketEvents.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Strategies\Edgemont.Modules.Strategies.Contracts\Edgemont.Modules.Strategies.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Strategies\Edgemont.Modules.Strategies\Edgemont.Modules.Strategies.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Ledger\Edgemont.Modules.Ledger\Edgemont.Modules.Ledger.csproj" />
+  </ItemGroup>
+</Project>

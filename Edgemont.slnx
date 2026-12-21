@@ -8,6 +8,8 @@
     <Project Path="src/Modules/Ledger/Edgemont.Modules.Ledger/Edgemont.Modules.Ledger.csproj" />
     <Project Path="src/Modules/Strategies/Edgemont.Modules.Strategies.Contracts/Edgemont.Modules.Strategies.Contracts.csproj" />
     <Project Path="src/Modules/Strategies/Edgemont.Modules.Strategies/Edgemont.Modules.Strategies.csproj" />
+    <Project Path="src/Modules/MarketEvents/Edgemont.Modules.MarketEvents.Contracts/Edgemont.Modules.MarketEvents.Contracts.csproj" />
+    <Project Path="src/Modules/MarketEvents/Edgemont.Modules.MarketEvents/Edgemont.Modules.MarketEvents.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Edgemont.SharedKernel.Tests/Edgemont.SharedKernel.Tests.csproj" />
@@ -15,5 +17,6 @@
     <Project Path="tests/Edgemont.Architecture.Tests/Edgemont.Architecture.Tests.csproj" />
     <Project Path="tests/Edgemont.Modules.Ledger.Tests/Edgemont.Modules.Ledger.Tests.csproj" />
     <Project Path="tests/Edgemont.Modules.Strategies.Tests/Edgemont.Modules.Strategies.Tests.csproj" />
+    <Project Path="tests/Edgemont.Modules.MarketEvents.Tests/Edgemont.Modules.MarketEvents.Tests.csproj" />
   </Folder>
 </Solution>

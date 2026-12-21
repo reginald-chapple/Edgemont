@@ -1,5 +1,6 @@
 using Edgemont.Host.Middleware;
 using Edgemont.Modules.Ledger;
+using Edgemont.Modules.MarketEvents;
 using Edgemont.Modules.Strategies;
 using Edgemont.Persistence;
 using Edgemont.Planning.Native;
@@ -14,8 +15,10 @@ builder.Services.AddSingleton<IWheelMathEngine, NativeWheelMathEngine>();
 builder.Services.AddSingleton<IArtifactObjectStore, InMemoryArtifactObjectStore>();
 
 string? postgresConnectionString = builder.Configuration.GetConnectionString("Edgemont");
+bool enableLiveVenues = builder.Configuration.GetValue<bool>("MarketEvents:EnableLiveVenues");
 builder.Services.AddLedgerModule(postgresConnectionString);
 builder.Services.AddStrategiesModule(postgresConnectionString);
+builder.Services.AddMarketEventsModule(postgresConnectionString, enableLiveVenues);
 
 WebApplication app = builder.Build();
 

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Edgemont.Modules.MarketEvents</AssemblyName>
+    <RootNamespace>Edgemont.Modules.MarketEvents</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <ProjectReference Include="..\Edgemont.Modules.MarketEvents.Contracts\Edgemont.Modules.MarketEvents.Contracts.csproj" />
+    <ProjectReference Include="..\..\Strategies\Edgemont.Modules.Strategies.Contracts\Edgemont.Modules.Strategies.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.SharedKernel\Edgemont.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.Planning.Native\Edgemont.Planning.Native.csproj" />
+    <ProjectReference Include="..\..\..\Edgemont.Persistence\Edgemont.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Edgemont.Modules.MarketEvents.Tests" />
+  </ItemGroup>
+</Project>

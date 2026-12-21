@@ -1,0 +1,183 @@
+@*
+  Partial DOM Contract:
+  - Root element: `#scoped-events-panel` (swapped via htmx 4 `innerMorph` / `outerMorph`).
+  - Expects `HX-Request: true` for partial rendering; `Vary: HX-Request` is emitted globally by middleware.
+  - All mutating forms include ASP.NET Core antiforgery tokens, `hx-disable="this"`, and `hx-sync="this:replace"`.
+  - All external venue titles, subtitles, and tickers are Razor-escaped and wrapped with `hx-ignore`.
+  - Strictly plain-English copy: zero internal service names or solver/accounting jargon.
+*@
+@model Edgemont.Host.Models.ScopedEventsPageViewModel
+@using Edgemont.Modules.MarketEvents.Contracts
+@using Edgemont.SharedKernel
+@{
+  var s = Model.Strategy;
+}
+
+<div id="scoped-events-panel">
+  @if (!string.IsNullOrEmpty(Model.Notice))
+  {
+    <div class="alert alert-success py-2 px-3 mb-3" role="status">@Model.Notice</div>
+  }
+  @if (!string.IsNullOrEmpty(Model.Error))
+  {
+    <div class="alert alert-danger py-2 px-3 mb-3" role="alert">@Model.Error</div>
+  }
+  @if (Model.Warnings.Count > 0)
+  {
+    <div class="alert alert-warning py-2 px-3 mb-3" role="status">
+      <div class="fw-semibold small mb-1">Venue Notices</div>
+      <ul class="mb-0 small">
+        @foreach (string w in Model.Warnings)
+        {
+          <li hx-ignore>@w</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div class="card edgemont-card mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h2 class="h5 fw-semibold mb-1">Scoped Market Events</h2>
+        <div class="small text-muted">
+          Categories:
+          @foreach (var cat in s.Categories)
+          {
+            <span class="badge text-bg-secondary me-1">@cat.ToDisplayLabel()</span>
+          }
+          &middot; Target Date: <strong>@s.TargetDate.ToString("yyyy-MM-dd")</strong>
+          &middot; Matching Open Events: <strong>@Model.Events.Count</strong>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <form method="get"
+              action="/strategies/@s.StrategyId/events"
+              hx-get="/strategies/@s.StrategyId/events"
+              hx-target="#scoped-events-panel"
+              hx-swap="outerMorph"
+              hx-sync="this:replace"
+              class="d-flex gap-2">
+          <input type="search"
+                 name="q"
+                 value="@Model.SearchQuery"
+                 class="form-control form-control-sm"
+                 placeholder="Search title or ticker..."
+                 aria-label="Search market events" />
+          <button type="submit" class="btn btn-outline-secondary btn-sm">Filter</button>
+        </form>
+
+        <form method="post"
+              action="/strategies/@s.StrategyId/events/sync"
+              hx-post="/strategies/@s.StrategyId/events/sync"
+              hx-target="#scoped-events-panel"
+              hx-swap="outerMorph"
+              hx-sync="this:replace">
+          @Html.AntiForgeryToken()
+          <button type="submit" class="btn btn-primary btn-sm" hx-disable="this">
+            Sync Events Now
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  @if (Model.Events.Count == 0)
+  {
+    <div class="card edgemont-card">
+      <div class="card-body text-center py-5">
+        <h3 class="h6 fw-semibold mb-2">No matching open events yet</h3>
+        <p class="text-muted small mb-3">
+          Click <strong>Sync Events Now</strong> to fetch open events for your selected categories before @s.TargetDate.ToString("yyyy-MM-dd"),
+          or adjust your strategy categories and target date in Settings.
+        </p>
+        <a class="btn btn-outline-secondary btn-sm" href="/strategies/@s.StrategyId?tab=settings">Edit Categories &amp; Target Date</a>
+      </div>
+    </div>
+  }
+  else
+  {
+    <div class="table-responsive card edgemont-card">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Venue &amp; Category</th>
+            <th>Forecast Style</th>
+            <th>Best Ask &amp; Depth</th>
+            <th>24h Volume</th>
+            <th>Pricing Quality</th>
+            <th>Resolves By</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var ev in Model.Events)
+          {
+            var topChild = ev.ChildMarkets.FirstOrDefault(c => c.Status == MarketStatus.Open) ?? ev.ChildMarkets.FirstOrDefault();
+            string askDisplay = topChild is not null && topChild.YesAskBps > 0
+              ? $"${topChild.YesAskBps / 10_000m:0.00}"
+              : "—";
+            string depthDisplay = new Money(ev.MaxTopBookDepthCents, Currency.Usd).FormatPlain();
+            string volDisplay = new Money(ev.TotalVolume24hCents, Currency.Usd).FormatPlain();
+            string spreadDisplay = $"{ev.Microstructure.EffectiveSpreadDragBps / 100.0:0.0}% spread";
+            string resDate = ev.EffectiveResolutionAt.HasValue
+              ? ev.EffectiveResolutionAt.Value.ToString("yyyy-MM-dd")
+              : "TBD";
+
+            <tr>
+              <td>
+                <div class="fw-semibold" hx-ignore>@ev.Title</div>
+                @if (!string.IsNullOrEmpty(ev.SubTitle))
+                {
+                  <div class="small text-muted" hx-ignore>@ev.SubTitle</div>
+                }
+                <div class="small text-muted font-monospace" hx-ignore>@ev.EventTicker</div>
+              </td>
+              <td>
+                <span class="badge text-bg-light me-1">@ev.Venue.ToDisplayLabel()</span>
+                <span class="badge text-bg-secondary">@ev.MatchedDomain.ToDisplayLabel()</span>
+              </td>
+              <td>
+                <div class="small fw-semibold">@ev.EffectiveArchetype.ToDisplayLabel()</div>
+                <div class="small text-muted">
+                  @(ev.ManualArchetypeOverride.HasValue ? "Manual override" : $"Auto match ({ev.MatchConfidence}%)")
+                </div>
+                <form method="post"
+                      action="/strategies/@s.StrategyId/events/@ev.Id/archetype"
+                      hx-post="/strategies/@s.StrategyId/events/@ev.Id/archetype"
+                      hx-target="#scoped-events-panel"
+                      hx-swap="outerMorph"
+                      hx-sync="this:replace"
+                      class="mt-1 d-flex gap-1">
+                  @Html.AntiForgeryToken()
+                  <select name="ArchetypeSlug" class="form-select form-select-sm" aria-label="Override forecast style">
+                    <option value="">Auto (@ev.MatchedArchetype.ToDisplayLabel())</option>
+                    @foreach (var slug in MarketEventEnumExtensions.AllArchetypes)
+                    {
+                      <option value="@slug.ToSlug()" selected="@(ev.ManualArchetypeOverride == slug)">
+                        @slug.ToDisplayLabel()
+                      </option>
+                    }
+                  </select>
+                  <button type="submit" class="btn btn-outline-secondary btn-sm" hx-disable="this">Set</button>
+                </form>
+              </td>
+              <td>
+                <div class="fw-semibold">@askDisplay</div>
+                <div class="small text-muted">Top depth: @depthDisplay</div>
+              </td>
+              <td>@volDisplay</td>
+              <td>
+                <span class="badge @(ev.Microstructure.IsCoherent ? "text-bg-success" : "text-bg-warning")">
+                  @(ev.Microstructure.IsCoherent ? "Clean Book" : "Wide / Thin")
+                </span>
+                <div class="small text-muted">@spreadDisplay</div>
+              </td>
+              <td class="small">@resDate</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

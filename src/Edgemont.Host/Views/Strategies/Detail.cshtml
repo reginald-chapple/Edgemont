@@ -103,10 +103,15 @@
   }
   else if (tab == "events")
   {
-    <div class="card edgemont-card">
-      <div class="card-body">
-        <h2 class="h5 fw-semibold mb-2">Scoped Events</h2>
-        <p class="text-muted mb-0">Market events matching your selected categories before @s.TargetDate.ToString("yyyy-MM-dd") will appear here once venue sync is enabled.</p>
+    <div id="strategy-events-container"
+         hx-get="/strategies/@s.StrategyId/events"
+         hx-trigger="load"
+         hx-swap="innerMorph">
+      <div class="card edgemont-card">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <span class="text-muted">Loading Scoped Events...</span>
+          <a class="btn btn-outline-primary btn-sm" href="/strategies/@s.StrategyId/events">Open Full Events Browser</a>
+        </div>
       </div>
     </div>
   }
